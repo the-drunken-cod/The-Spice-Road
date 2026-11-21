@@ -1,4 +1,12 @@
 {
+    "advancements.spice_road.discovered_1.description": "Discover your first spice by finding its seeds, cuttings, sapling or vine",
+    "advancements.spice_road.discovered_1.title": "Seed of an Idea",
+    "advancements.spice_road.discovered_10.description": "Discover 10 different spices",
+    "advancements.spice_road.discovered_10.title": "Seasoned Traveler",
+    "advancements.spice_road.discovered_20.description": "Discover 20 different spices",
+    "advancements.spice_road.discovered_20.title": "Spice Connoisseur",
+    "advancements.spice_road.discovered_5.description": "Discover 5 different spices",
+    "advancements.spice_road.discovered_5.title": "Budding Botanist",
     "advancements.spice_road.everything_bagel.description": "Eat a loaf of bread seasoned with at least 16 spices",
     "advancements.spice_road.everything_bagel.title": "Everything Baguette",
     "advancements.spice_road.hang_out_to_dry.description": "Dry an item in a Drying Rack",

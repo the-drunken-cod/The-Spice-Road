@@ -29,9 +29,10 @@ import com.drunkencod.spice_road.spice.Spice;
  * seeds, cuttings, sapling or vine segment). Raw Spices don't count, as they
  * can be traded for without ever finding the Spice. Keeps
  * {@link ModStats#SPICES_DISCOVERED} in step with {@link DiscoveredSpices}, tells
- * a player's client when their set grows, and fires
- * {@link ModCriteriaTriggers#ALL_SPICES_DISCOVERED} once they have discovered
- * them all.
+ * a player's client when their set grows, fires
+ * {@link ModCriteriaTriggers#SPICE_DISCOVERED} for what they have discovered,
+ * and {@link ModCriteriaTriggers#ALL_SPICES_DISCOVERED} once they have
+ * discovered them all.
  */
 public final class DiscoveredSpiceTracker {
 
@@ -83,6 +84,9 @@ public final class DiscoveredSpiceTracker {
         int missing = discovered.count(player.getUUID()) - ModStats.get(player, ModStats.SPICES_DISCOVERED);
         if (missing > 0)
             player.awardStat(ModStats.SPICES_DISCOVERED, missing);
+        Set<ResourceLocation> items = discovered.itemsOf(player.getUUID());
+        if (!items.isEmpty())
+            ModCriteriaTriggers.SPICE_DISCOVERED.get().trigger(player, items);
         if (discovered.hasDiscoveredAll(player.getUUID(), Set.copyOf(planting.values())))
             ModCriteriaTriggers.ALL_SPICES_DISCOVERED.get().trigger(player);
     }

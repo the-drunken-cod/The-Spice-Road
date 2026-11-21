@@ -330,9 +330,10 @@
         - Planting items (seeds, cuttings, saplings, vine segments) map to their Spice's raw item ID, which is still what is stored. Datapack-added Spices are no longer tracked, as they have no planting item.
     - [x] Rename "found spices" to "discovered spices".
         - Classes, stat, criterion, command, config option and lang keys. The saved data file name is unchanged so existing worlds keep their discoveries.
-- [ ] Advancements:
-    - [ ] Silent advancements for finding every spice.
-    - [ ] Progressive milestones for amount of found spices; 1, 5, 10, 20, all.
+- [x] Advancements:
+    - [x] Silent advancements for finding every spice (`spice_road:discovered_spice/<spice>`).
+    - [x] Progressive milestones for amount of discovered spices; 1, 5, 10, 20, all.
+- [ ] Allow durability enchants on the soil analyzer (`minecraft:enchantable/durability`).
 - [ ] Replace Spice Trader mason sounds.
 
 ### Down the line

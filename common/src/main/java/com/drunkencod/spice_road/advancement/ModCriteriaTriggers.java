@@ -33,6 +33,10 @@ public final class ModCriteriaTriggers {
     public static final Supplier<AllSpicesDiscoveredTrigger> ALL_SPICES_DISCOVERED = Services.REGISTRY
             .registerCriterionTrigger("all_spices_discovered", AllSpicesDiscoveredTrigger::new);
 
+    /** {@code spice_road:spice_discovered} - see {@link SpiceDiscoveredTrigger}. */
+    public static final Supplier<SpiceDiscoveredTrigger> SPICE_DISCOVERED = Services.REGISTRY
+            .registerCriterionTrigger("spice_discovered", SpiceDiscoveredTrigger::new);
+
     private ModCriteriaTriggers() {
     }
 

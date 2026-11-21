@@ -22,6 +22,7 @@ import com.drunkencod.spice_road.advancement.AllSpicesDiscoveredTrigger;
 import com.drunkencod.spice_road.advancement.FoodEatenTrigger;
 import com.drunkencod.spice_road.advancement.ItemDriedTrigger;
 import com.drunkencod.spice_road.advancement.SoilAnalyzedTrigger;
+import com.drunkencod.spice_road.advancement.SpiceDiscoveredTrigger;
 import com.drunkencod.spice_road.advancement.SpiceMixCraftedTrigger;
 import com.drunkencod.spice_road.advancement.SpiceRackFilledTrigger;
 import com.drunkencod.spice_road.rack.SpiceRackWood;
@@ -33,12 +34,36 @@ import com.drunkencod.spice_road.spice.Spice;
  * Datagens the {@code spice_road} advancement tab: a hidden, auto-granted
  * root (own tab, so future advancements don't crowd a vanilla one) plus
  * Everything Bagel, Hang Out to Dry, Pie Purist (a child of Hang Out to Dry),
- * Nice Rack, Mix-and-Match and Soil Science. Plain vanilla {@code AdvancementProvider}, so
- * this runs unchanged on both loaders.
+ * Nice Rack, Mix-and-Match and Soil Science, a chain of milestones for the
+ * number of Spices discovered, and a display-less
+ * {@code spice_road:discovered_spice/<spice>} advancement per Spice for
+ * datapacks and other mods to build on. Plain vanilla
+ * {@code AdvancementProvider}, so this runs unchanged on both loaders.
  */
 public class SpiceRoadAdvancements implements AdvancementSubProvider {
 
     private static final ResourceLocation ROOT_ID = ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "root");
+
+    /** Path prefix of the silent per-spice advancements, followed by the Spice's ID. */
+    private static final String DISCOVERED_SPICE_PATH = "discovered_spice/";
+
+    /**
+     * One step of the discovery chain.
+     *
+     * @param count      The number of different Spices to discover.
+     * @param icon       The Spice whose raw item is the icon.
+     * @param type       The frame of the advancement.
+     * @param experience The experience rewarded.
+     */
+    private record DiscoveryMilestone(int count, Spice icon, AdvancementType type, int experience) {
+    }
+
+    /** In order; the chain ends in "Gone Where the Pepper Grows", which needs every Spice. */
+    private static final List<DiscoveryMilestone> DISCOVERY_MILESTONES = List.of(
+            new DiscoveryMilestone(1, Spice.PARSLEY, AdvancementType.TASK, 25),
+            new DiscoveryMilestone(5, Spice.GARLIC, AdvancementType.TASK, 100),
+            new DiscoveryMilestone(10, Spice.CARDAMOM, AdvancementType.GOAL, 250),
+            new DiscoveryMilestone(20, Spice.SAFFRON, AdvancementType.GOAL, 600));
 
     @Override
     public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> saver) {
@@ -156,8 +181,36 @@ public class SpiceRoadAdvancements implements AdvancementSubProvider {
                 .build(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "pumpkin_purist"));
         saver.accept(pumpkinPurist);
 
+        // #region Discovery milestones
+        AdvancementHolder lastMilestone = root;
+        for (DiscoveryMilestone milestone : DISCOVERY_MILESTONES) {
+            lastMilestone = Advancement.Builder.advancement()
+                    .parent(lastMilestone)
+                    .rewards(AdvancementRewards.Builder.experience(milestone.experience()))
+                    .display(ModItems.byId(milestone.icon().getId()),
+                            Component.translatable("advancements.spice_road.discovered_" + milestone.count()
+                                    + ".title"),
+                            Component.translatable("advancements.spice_road.discovered_" + milestone.count()
+                                    + ".description"),
+                            null, milestone.type(), true, true, false)
+                    .addCriterion("spices_discovered", SpiceDiscoveredTrigger.TriggerInstance
+                            .spicesDiscovered(milestone.count()))
+                    .build(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
+                            "discovered_" + milestone.count()));
+            saver.accept(lastMilestone);
+        }
+
+        // #region Silent per-spice discoveries
+        for (Spice spice : Spice.values()) {
+            ResourceLocation item = ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, spice.getId());
+            saver.accept(Advancement.Builder.advancement()
+                    .addCriterion("discovered", SpiceDiscoveredTrigger.TriggerInstance.spiceDiscovered(item))
+                    .build(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
+                            DISCOVERED_SPICE_PATH + spice.getId())));
+        }
+
         AdvancementHolder whereThePepperGrows = Advancement.Builder.advancement()
-                .parent(root)
+                .parent(lastMilestone)
                 .rewards(AdvancementRewards.Builder.experience(2000))
                 .display(ModItems.byId(Spice.LONG_PEPPER.getId()), Component.translatable(
                         "advancements.spice_road.where_the_pepper_grows.title"),
