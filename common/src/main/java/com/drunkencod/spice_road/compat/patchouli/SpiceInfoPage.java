@@ -12,7 +12,7 @@ import com.drunkencod.spice_road.compat.viewer.SpiceOriginEntry;
 import com.drunkencod.spice_road.compat.viewer.ViewerLayout;
 import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.spice.Spice;
-import com.drunkencod.spice_road.stats.ClientSpiceFindings;
+import com.drunkencod.spice_road.stats.ClientDiscoveredSpices;
 
 /**
  * Page type {@code spice_road:spice_info}: a Spice's planting item growing
@@ -53,9 +53,9 @@ public class SpiceInfoPage extends ViewerEntryPage {
 
     @Override
     protected List<Component> footer() {
-        boolean found = resolved != null && ClientSpiceFindings.isFound(resolved);
-        return List.of(found
-                ? Component.translatable("spice_road.guide.found").withStyle(ChatFormatting.DARK_GREEN)
-                : Component.translatable("spice_road.guide.not_found").withStyle(ChatFormatting.DARK_GRAY));
+        boolean discovered = resolved != null && ClientDiscoveredSpices.isDiscovered(resolved);
+        return List.of(discovered
+                ? Component.translatable("spice_road.guide.discovered").withStyle(ChatFormatting.DARK_GREEN)
+                : Component.translatable("spice_road.guide.not_discovered").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

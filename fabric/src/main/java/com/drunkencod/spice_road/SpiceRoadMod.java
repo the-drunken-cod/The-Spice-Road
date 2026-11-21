@@ -24,8 +24,8 @@ import com.drunkencod.spice_road.spice.SpiceProfileRegistry;
 import com.drunkencod.spice_road.spice.SpiceProfileSync;
 import com.drunkencod.spice_road.spice.board.SeasoningWorld;
 import com.drunkencod.spice_road.spice.effect.SeasoningEffectSync;
-import com.drunkencod.spice_road.stats.FoundSpiceTracker;
-import com.drunkencod.spice_road.stats.SpiceFindingsSync;
+import com.drunkencod.spice_road.stats.DiscoveredSpiceTracker;
+import com.drunkencod.spice_road.stats.DiscoveredSpicesSync;
 import com.drunkencod.spice_road.villager.SpiceMapTrade;
 import com.drunkencod.spice_road.villager.trader.SpiceTraderListing;
 import com.drunkencod.spice_road.villager.trader.WanderingTraderListing;
@@ -86,7 +86,7 @@ public class SpiceRoadMod implements ModInitializer {
                 registerGrinderPayloads();
                 registerConfigSync();
                 // NeoForge does the same through ServerTickEvent.Post.
-                ServerTickEvents.END_SERVER_TICK.register(FoundSpiceTracker::onServerTick);
+                ServerTickEvents.END_SERVER_TICK.register(DiscoveredSpiceTracker::onServerTick);
 
                 // NeoForge gets this mapping from the datagenned neoforge:strippables data map.
                 SpiceTrees.getRegistered().values().forEach(
@@ -156,7 +156,7 @@ public class SpiceRoadMod implements ModInitializer {
                 PayloadTypeRegistry.playS2C().register(SpiceProfileSync.TYPE, SpiceProfileSync.STREAM_CODEC);
                 PayloadTypeRegistry.playS2C().register(SeasoningEffectSync.TYPE, SeasoningEffectSync.STREAM_CODEC);
                 PayloadTypeRegistry.playS2C().register(MixPresetSync.TYPE, MixPresetSync.STREAM_CODEC);
-                PayloadTypeRegistry.playS2C().register(SpiceFindingsSync.TYPE, SpiceFindingsSync.STREAM_CODEC);
+                PayloadTypeRegistry.playS2C().register(DiscoveredSpicesSync.TYPE, DiscoveredSpicesSync.STREAM_CODEC);
                 CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> {
                         if (!client)
                                 SpiceProfileRegistry.resolve();
@@ -165,7 +165,7 @@ public class SpiceRoadMod implements ModInitializer {
                         ServerPlayNetworking.send(player, SpiceProfileSync.current());
                         ServerPlayNetworking.send(player, SeasoningEffectSync.current());
                         ServerPlayNetworking.send(player, MixPresetSync.current());
-                        ServerPlayNetworking.send(player, SpiceFindingsSync.of(player));
+                        ServerPlayNetworking.send(player, DiscoveredSpicesSync.of(player));
                 });
         }
 

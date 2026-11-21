@@ -43,11 +43,12 @@ public class FruitingSpiceLeavesBlock extends LeavesBlock {
             Constants.SPICE_TREE_LEAF_GROWTH_STAGES);
 
     /**
-     * On average, one in this many random ticks advances a fruiting stage at a 1.0
-     * growth speed. Deliberately slow, so a tree's fruit is a slow harvest rather
-     * than a farm.
+     * On average, a vanilla wheat stage takes 3 random ticks on moist farmland.
+     * Leaves fruit in this many random ticks per vanilla stage at a 1.0 growth
+     * speed (see {@link SpiceGrowth#perStage}), so about 4 times as long as wheat.
+     * Deliberately slow, so a tree's fruit is a slow harvest rather than a farm.
      */
-    private static final int BASE_GROWTH_TICKS_PER_STAGE = 40;
+    private static final int BASE_GROWTH_TICKS_PER_STAGE = 12;
 
     /**
      * Transient marker for leaves that are about to start decaying: they have
@@ -125,7 +126,9 @@ public class FruitingSpiceLeavesBlock extends LeavesBlock {
         if (isRipe(state) || !canBearFruit(level, pos, state))
             return;
 
-        double multiplier = Services.CONFIG.getSpicePlantGrowthSpeedMultiplier(tree.getSpice().getTier());
+        double multiplier = SpiceGrowth.perStage(
+                Services.CONFIG.getSpicePlantGrowthSpeedMultiplier(tree.getSpice().getTier()),
+                Constants.SPICE_TREE_LEAF_GROWTH_STAGES);
         if (random.nextDouble() < multiplier / BASE_GROWTH_TICKS_PER_STAGE)
             level.setBlock(pos, state.setValue(AGE, state.getValue(AGE) + 1), Block.UPDATE_CLIENTS);
     }

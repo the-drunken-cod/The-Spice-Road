@@ -1,5 +1,16 @@
 # `0.1.0`
 
+## `0.1.0-alpha.10`
+
+- **Changes:**
+    - The tier growth speed multipliers (`cultivation.growthSpeed`) now account for how many growth stages a spice plant, vine or fruiting leaf has, so `1.0` takes about as long to fully grow as vanilla wheat for all of them. Plants with fewer stages grow slower per stage than before, and vines and fruiting leaves are slower overall.
+    - Breaking a spice plant of any age now always drops its seeds, instead of only sometimes when mature. Bad Luck can still make it drop nothing, via the `harvestLuck.seedChanceBonus` config.
+    - Right-click harvesting a spice plant now drops the same loot as breaking it (including the seeds, which didn't drop reliably before), while the plant stays. Datapack loot table changes and loot modifiers apply to it too.
+    - Spices are now discovered by having their seeds, cuttings, sapling or vine in your inventory, instead of the raw spice, since raw spices can be traded for. Discoveries you already made are kept.
+    - "Found spices" are now called "discovered spices". The "Different Spices Found" statistic is now `spice_road:spices_discovered` and the criterion `spice_road:all_spices_found` is now `spice_road:all_spices_discovered`. The `/spice_road reset found_spices` command is now `reset discovered_spices`, and the `stats.foundScanIntervalTicks` server config option is now `stats.discoveryScanIntervalTicks`. Spices added by datapacks are no longer tracked.
+
+<br>
+
 ## `0.1.0-alpha.9`
 ⚠️ **Contains changes that are potentially breaking.** Back up your config files and verify the `[region]` settings are the same!    
   

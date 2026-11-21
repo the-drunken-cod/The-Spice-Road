@@ -264,10 +264,11 @@ public interface IConfigHelper {
     boolean isUnripeSpicePollinationAllowed();
 
     /**
-     * Growth-speed multiplier for {@code FLOWER_PATCH}/{@code CROP} Spice Plants
+     * Growth-speed multiplier for Spice Plants, vines and fruiting leaves
      * of the given {@link Tier} (see {@code Spice#getTier()}), applied on top of
-     * vanilla's farmland/light-based growth odds - {@code 1.0} matches vanilla
-     * speed, {@code < 1.0} slows growth down, {@code > 1.0} speeds it up. Read
+     * vanilla's farmland/light-based growth odds - {@code 1.0} takes about as long
+     * to fully grow as vanilla wheat, whatever the block's number of growth
+     * stages, {@code < 1.0} slows growth down, {@code > 1.0} speeds it up. Read
      * live at tick-time (see {@code SpicePlantBlock#randomTick}).
      *
      * @param tier The Spice's {@link Tier}.
@@ -600,14 +601,14 @@ public interface IConfigHelper {
     boolean isRecipeViewerCategoryEnabled(ViewerCategory category);
 
     /**
-     * @return Ticks between checks of each player's inventory for newly found
-     *         Spices; {@code 0} turns tracking found Spices off.
+     * @return Ticks between checks of each player's inventory for newly discovered
+     *         Spices; {@code 0} turns tracking discovered Spices off.
      */
-    int getStatsFoundScanIntervalTicks();
+    int getStatsDiscoveryScanIntervalTicks();
 
     /**
      * @return Whether players without operator permission may reset their own
-     *         found Spices and unlocked cells with {@code /spice_road reset}.
+     *         discovered Spices and unlocked cells with {@code /spice_road reset}.
      */
     boolean isCommandPlayerResetAllowed();
 

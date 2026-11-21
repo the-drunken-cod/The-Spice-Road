@@ -23,12 +23,12 @@ import com.drunkencod.spice_road.spice.SpiceProfileRegistry;
 import com.drunkencod.spice_road.spice.Tier;
 import com.drunkencod.spice_road.spice.region.SpiceRegionLayout;
 import com.drunkencod.spice_road.spice.region.SpiceRegionResult;
-import com.drunkencod.spice_road.stats.SpiceFindings;
+import com.drunkencod.spice_road.stats.DiscoveredSpices;
 
 /**
  * What a finished set of Soil Samples tells the player: the Spice that
  * resolves at their centroid with the climate found there, if the player has
- * found it and it isn't too rare for the analyzer to identify.
+ * discovered it and it isn't too rare for the analyzer to identify.
  */
 public final class SoilAnalysis {
 
@@ -40,8 +40,8 @@ public final class SoilAnalysis {
     /** What the analysis can say. */
     public enum Outcome {
         /** The Spice is named. */
-        FOUND,
-        /** There is a Spice, but the player hasn't found it or it is too rare to identify. */
+        NAMED,
+        /** There is a Spice, but the player hasn't discovered it or it is too rare to identify. */
         UNKNOWN,
         /** No Spice grows there. */
         NONE
@@ -50,15 +50,15 @@ public final class SoilAnalysis {
     /**
      * @param resolved      The Spice that resolved at the centroid, if any.
      * @param maxTierOrdinal The ordinal of the highest {@link Tier} the analyzer identifies.
-     * @param found         Whether the player has found the resolved Spice.
+     * @param discovered    Whether the player has discovered the resolved Spice.
      * @return What to tell the player.
      */
-    public static Outcome outcome(Optional<Spice> resolved, int maxTierOrdinal, boolean found) {
+    public static Outcome outcome(Optional<Spice> resolved, int maxTierOrdinal, boolean discovered) {
         if (resolved.isEmpty())
             return Outcome.NONE;
-        if (resolved.get().getTier().ordinal() > maxTierOrdinal || !found)
+        if (resolved.get().getTier().ordinal() > maxTierOrdinal || !discovered)
             return Outcome.UNKNOWN;
-        return Outcome.FOUND;
+        return Outcome.NAMED;
     }
 
     /**
@@ -102,18 +102,18 @@ public final class SoilAnalysis {
      *
      * @param player   The player who took them.
      * @param resolved The result of {@link #resolve}.
-     * @return The message to send the player. A found Spice's name carries its
+     * @return The message to send the player. A discovered Spice's name carries its
      *         Tier color and shows the tooltip of the item that has its Spice
      *         Profile on hover. Creative players always get the Spice's name,
-     *         whether found and whatever its Tier.
+     *         whether discovered and whatever its Tier.
      */
     public static Component report(ServerPlayer player, Optional<Spice> resolved) {
         boolean creative = player.isCreative();
-        boolean found = creative || resolved.isPresent() && SpiceFindings.of(player.server).itemsOf(player.getUUID())
+        boolean discovered = creative || resolved.isPresent() && DiscoveredSpices.of(player.server).itemsOf(player.getUUID())
                 .contains(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, resolved.get().getId()));
         int maxTier = creative ? Tier.EPIC.ordinal() : Services.CONFIG.getSoilAnalyzerMaxIdentifiableTier();
-        Outcome outcome = outcome(resolved, maxTier, found);
-        if (outcome == Outcome.FOUND) {
+        Outcome outcome = outcome(resolved, maxTier, discovered);
+        if (outcome == Outcome.NAMED) {
             Item raw = ModItems.byId(resolved.get().getId());
             Item tooltipItem = tooltipItem(resolved.get());
             if (raw != null && tooltipItem != null) {

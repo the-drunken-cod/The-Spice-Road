@@ -26,8 +26,8 @@ public final class ModStats {
 
     private static final List<ResourceLocation> IDS = new ArrayList<>();
 
-    /** Distinct Spices a player has found, see {@link FoundSpiceTracker}. */
-    public static final ResourceLocation SPICES_FOUND = register("spices_found");
+    /** Distinct Spices a player has discovered, see {@link DiscoveredSpiceTracker}. */
+    public static final ResourceLocation SPICES_DISCOVERED = register("spices_discovered");
     /** Right-click harvests of Spice Plants, Vines and fruiting leaves. */
     public static final ResourceLocation HAND_PICKED_HARVESTS = register("hand_picked_harvests");
     /** Effect cells locked in that the player's discovery log didn't know yet. */

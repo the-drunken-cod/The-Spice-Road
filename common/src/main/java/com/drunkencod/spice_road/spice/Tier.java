@@ -38,9 +38,9 @@ public enum Tier implements StringRepresentable {
     }
 
     /**
-     * @return The chance, from {@code 0.0} to {@code 1.0}, that harvesting a
-     *         mature plant of this tier drops its planting item. Rarer tiers
-     *         are less likely to give their seeds back.
+     * @return The chance, from {@code 0.0} to {@code 1.0}, that a mature plant
+     *         of this tier drops its planting item in the pot-style compat
+     *         recipes. Rarer tiers are less likely to give their seeds back.
      */
     public float getSeedDropChance() {
         return seedDropChance;

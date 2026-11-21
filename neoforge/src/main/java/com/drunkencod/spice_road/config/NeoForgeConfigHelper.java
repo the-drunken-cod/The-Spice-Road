@@ -507,8 +507,8 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     }
 
     @Override
-    public int getStatsFoundScanIntervalTicks() {
-        return value(ConfigSchema.STATS_FOUND_SCAN_INTERVAL_TICKS);
+    public int getStatsDiscoveryScanIntervalTicks() {
+        return value(ConfigSchema.STATS_DISCOVERY_SCAN_INTERVAL_TICKS);
     }
 
     @Override

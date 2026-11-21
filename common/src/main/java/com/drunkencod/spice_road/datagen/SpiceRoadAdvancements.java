@@ -18,7 +18,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 
 import com.drunkencod.spice_road.Constants;
-import com.drunkencod.spice_road.advancement.AllSpicesFoundTrigger;
+import com.drunkencod.spice_road.advancement.AllSpicesDiscoveredTrigger;
 import com.drunkencod.spice_road.advancement.FoodEatenTrigger;
 import com.drunkencod.spice_road.advancement.ItemDriedTrigger;
 import com.drunkencod.spice_road.advancement.SoilAnalyzedTrigger;
@@ -164,7 +164,7 @@ public class SpiceRoadAdvancements implements AdvancementSubProvider {
                         Component.translatable(
                                 "advancements.spice_road.where_the_pepper_grows.description"),
                         null, AdvancementType.CHALLENGE, true, true, false)
-                .addCriterion("all_spices_found", AllSpicesFoundTrigger.TriggerInstance.allSpicesFound())
+                .addCriterion("all_spices_discovered", AllSpicesDiscoveredTrigger.TriggerInstance.allSpicesDiscovered())
                 .build(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "where_the_pepper_grows"));
         saver.accept(whereThePepperGrows);
     }

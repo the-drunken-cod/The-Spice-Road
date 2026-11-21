@@ -14,26 +14,26 @@ class SoilAnalysisTest {
     private static final int ANY_TIER = Tier.EPIC.ordinal();
 
     @Test
-    void noSpiceMeansNoneRegardlessOfFound() {
+    void noSpiceMeansNoneRegardlessOfDiscovery() {
         assertEquals(SoilAnalysis.Outcome.NONE, SoilAnalysis.outcome(Optional.empty(), ANY_TIER, true));
         assertEquals(SoilAnalysis.Outcome.NONE, SoilAnalysis.outcome(Optional.empty(), ANY_TIER, false));
     }
 
     @Test
-    void foundSpiceIsNamed() {
-        assertEquals(SoilAnalysis.Outcome.FOUND, SoilAnalysis.outcome(Optional.of(Spice.WASABI), ANY_TIER, true));
+    void discoveredSpiceIsNamed() {
+        assertEquals(SoilAnalysis.Outcome.NAMED, SoilAnalysis.outcome(Optional.of(Spice.WASABI), ANY_TIER, true));
     }
 
     @Test
-    void unfoundSpiceIsUnknown() {
+    void undiscoveredSpiceIsUnknown() {
         assertEquals(SoilAnalysis.Outcome.UNKNOWN, SoilAnalysis.outcome(Optional.of(Spice.WASABI), ANY_TIER, false));
     }
 
     @Test
-    void spiceAboveTheTierCapIsUnknownEvenWhenFound() {
+    void spiceAboveTheTierCapIsUnknownEvenWhenDiscovered() {
         int cap = Spice.WASABI.getTier().ordinal() - 1;
         assertEquals(SoilAnalysis.Outcome.UNKNOWN, SoilAnalysis.outcome(Optional.of(Spice.WASABI), cap, true));
-        assertEquals(SoilAnalysis.Outcome.FOUND,
+        assertEquals(SoilAnalysis.Outcome.NAMED,
                 SoilAnalysis.outcome(Optional.of(Spice.WASABI), Spice.WASABI.getTier().ordinal(), true));
     }
 }

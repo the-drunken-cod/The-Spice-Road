@@ -1,5 +1,7 @@
 package com.drunkencod.spice_road.block;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 import net.minecraft.core.BlockPos;
@@ -43,8 +45,6 @@ import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.spice.Spice;
 import com.drunkencod.spice_road.stats.ModStats;
-import com.drunkencod.spice_road.spice.Tier;
-
 /**
  * Shared growth-stage/interaction template for the {@code flower_patch},
  * {@code crop} and {@code rhizome}
@@ -172,7 +172,8 @@ public abstract class SpicePlantBlock extends CropBlock {
     /**
      * Scales vanilla-equivalent per-tick growth odds (see {@link #growRandomly}) by
      * {@code IConfigHelper#getSpicePlantGrowthSpeedMultiplier(Tier)} for this
-     * block's {@link Spice}'s {@link com.drunkencod.spice_road.spice.Tier}.
+     * block's {@link Spice}'s {@link com.drunkencod.spice_road.spice.Tier}, adjusted
+     * to this block's stage count (see {@link SpiceGrowth#perStage}).
      * <p>
      * Unlike {@link #getMaxAge()}, this runs at genuine tick-time (not during
      * block-state-freeze), so it's safe to read live config here.
@@ -182,8 +183,9 @@ public abstract class SpicePlantBlock extends CropBlock {
         if (!canGrow(level, pos))
             return;
 
-        SpiceGrowth.rollScaled(Services.CONFIG.getSpicePlantGrowthSpeedMultiplier(spice.getTier()), random,
-                () -> growRandomly(state, level, pos, random));
+        SpiceGrowth.rollScaled(
+                SpiceGrowth.perStage(Services.CONFIG.getSpicePlantGrowthSpeedMultiplier(spice.getTier()), getMaxAge()),
+                random, () -> growRandomly(state, level, pos, random));
     }
 
     // #region growth
@@ -348,17 +350,14 @@ public abstract class SpicePlantBlock extends CropBlock {
     }
 
     /**
-     * Drops the plant's Spice from the clicked face if the Spice Region
-     * supports it here (see {@link Spice#canBeCultivatedAt}, the same check
-     * as the break loot table's), then resets the plant to age {@code 0} so
-     * it regrows instead of breaking. Like the break loot table, it also
-     * drops one seed with the {@link Tier#getSeedDropChance() seed drop
-     * chance} of the Spice's tier, or always where the Spice Region doesn't
-     * support the Spice, so the harvest isn't empty. The player's
-     * {@link HarvestLuck} adds to the yield and scales that chance. The break
-     * loot table of a Hand-Pick Spice only drops the seed, so this is the only
-     * way to obtain its Spice; for every other Spice, it's a shortcut that
-     * spares the plant instead of breaking it.
+     * Drops the same loot as breaking the mature plant (rolled from its loot
+     * table, so datapacks and loot modifiers apply) from the clicked face, then
+     * resets the plant to age {@code 0} so it regrows instead of breaking. The
+     * break loot table of a Hand-Pick Spice only drops the seed, so for those
+     * the Spice itself is added here, if the Spice Region supports it (see
+     * {@link Spice#canBeCultivatedAt}) and with the yield of the player's
+     * {@link HarvestLuck}; this is the only way to obtain it. For every other
+     * Spice, this is a shortcut that spares the plant.
      *
      * @param sound The harvest sound, played at the plant's position.
      */
@@ -368,15 +367,15 @@ public abstract class SpicePlantBlock extends CropBlock {
             return;
 
         ModStats.award(player, ModStats.HAND_PICKED_HARVESTS);
-        int yield = HarvestLuck.rollYield(level.getRandom(), player);
-        boolean supported = spice.canBeCultivatedAt(serverLevel, pos);
-        if (yield > 0 && supported)
-            popResourceFromFace(level, pos, hitResult.getDirection(),
-                    new ItemStack(ModItems.byId(spice.getId()), yield));
-
-        if (!supported
-                || level.getRandom().nextFloat() < HarvestLuck.seedChance(spice.getTier().getSeedDropChance(), player))
-            popResourceFromFace(level, pos, hitResult.getDirection(), new ItemStack(seedItem.get()));
+        List<ItemStack> drops = new ArrayList<>(
+                Block.getDrops(state, serverLevel, pos, null, player, player.getMainHandItem()));
+        if (spice.requiresHandPick() && spice.canBeCultivatedAt(serverLevel, pos)) {
+            int yield = HarvestLuck.rollYield(level.getRandom(), player);
+            if (yield > 0)
+                drops.add(new ItemStack(ModItems.byId(spice.getId()), yield));
+        }
+        for (ItemStack drop : drops)
+            popResourceFromFace(level, pos, hitResult.getDirection(), drop);
 
         level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 0.8F + level.getRandom().nextFloat() * 0.4F);
 

@@ -466,8 +466,8 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
-    public int getStatsFoundScanIntervalTicks() {
-        return value(ConfigSchema.STATS_FOUND_SCAN_INTERVAL_TICKS, server().stats.foundScanIntervalTicks);
+    public int getStatsDiscoveryScanIntervalTicks() {
+        return value(ConfigSchema.STATS_DISCOVERY_SCAN_INTERVAL_TICKS, server().stats.discoveryScanIntervalTicks);
     }
 
     @Override
@@ -894,7 +894,7 @@ public class FabricConfigHelper implements IConfigHelper {
         /** Player statistics the mod tracks. */
         public static class Stats {
             @ConfigEntry.Gui.Tooltip
-            public int foundScanIntervalTicks = ConfigSchema.STATS_FOUND_SCAN_INTERVAL_TICKS.getDefault();
+            public int discoveryScanIntervalTicks = ConfigSchema.STATS_DISCOVERY_SCAN_INTERVAL_TICKS.getDefault();
         }
 
         /** The mod's commands. */

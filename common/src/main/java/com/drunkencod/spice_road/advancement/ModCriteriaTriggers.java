@@ -29,9 +29,9 @@ public final class ModCriteriaTriggers {
     public static final Supplier<SoilAnalyzedTrigger> SOIL_ANALYZED = Services.REGISTRY
             .registerCriterionTrigger("soil_analyzed", SoilAnalyzedTrigger::new);
 
-    /** {@code spice_road:all_spices_found} - see {@link AllSpicesFoundTrigger}. */
-    public static final Supplier<AllSpicesFoundTrigger> ALL_SPICES_FOUND = Services.REGISTRY
-            .registerCriterionTrigger("all_spices_found", AllSpicesFoundTrigger::new);
+    /** {@code spice_road:all_spices_discovered} - see {@link AllSpicesDiscoveredTrigger}. */
+    public static final Supplier<AllSpicesDiscoveredTrigger> ALL_SPICES_DISCOVERED = Services.REGISTRY
+            .registerCriterionTrigger("all_spices_discovered", AllSpicesDiscoveredTrigger::new);
 
     private ModCriteriaTriggers() {
     }

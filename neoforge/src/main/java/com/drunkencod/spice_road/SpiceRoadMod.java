@@ -54,8 +54,8 @@ import com.drunkencod.spice_road.client.grinder.SpiceGrinderScreen;
 import com.drunkencod.spice_road.spice.SpiceProfileSync;
 import com.drunkencod.spice_road.spice.board.SeasoningWorld;
 import com.drunkencod.spice_road.spice.effect.SeasoningEffectSync;
-import com.drunkencod.spice_road.stats.SpiceFindingsSync;
-import com.drunkencod.spice_road.stats.FoundSpiceTracker;
+import com.drunkencod.spice_road.stats.DiscoveredSpicesSync;
+import com.drunkencod.spice_road.stats.DiscoveredSpiceTracker;
 import com.drunkencod.spice_road.villager.SpiceMapTrade;
 import com.drunkencod.spice_road.villager.trader.SpiceTraderListing;
 import com.drunkencod.spice_road.villager.trader.WanderingTraderListing;
@@ -152,7 +152,7 @@ public class SpiceRoadMod {
 
     /** Fabric does the same through {@code ServerTickEvents.END_SERVER_TICK}. */
     private static void onServerTick(ServerTickEvent.Post event) {
-        FoundSpiceTracker.onServerTick(event.getServer());
+        DiscoveredSpiceTracker.onServerTick(event.getServer());
     }
 
     private void onCommonSetup(FMLCommonSetupEvent event) {
@@ -261,7 +261,7 @@ public class SpiceRoadMod {
                         (payload, context) -> payload.handle())
                 .playToClient(MixPresetSync.TYPE, MixPresetSync.STREAM_CODEC,
                         (payload, context) -> payload.handle())
-                .playToClient(SpiceFindingsSync.TYPE, SpiceFindingsSync.STREAM_CODEC,
+                .playToClient(DiscoveredSpicesSync.TYPE, DiscoveredSpicesSync.STREAM_CODEC,
                         (payload, context) -> payload.handle())
                 .playToClient(GrinderViewPayload.TYPE, GrinderViewPayload.STREAM_CODEC,
                         (payload, context) -> payload.handle())
@@ -345,7 +345,7 @@ public class SpiceRoadMod {
 
     /**
      * Syncs Default Profiles, the Seasoning Effect catalog, the Mix Presets and
-     * the player's found Spices to each player on join and to everyone after
+     * the player's discovered Spices to each player on join and to everyone after
      * {@code /reload}.
      */
     private static void onDatapackSync(OnDatapackSyncEvent event) {
@@ -356,7 +356,7 @@ public class SpiceRoadMod {
             PacketDistributor.sendToPlayer(player, profiles);
             PacketDistributor.sendToPlayer(player, effects);
             PacketDistributor.sendToPlayer(player, presets);
-            PacketDistributor.sendToPlayer(player, SpiceFindingsSync.of(player));
+            PacketDistributor.sendToPlayer(player, DiscoveredSpicesSync.of(player));
         });
     }
 }

@@ -27,34 +27,35 @@ import net.minecraft.world.level.saveddata.SavedData;
 import com.drunkencod.spice_road.Constants;
 
 /**
- * The world's record of which raw Spice items each player has found, saved
+ * The world's record of which raw Spice items each player has discovered, saved
  * with the world (in the overworld's data storage, like {@code CellDiscoveries}).
- * Keyed by item ID rather than by the {@code Spice} enum, so datapack-added
- * Spices are recorded too. The {@code spices_found} stat only counts them; a
- * counter can't tell whether a Spice is new, so this set decides that.
+ * Keyed by item ID rather than by the {@code Spice} enum. The
+ * {@code spices_discovered} stat only counts them; a counter can't tell whether
+ * a Spice is new, so this set decides that.
  */
-public final class SpiceFindings extends SavedData {
+public final class DiscoveredSpices extends SavedData {
 
+    /** Kept from before discoveries were called that, so existing worlds keep their data. */
     private static final String NAME = Constants.MOD_ID + "_spice_findings";
 
-    private static final SavedData.Factory<SpiceFindings> FACTORY = new SavedData.Factory<>(SpiceFindings::new,
-            SpiceFindings::load, DataFixTypes.LEVEL);
+    private static final SavedData.Factory<DiscoveredSpices> FACTORY = new SavedData.Factory<>(DiscoveredSpices::new,
+            DiscoveredSpices::load, DataFixTypes.LEVEL);
 
-    private final Map<UUID, Set<ResourceLocation>> found = new HashMap<>();
+    private final Map<UUID, Set<ResourceLocation>> discovered = new HashMap<>();
 
-    private record PlayerFindings(UUID player, List<String> spices) {
+    private record PlayerDiscoveries(UUID player, List<String> spices) {
 
-        private static final Codec<PlayerFindings> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                UUIDUtil.CODEC.fieldOf("player").forGetter(PlayerFindings::player),
-                Codec.STRING.listOf().fieldOf("spices").forGetter(PlayerFindings::spices))
-                .apply(instance, PlayerFindings::new));
+        private static final Codec<PlayerDiscoveries> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                UUIDUtil.CODEC.fieldOf("player").forGetter(PlayerDiscoveries::player),
+                Codec.STRING.listOf().fieldOf("spices").forGetter(PlayerDiscoveries::spices))
+                .apply(instance, PlayerDiscoveries::new));
     }
 
     /**
      * @param server The server.
-     * @return The world's findings, created empty if there are none yet.
+     * @return The world's discovered Spices, created empty if there are none yet.
      */
-    public static SpiceFindings of(MinecraftServer server) {
+    public static DiscoveredSpices of(MinecraftServer server) {
         return server.overworld().getDataStorage().computeIfAbsent(FACTORY, NAME);
     }
 
@@ -70,29 +71,29 @@ public final class SpiceFindings extends SavedData {
                 : ResourceLocation.tryParse(id);
     }
 
-    private static SpiceFindings load(CompoundTag tag, HolderLookup.Provider registries) {
-        SpiceFindings findings = new SpiceFindings();
+    private static DiscoveredSpices load(CompoundTag tag, HolderLookup.Provider registries) {
+        DiscoveredSpices loaded = new DiscoveredSpices();
         for (Tag saved : tag.getList("players", Tag.TAG_COMPOUND)) {
-            PlayerFindings.CODEC.parse(NbtOps.INSTANCE, saved).resultOrPartial(
-                    error -> Constants.LOG.error("Couldn't load a player's found Spices: {}", error))
+            PlayerDiscoveries.CODEC.parse(NbtOps.INSTANCE, saved).resultOrPartial(
+                    error -> Constants.LOG.error("Couldn't load a player's discovered Spices: {}", error))
                     .ifPresent(player -> {
                         for (String id : player.spices()) {
                             ResourceLocation item = parseId(id);
                             if (item != null)
-                                findings.found.computeIfAbsent(player.player(), uuid -> new HashSet<>()).add(item);
+                                loaded.discovered.computeIfAbsent(player.player(), uuid -> new HashSet<>()).add(item);
                         }
                     });
         }
-        return findings;
+        return loaded;
     }
 
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider registries) {
         ListTag players = new ListTag();
-        found.forEach((player, items) -> {
+        discovered.forEach((player, items) -> {
             if (!items.isEmpty())
-                players.add(PlayerFindings.CODEC.encodeStart(NbtOps.INSTANCE,
-                        new PlayerFindings(player, items.stream().sorted().map(ResourceLocation::toString).toList()))
+                players.add(PlayerDiscoveries.CODEC.encodeStart(NbtOps.INSTANCE,
+                        new PlayerDiscoveries(player, items.stream().sorted().map(ResourceLocation::toString).toList()))
                         .getOrThrow());
         });
         tag.put("players", players);
@@ -100,27 +101,27 @@ public final class SpiceFindings extends SavedData {
     }
 
     /**
-     * Remembers that a player found a Spice.
+     * Remembers that a player discovered a Spice.
      *
      * @param player A player's UUID.
      * @param item   The ID of the Spice's raw item.
      * @return Whether it was new to that player.
      */
     public boolean add(UUID player, ResourceLocation item) {
-        boolean added = found.computeIfAbsent(player, uuid -> new HashSet<>()).add(item);
+        boolean added = discovered.computeIfAbsent(player, uuid -> new HashSet<>()).add(item);
         if (added)
             setDirty();
         return added;
     }
 
     /**
-     * Forgets every Spice a player has found.
+     * Forgets every Spice a player has discovered.
      *
      * @param player A player's UUID.
-     * @return How many Spices that player had found.
+     * @return How many Spices that player had discovered.
      */
     public int clear(UUID player) {
-        Set<ResourceLocation> items = found.remove(player);
+        Set<ResourceLocation> items = discovered.remove(player);
         if (items == null || items.isEmpty())
             return 0;
         setDirty();
@@ -129,30 +130,30 @@ public final class SpiceFindings extends SavedData {
 
     /**
      * @param player A player's UUID.
-     * @return The IDs of the Spices that player has found; a copy.
+     * @return The IDs of the Spices that player has discovered; a copy.
      */
     public Set<ResourceLocation> itemsOf(UUID player) {
-        Set<ResourceLocation> items = found.get(player);
+        Set<ResourceLocation> items = discovered.get(player);
         return items == null ? new HashSet<>() : new HashSet<>(items);
     }
 
     /**
      * @param player A player's UUID.
      * @param items  The IDs of the Spices to look for.
-     * @return Whether that player has found every one of them; {@code false}
+     * @return Whether that player has discovered every one of them; {@code false}
      *         if {@code items} is empty.
      */
-    public boolean hasFoundAll(UUID player, Collection<ResourceLocation> items) {
-        Set<ResourceLocation> have = found.get(player);
+    public boolean hasDiscoveredAll(UUID player, Collection<ResourceLocation> items) {
+        Set<ResourceLocation> have = discovered.get(player);
         return !items.isEmpty() && have != null && have.containsAll(items);
     }
 
     /**
      * @param player A player's UUID.
-     * @return How many different Spices that player has found.
+     * @return How many different Spices that player has discovered.
      */
     public int count(UUID player) {
-        Set<ResourceLocation> items = found.get(player);
+        Set<ResourceLocation> items = discovered.get(player);
         return items == null ? 0 : items.size();
     }
 }

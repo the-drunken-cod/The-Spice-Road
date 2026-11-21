@@ -59,10 +59,11 @@ public class SpiceVineBlock extends VineBlock implements BonemealableBlock {
             Direction.SOUTH, Direction.WEST);
 
     /**
-     * On average, one in this many random ticks advances a ripening stage at a
-     * 1.0 growth speed.
+     * On average, a vanilla wheat stage takes this many random ticks on
+     * moist farmland. A vine ripens in as many ticks per vanilla stage at a 1.0
+     * growth speed, see {@link SpiceGrowth#perStage}.
      */
-    private static final int BASE_GROWTH_TICKS_PER_STAGE = 5;
+    private static final int BASE_GROWTH_TICKS_PER_STAGE = 3;
 
     private final Spice spice;
     private final Supplier<? extends Item> productItem;
@@ -107,7 +108,8 @@ public class SpiceVineBlock extends VineBlock implements BonemealableBlock {
         if (!current.is(this) || isRipe(current) || !canRipen(level, pos))
             return;
 
-        double multiplier = Services.CONFIG.getSpicePlantGrowthSpeedMultiplier(spice.getTier());
+        double multiplier = SpiceGrowth.perStage(Services.CONFIG.getSpicePlantGrowthSpeedMultiplier(spice.getTier()),
+                Constants.SPICE_VINE_GROWTH_STAGES);
         if (random.nextDouble() < multiplier / BASE_GROWTH_TICKS_PER_STAGE)
             level.setBlock(pos, current.setValue(AGE, current.getValue(AGE) + 1), Block.UPDATE_CLIENTS);
     }

@@ -25,7 +25,7 @@ import com.drunkencod.spice_road.registry.ModBlocks;
 import com.drunkencod.spice_road.registry.ModMenus;
 import com.drunkencod.spice_road.spice.SpiceProfileSync;
 import com.drunkencod.spice_road.spice.effect.SeasoningEffectSync;
-import com.drunkencod.spice_road.stats.SpiceFindingsSync;
+import com.drunkencod.spice_road.stats.DiscoveredSpicesSync;
 
 /**
  * Fabric client-only entry point. Keep this limited to client-only setup that
@@ -43,7 +43,7 @@ public class SpiceRoadClientMod implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(SpiceProfileSync.TYPE, (payload, context) -> payload.handle());
         ClientPlayNetworking.registerGlobalReceiver(SeasoningEffectSync.TYPE, (payload, context) -> payload.handle());
         ClientPlayNetworking.registerGlobalReceiver(MixPresetSync.TYPE, (payload, context) -> payload.handle());
-        ClientPlayNetworking.registerGlobalReceiver(SpiceFindingsSync.TYPE, (payload, context) -> payload.handle());
+        ClientPlayNetworking.registerGlobalReceiver(DiscoveredSpicesSync.TYPE, (payload, context) -> payload.handle());
         ClientPlayNetworking.registerGlobalReceiver(GrinderViewPayload.TYPE, (payload, context) -> payload.handle());
         SpiceGrinderScreen.registerViewHandler();
         FlavorFolio.registerPageTypes();

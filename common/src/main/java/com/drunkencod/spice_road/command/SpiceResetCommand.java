@@ -20,11 +20,11 @@ import com.drunkencod.spice_road.grinder.GrinderView;
 import com.drunkencod.spice_road.grinder.SpiceGrinderMenu;
 import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.stats.ModStats;
-import com.drunkencod.spice_road.stats.SpiceFindings;
-import com.drunkencod.spice_road.stats.SpiceFindingsSync;
+import com.drunkencod.spice_road.stats.DiscoveredSpices;
+import com.drunkencod.spice_road.stats.DiscoveredSpicesSync;
 
 /**
- * {@code /spice_road reset found_spices}, {@code unlocked_cells}, {@code stats}
+ * {@code /spice_road reset discovered_spices}, {@code unlocked_cells}, {@code stats}
  * and {@code everything}: wipe a player's progress, together with the
  * statistics counting it. Anyone may reset themselves (unless the server config
  * turns that off); naming another player takes operator permission.
@@ -38,11 +38,11 @@ final class SpiceResetCommand {
     private static final String CONFIRM = "confirm";
     private static final String PLAYER = "player";
 
-    private static final Reset FOUND_SPICES = Reset.of("found_spices", List.of(ModStats.SPICES_FOUND),
-            player -> SpiceFindings.of(player.server).count(player.getUUID()),
+    private static final Reset DISCOVERED_SPICES = Reset.of("discovered_spices", List.of(ModStats.SPICES_DISCOVERED),
+            player -> DiscoveredSpices.of(player.server).count(player.getUUID()),
             player -> {
-                int removed = SpiceFindings.of(player.server).clear(player.getUUID());
-                Services.NETWORK.sendToPlayer(player, SpiceFindingsSync.of(player));
+                int removed = DiscoveredSpices.of(player.server).clear(player.getUUID());
+                Services.NETWORK.sendToPlayer(player, DiscoveredSpicesSync.of(player));
                 return removed;
             });
 
@@ -61,7 +61,7 @@ final class SpiceResetCommand {
             player -> (int) ModStats.all().stream().filter(stat -> ModStats.get(player, stat) != 0).count());
 
     private static final Reset EVERYTHING = new Reset("everything", ModStats.all(), null, null,
-            List.of(FOUND_SPICES, UNLOCKED_CELLS, STATS));
+            List.of(DISCOVERED_SPICES, UNLOCKED_CELLS, STATS));
 
     /**
      * One kind of progress that can be reset.
@@ -97,7 +97,7 @@ final class SpiceResetCommand {
     static LiteralArgumentBuilder<CommandSourceStack> build() {
         LiteralArgumentBuilder<CommandSourceStack> reset = Commands.literal("reset")
                 .requires(source -> source.hasPermission(2) || Services.CONFIG.isCommandPlayerResetAllowed());
-        for (Reset kind : List.of(FOUND_SPICES, UNLOCKED_CELLS, STATS, EVERYTHING)) {
+        for (Reset kind : List.of(DISCOVERED_SPICES, UNLOCKED_CELLS, STATS, EVERYTHING)) {
             reset.then(Commands.literal(kind.name())
                     .executes(context -> run(context.getSource(), kind, context.getSource().getPlayerOrException(),
                             false))

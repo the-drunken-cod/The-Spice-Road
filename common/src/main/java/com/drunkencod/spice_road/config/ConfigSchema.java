@@ -511,9 +511,9 @@ public final class ConfigSchema {
 
     // #region Stats
 
-    /** Ticks between checks of each player's inventory for newly found Spices. */
-    public static final ConfigOption<Integer> STATS_FOUND_SCAN_INTERVAL_TICKS = add(
-            ConfigOption.ofInt(STATS, "foundScanIntervalTicks", 100, 0, 1200));
+    /** Ticks between checks of each player's inventory for newly discovered Spices. */
+    public static final ConfigOption<Integer> STATS_DISCOVERY_SCAN_INTERVAL_TICKS = add(
+            ConfigOption.ofInt(STATS, "discoveryScanIntervalTicks", 100, 0, 1200));
 
     // #region Commands
 

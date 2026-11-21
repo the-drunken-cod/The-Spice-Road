@@ -8,7 +8,24 @@ import net.minecraft.util.RandomSource;
  */
 public final class SpiceGrowth {
 
+    /** Growth stages of vanilla wheat, the reference for a {@code 1.0} growth speed. */
+    public static final int VANILLA_CROP_STAGES = 7;
+
     private SpiceGrowth() {
+    }
+
+    /**
+     * Converts a growth-speed multiplier into one that applies per growth stage,
+     * so a Spice with few stages takes about as long to fully grow as one with
+     * many. At {@code 1.0}, a block of any stage count then takes roughly as
+     * long as vanilla wheat ({@value #VANILLA_CROP_STAGES} stages) to ripen.
+     *
+     * @param multiplier The configured growth-speed multiplier.
+     * @param stages     The number of growth stages the block advances through.
+     * @return The multiplier to apply to every single stage.
+     */
+    public static double perStage(double multiplier, int stages) {
+        return multiplier * stages / VANILLA_CROP_STAGES;
     }
 
     /**

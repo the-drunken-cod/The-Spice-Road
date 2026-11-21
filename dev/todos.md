@@ -321,8 +321,22 @@
         - `SpiceProfiles#getEffectiveMixTotal()` returns the averaged Effective Profile times the spice count; the tooltip and recipe viewer pass the spice count as bar scale.
     - [x] When calculating the final flavor values for a spice mix specifically, for axes that oppose each other, the weakest axes should be multiplied by a constant (0.5 by default) before being summed, to make mixes with components that oppose each other less contradictory.
         - Server config `flavor.mixOpposingFactor` (default 0.5, `1` disables it).
+- [x] Rebalancing:
+    - [x] Scale growth speed config values based on max crop age, so `1.0` equals a similar amount of time it takes for vanilla wheat to fully grow.
+        - `SpiceGrowth#perStage()` multiplies the tier multiplier by `stages / 7` for plants, vines and fruiting leaves. The vine and leaf base ticks per stage are now 3 and 12 (4x vanilla, still deliberately slow).
+    - [x] Breaking spice crop plants should always drop at least one seeds item, unless the player has bad luck.
+        - The break loot table has a single seed pool at `harvest_seed_chance` 1.0, so only Bad Luck lowers it. Right-click harvesting of plants rolls that same loot table (`Block.getDrops`) and resets the age; Hand-Pick Spices get their spice added on top.
+    - [x] Only use the spice seed items for tracking found spice types, as spices can be traded for, which shouldn't count as finding them.
+        - Planting items (seeds, cuttings, saplings, vine segments) map to their Spice's raw item ID, which is still what is stored. Datapack-added Spices are no longer tracked, as they have no planting item.
+    - [x] Rename "found spices" to "discovered spices".
+        - Classes, stat, criterion, command, config option and lang keys. The saved data file name is unchanged so existing worlds keep their discoveries.
+- [ ] Advancements:
+    - [ ] Silent advancements for finding every spice.
+    - [ ] Progressive milestones for amount of found spices; 1, 5, 10, 20, all.
+- [ ] Replace Spice Trader mason sounds.
 
 ### Down the line
+- [ ] Spice Rack "Restock" button to automatically place all spices in the player inventory of the same type as the ones contained in the Rack into it.
 - [ ] Add WTHIT / Jade support for blockentities:
     - [ ] Drying Rack (e.g. `Time left (unheated): 01:35`):
         - Drying time remaining.
