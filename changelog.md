@@ -9,6 +9,7 @@
 - **Changes:**
     - The tier growth speed multipliers (`cultivation.growthSpeed`) now account for how many growth stages a spice plant, vine or fruiting leaf has, so `1.0` takes about as long to fully grow as vanilla wheat for all of them. Plants with fewer stages grow slower per stage than before, and vines and fruiting leaves are slower overall.
     - Breaking a spice plant of any age now always drops its seeds, instead of only sometimes when mature. Bad Luck can still make it drop nothing, via the `harvestLuck.seedChanceBonus` config.
+    - The Spice Rack and Spice Grinder GUIs now draw their item slots from a texture (`textures/gui/spice_grinder/slot.png` and `slot_dark.png`) instead of plain gray squares.
     - Right-click harvesting a spice plant now drops the same loot as breaking it (including the seeds, which didn't drop reliably before), while the plant stays. Datapack loot table changes and loot modifiers apply to it too.
     - With `tooltip.animateAxes` on, only the bars of flavor tooltips animate now. The numeric values show their final value right away. The option is now called "Animate Flavor Bars".
     - Spices are now discovered by having their seeds, cuttings, sapling or vine in your inventory, instead of the raw spice, since raw spices can be traded for. Discoveries you already made are kept.

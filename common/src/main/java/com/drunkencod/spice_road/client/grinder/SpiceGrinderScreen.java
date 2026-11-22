@@ -42,6 +42,7 @@ import net.minecraft.world.item.Item;
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.client.GuiBackground;
 import com.drunkencod.spice_road.client.GuiHelpLabel;
+import com.drunkencod.spice_road.client.GuiSlot;
 import com.drunkencod.spice_road.grinder.GrinderActions;
 import com.drunkencod.spice_road.grinder.GrinderIntentPayload;
 import com.drunkencod.spice_road.grinder.GrinderLayout;
@@ -659,8 +660,7 @@ public class SpiceGrinderScreen extends AbstractContainerScreen<SpiceGrinderMenu
                 GrinderLayout.LIST_HEIGHT, COLOR_PANEL);
         panel(graphics, leftPos + GrinderLayout.PANEL_X, topPos + GrinderLayout.PANEL_Y, GrinderLayout.PANEL_WIDTH,
                 GrinderLayout.PANEL_HEIGHT, COLOR_PANEL);
-        graphics.fill(leftPos + GrinderLayout.FOOD_SLOT_X - 1, topPos + GrinderLayout.FOOD_SLOT_Y - 1,
-                leftPos + GrinderLayout.FOOD_SLOT_X + 17, topPos + GrinderLayout.FOOD_SLOT_Y + 17, 0xFF555555);
+        slotFrame(graphics, GrinderLayout.FOOD_SLOT_X, GrinderLayout.FOOD_SLOT_Y);
         if (showsLockedFood()) {
             ItemStack food = view().food();
             graphics.renderItem(food, leftPos + GrinderLayout.FOOD_SLOT_X, topPos + GrinderLayout.FOOD_SLOT_Y);
@@ -736,9 +736,9 @@ public class SpiceGrinderScreen extends AbstractContainerScreen<SpiceGrinderMenu
         return running() && !view().food().isEmpty();
     }
 
+    /** Draws the slot texture around the item area at {@code (x, y)}, relative to the GUI. */
     private void slotFrame(GuiGraphics graphics, int x, int y) {
-        graphics.fill(leftPos + x - 1, topPos + y - 1, leftPos + x + 17, topPos + y + 17, 0xFF555555);
-        graphics.fill(leftPos + x, topPos + y, leftPos + x + 16, topPos + y + 16, 0xFF8B8B8B);
+        GuiSlot.draw(graphics, leftPos + x, topPos + y);
     }
 
     private static void panel(GuiGraphics graphics, int x, int y, int width, int height, int fill) {

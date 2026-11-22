@@ -9,19 +9,18 @@ import net.minecraft.world.inventory.Slot;
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.client.GuiBackground;
 import com.drunkencod.spice_road.client.GuiHelpLabel;
+import com.drunkencod.spice_road.client.GuiSlot;
 import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.rack.SpiceRackMenu;
 
 /**
  * The Spice Rack GUI: the rack's two tiers of four slots above the player's
- * inventory, drawn with the mod's shared background and plain slot frames.
+ * inventory, drawn with the mod's shared background and slot texture.
  */
 public class SpiceRackScreen extends AbstractContainerScreen<SpiceRackMenu> {
 
     private static final int COLOR_LABEL_LIGHT = 0xFF404040;
     private static final int COLOR_LABEL_DARK = 0xFFE0E0E0;
-    private static final int COLOR_SLOT_BORDER = 0xFF555555;
-    private static final int COLOR_SLOT = 0xFF8B8B8B;
     /** Gap between the help label and the GUI's right edge. */
     private static final int HELP_MARGIN = 8;
 
@@ -48,11 +47,8 @@ public class SpiceRackScreen extends AbstractContainerScreen<SpiceRackMenu> {
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         GuiBackground.draw(graphics, leftPos, topPos, imageWidth, imageHeight);
-        for (Slot slot : menu.slots) {
-            graphics.fill(leftPos + slot.x - 1, topPos + slot.y - 1, leftPos + slot.x + 17, topPos + slot.y + 17,
-                    COLOR_SLOT_BORDER);
-            graphics.fill(leftPos + slot.x, topPos + slot.y, leftPos + slot.x + 16, topPos + slot.y + 16, COLOR_SLOT);
-        }
+        for (Slot slot : menu.slots)
+            GuiSlot.draw(graphics, leftPos + slot.x, topPos + slot.y);
     }
 
     @Override
