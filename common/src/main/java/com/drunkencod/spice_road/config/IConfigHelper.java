@@ -555,8 +555,9 @@ public interface IConfigHelper {
     boolean isTooltipShiftBypassed();
 
     /**
-     * Client-side. Whether Flavor Axis tooltips count their values and bars up
-     * from zero whenever they appear, instead of showing them immediately.
+     * Client-side. Whether Flavor Axis tooltips grow their bars from zero
+     * whenever they appear, instead of showing them immediately. The numbers
+     * are never animated.
      *
      * @return Whether Flavor Axis tooltips are animated.
      */
@@ -565,8 +566,8 @@ public interface IConfigHelper {
     /**
      * Client-side.
      *
-     * @return The duration, in milliseconds, of the Flavor Axis tooltip
-     *         count-up.
+     * @return The duration, in milliseconds, of the Flavor Axis tooltip bar
+     *         animation.
      */
     int getTooltipAnimationDurationMs();
 

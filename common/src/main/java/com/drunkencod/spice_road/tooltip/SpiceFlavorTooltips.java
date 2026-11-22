@@ -34,9 +34,9 @@ import com.drunkencod.spice_road.spice.SpiceProfile;
  * Padding is measured in pixels (see {@link #setTextWidthMeasurer}), so the
  * bars line up despite the proportional font and adapt to the current locale.
  * <p>
- * Scores count up from zero when the lines appear (see
- * {@link FlavorTooltipAnimator}), while the layout stays sized for the final
- * scores.
+ * The bars grow from zero when the lines appear (see
+ * {@link FlavorTooltipAnimator}), while the numbers are always the final
+ * scores and the layout stays sized for them.
  */
 public class SpiceFlavorTooltips {
 
@@ -115,7 +115,7 @@ public class SpiceFlavorTooltips {
      * @param profile  The Spice Profile to format
      * @param barScale Score magnitude at which a bar is full, e.g. {@code 1}
      *                 for a single spice
-     * @param animated Whether the scores count up from zero (see
+     * @param animated Whether the bars grow from zero (see
      *                 {@link FlavorTooltipAnimator}); pass {@code false} where
      *                 the lines aren't re-formatted every frame
      * @return One tooltip line per Flavor Axis
@@ -124,7 +124,7 @@ public class SpiceFlavorTooltips {
         boolean bothLabels = Services.CONFIG.isTooltipBothAxisLabelsShown();
         boolean showValues = Services.CONFIG.isTooltipAxisValueShown();
         if (!Services.CONFIG.isTooltipBarsShown())
-            return formatPlainLines(profile, barScale, animated, bothLabels, showValues);
+            return formatPlainLines(profile, bothLabels, showValues);
         Padder padder = Padder.measure();
 
         int labelWidth;
@@ -146,14 +146,14 @@ public class SpiceFlavorTooltips {
             barWidths.add(width(Component.literal(barText(halfSteps, false))));
         int barWidth = padder.alignedWidth(barWidths, padder::isPaddable);
 
-        // Layout above is sized for the final values, so it stays put while counting up
+        // Only the bars grow; the layout is sized for the final scores, so it stays put meanwhile
         double progress = animationProgress(profile, barScale, animated);
 
         List<Component> lines = new ArrayList<>(FlavorAxis.values().length);
         for (FlavorAxis axis : FlavorAxis.values()) {
             double value = profile.get(axis);
-            lines.add(formatLine(axis, value >= 0D, FlavorTooltipAnimator.displayed(value, barScale, progress),
-                    barScale, bothLabels, showValues, padder, labelWidth, barWidth));
+            lines.add(formatLine(axis, value, FlavorTooltipAnimator.displayed(value, barScale, progress), barScale,
+                    bothLabels, showValues, padder, labelWidth, barWidth));
         }
 
         return lines;
@@ -162,9 +162,9 @@ public class SpiceFlavorTooltips {
     /**
      * @param profile  The Spice Profile being shown
      * @param barScale Score magnitude at which a bar is full
-     * @param animated Whether the scores count up from zero
-     * @return How far along the count-up is, from {@code 0} to {@code 1}; always
-     *         {@code 1} if not {@code animated}
+     * @param animated Whether the bars grow from zero
+     * @return How far along the bar animation is, from {@code 0} to {@code 1};
+     *         always {@code 1} if not {@code animated}
      */
     private static double animationProgress(SpiceProfile profile, double barScale, boolean animated) {
         return animated
@@ -178,29 +178,25 @@ public class SpiceFlavorTooltips {
      * bar, followed by its score if {@code showValues} is set (e.g.
      * {@code "Spicy: 0.5"}).
      *
+     * There is no bar to animate, so the lines never change.
+     *
      * @param profile    The Spice Profile to format
-     * @param barScale   Score magnitude at which a bar would be full, which
-     *                   paces the count-up
-     * @param animated   Whether the scores count up from zero
      * @param bothLabels Whether to show both pole labels
      * @param showValues Whether to show the scores
      * @return One tooltip line per Flavor Axis
      */
-    private static List<Component> formatPlainLines(SpiceProfile profile, double barScale, boolean animated,
-            boolean bothLabels, boolean showValues) {
+    private static List<Component> formatPlainLines(SpiceProfile profile, boolean bothLabels, boolean showValues) {
         Padder padder = Padder.measure();
         int rowsWidth = showValues ? valueRowsWidth(profile, bothLabels, padder) : 0;
-        double progress = animationProgress(profile, barScale, animated);
         List<Component> lines = new ArrayList<>(FlavorAxis.values().length);
         for (FlavorAxis axis : FlavorAxis.values()) {
             double value = profile.get(axis);
             boolean positive = value >= 0D;
             MutableComponent line = Component.empty().append(axisLabel(axis, positive, bothLabels));
             if (showValues) {
-                double shown = FlavorTooltipAnimator.displayed(value, barScale, progress);
                 line.append(valueSeparator())
-                        .append(padder.build(rowsWidth - valueRowWidth(axis, positive, shown, bothLabels)))
-                        .append(valueNumber(axis, positive, shown));
+                        .append(padder.build(rowsWidth - valueRowWidth(axis, positive, value, bothLabels)))
+                        .append(valueNumber(axis, positive, value));
             }
             lines.add(line);
         }
@@ -230,9 +226,9 @@ public class SpiceFlavorTooltips {
      * Formats a single Flavor Axis score as a tooltip line.
      *
      * @param axis       The Flavor Axis
-     * @param positive   Which pole the line is on, which stays the same while
-     *                   {@code value} is animated
-     * @param value      Score to show, which may be partway to the final score
+     * @param value      The final score, which is the number shown and decides
+     *                   which pole the line is on
+     * @param barValue   Score the bar shows, which may be partway to {@code value}
      * @param barScale   Score magnitude at which the bar is full
      * @param bothLabels Whether to show both pole labels
      * @param showValues Whether to show the scaled value after the label
@@ -241,11 +237,12 @@ public class SpiceFlavorTooltips {
      * @param barWidth   Common width of the space on either side of the brackets, which a bar fills
      * @return The formatted tooltip line
      */
-    private static Component formatLine(FlavorAxis axis, boolean positive, double value, double barScale,
+    private static Component formatLine(FlavorAxis axis, double value, double barValue, double barScale,
             boolean bothLabels, boolean showValues, Padder padder, int labelWidth, int barWidth) {
+        boolean positive = value >= 0D;
         // Exactly 0 shows an empty bar, any other score shows at least a half step
-        int halfSteps = value == 0D ? 0
-                : Math.max(1, (int) Math.round(Math.min(Math.abs(value) / barScale, 1D) * BAR_LENGTH * 2));
+        int halfSteps = barValue == 0D ? 0
+                : Math.max(1, (int) Math.round(Math.min(Math.abs(barValue) / barScale, 1D) * BAR_LENGTH * 2));
         Component bar = Component.literal(barText(halfSteps, positive)).withColor(axis.getColor(positive));
         Component leftBar = positive ? Component.empty() : bar;
 

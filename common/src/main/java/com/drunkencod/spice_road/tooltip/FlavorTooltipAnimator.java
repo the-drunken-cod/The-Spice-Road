@@ -6,12 +6,12 @@ import java.util.Map;
 import com.drunkencod.spice_road.spice.SpiceProfile;
 
 /**
- * Drives the count-up of Flavor Axis tooltips. Tooltips are rebuilt every
+ * Drives the bar animation of Flavor Axis tooltips. Tooltips are rebuilt every
  * frame, so the start of each animation is remembered per shown
  * {@link SpiceProfile}, and forgotten once its tooltip hasn't been requested
  * for {@link #GAP_MS}, so it replays the next time it appears.
  * <p>
- * Values advance in whole steps along an ease-out curve, so ticks come
+ * Bar values advance in whole steps along an ease-out curve, so ticks come
  * quickly at first and the gaps between them grow towards the end.
  */
 final class FlavorTooltipAnimator {
