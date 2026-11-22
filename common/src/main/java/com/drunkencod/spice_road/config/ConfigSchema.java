@@ -113,6 +113,15 @@ public final class ConfigSchema {
      */
     public static final ConfigSection SOIL_ANALYZER_ITEM = ConfigSection.root(ConfigFile.COMMON,
             "soilAnalyzerItem");
+    /** How the Psychrometer reads the local Climate. */
+    public static final ConfigSection PSYCHROMETER = ConfigSection.root(ConfigFile.SERVER, "psychrometer");
+    /**
+     * Whether the Psychrometer exists and how many readings a soaking lasts.
+     * Read when datapacks load and when item components are set up, so it
+     * lives in the common file.
+     */
+    public static final ConfigSection PSYCHROMETER_ITEM = ConfigSection.root(ConfigFile.COMMON,
+            "psychrometerItem");
     /** Behavior around other mods' placeable food items. */
     public static final ConfigSection COMPAT = ConfigSection.root(ConfigFile.SERVER, "compat");
     /** Which optional mods get recipes loaded. */
@@ -566,6 +575,31 @@ public final class ConfigSchema {
     /** Soil Samples one Soil Analyzer survives; {@code 0} makes it unbreakable. */
     public static final ConfigOption<Integer> SOIL_ANALYZER_DURABILITY = add(
             ConfigOption.ofInt(SOIL_ANALYZER_ITEM, "durability", 65, 0, 4096)
+                    .restart(ConfigOption.Restart.GAME));
+
+    // #region Psychrometer
+
+    /** Seconds a player holds a soaked Psychrometer up to take one reading. */
+    public static final ConfigOption<Double> PSYCHROMETER_SAMPLE_SECONDS = add(
+            ConfigOption.ofDouble(PSYCHROMETER, "sampleSeconds", 15.0, 0.5, 360.0));
+
+    /**
+     * Whether the Psychrometer only reads above the world generation surface and
+     * water level, so caves and the inside of mountains can't be measured.
+     */
+    public static final ConfigOption<Boolean> PSYCHROMETER_REQUIRE_SURFACE = add(
+            ConfigOption.ofBoolean(PSYCHROMETER, "requireSurface", true));
+
+    /** Whether the Psychrometer works and its recipes load. */
+    public static final ConfigOption<Boolean> PSYCHROMETER_ENABLED = add(
+            ConfigOption.ofBoolean(PSYCHROMETER_ITEM, "enabled", true));
+
+    /**
+     * Readings one soaking of a Psychrometer lasts; {@code 0} makes it stay
+     * soaked forever.
+     */
+    public static final ConfigOption<Integer> PSYCHROMETER_DURABILITY = add(
+            ConfigOption.ofInt(PSYCHROMETER_ITEM, "durability", 8, 0, 4096)
                     .restart(ConfigOption.Restart.GAME));
 
     // #region Compat

@@ -673,6 +673,36 @@ public interface IConfigHelper {
     int getSoilAnalyzerDurability();
 
     /**
+     * @return Seconds a player holds a soaked Psychrometer up to take one
+     *         reading.
+     */
+    double getPsychrometerSampleSeconds();
+
+    /**
+     * @return Whether the Psychrometer only reads above the world generation
+     *         surface and water level.
+     */
+    boolean isPsychrometerSurfaceRequired();
+
+    /**
+     * Part of the common config, so it's readable before any world exists, but
+     * only consulted when datapacks load (the recipes) and while the item is
+     * used.
+     *
+     * @return Whether the Psychrometer works and its recipes load.
+     */
+    boolean isPsychrometerEnabled();
+
+    /**
+     * Part of the common config. Read once when item components are set up,
+     * so changing it needs a restart.
+     *
+     * @return Readings one soaking of a Psychrometer lasts, or {@code 0} if it
+     *         never dries.
+     */
+    int getPsychrometerDurability();
+
+    /**
      * @return The most spices of all kinds one Spice Mix holds.
      */
     int getSpiceMixCapacity();

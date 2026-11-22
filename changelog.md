@@ -3,10 +3,17 @@
 ## `0.1.0-alpha.10`
 
 - **Features:**
+    - Added the Psychrometer, which tells the Climate of the spot you stand in. Craft a Dry Psychrometer, then soak it by crafting it together with a water bucket or water bottle (the empty container is returned). Hold right-click with the Soaked Psychrometer for a while, outdoors, to get a reading.
+        - It needs you to be at or above the world generation surface and the water level, so caves and the insides of mountains can't be measured. Dimensions that find their ground by scanning down (the Nether and End scaffolds) skip this rule.
+        - Every reading wears it, and when its durability runs out it dries out into a Dry Psychrometer instead of breaking. Enchantments and the name carry over.
+        - Configurable in the server config (`psychrometer`): hold time (15 seconds by default) and whether the surface is required. The common config (`psychrometerItem`) can turn the items and their recipes off (recipes apply on `/reload`) and set how many readings a soaking lasts (8 by default, `0` keeps it soaked; restart required).
+        - Datapacks can add other water containers with the `#spice_road:water_containers` item tag.
+    - Added the `spice_road:crafting_soak_psychrometer` recipe type, which works like a shapeless recipe but only accepts plain water bottles as potions and carries the Psychrometer's enchantments and name over.
     - Added a chain of advancements for the number of spices you have discovered: "Seed of an Idea" (1), "Budding Botanist" (5), "Seasoned Traveler" (10) and "Spice Connoisseur" (20), leading up to "Gone Where the Pepper Grows" (all).
     - Added a silent advancement for every spice, `spice_road:discovered_spice/<spice>` (e.g. `spice_road:discovered_spice/saffron`), granted when you discover it. They have no display, so they never show up as a toast or in the advancement screen, and are meant as parents or requirements for modpacks, datapacks and other mods.
     - Added the `spice_road:spice_discovered` criterion for datapacks, which is met by having discovered a given `spice` (a raw spice item ID), a `count` of different spices (a number or `min`/`max` range), or both.
 - **Changes:**
+    - The Soil Analyzer can now be enchanted with durability enchantments (Unbreaking and Mending) and Curse of Vanishing, as can the Soaked Psychrometer.
     - The tier growth speed multipliers (`cultivation.growthSpeed`) now account for how many growth stages a spice plant, vine or fruiting leaf has, so `1.0` takes about as long to fully grow as vanilla wheat for all of them. Plants with fewer stages grow slower per stage than before, and vines and fruiting leaves are slower overall.
     - Spice Traders now make different sounds while working, as previously they used the Mason's sounds.
     - Breaking a spice plant of any age now always drops its seeds, instead of only sometimes when mature. Bad Luck can still make it drop nothing, via the `harvestLuck.seedChanceBonus` config.

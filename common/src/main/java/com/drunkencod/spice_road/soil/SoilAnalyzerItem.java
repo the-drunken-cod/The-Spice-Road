@@ -14,7 +14,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
@@ -39,6 +38,7 @@ import net.minecraft.world.phys.Vec3;
 
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.advancement.ModCriteriaTriggers;
+import com.drunkencod.spice_road.item.UseProgress;
 import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.registry.ModDataComponents;
 import com.drunkencod.spice_road.registry.ModItems;
@@ -63,20 +63,10 @@ public class SoilAnalyzerItem extends Item {
     private static final String SAMPLES_TOOLTIP_KEY = Constants.MOD_ID + ".tooltip.soil_analyzer_samples";
     private static final String MESSAGE_PREFIX = Constants.MOD_ID + ".message.soil_analyzer.";
 
-    /** Segments of the progress bar shown above the hotbar. */
-    private static final int BAR_SEGMENTS = 8;
-    /** Ticks between two progress bar updates. */
-    private static final int PROGRESS_INTERVAL_TICKS = 2;
     /** Ticks between two digging sounds. */
     private static final int SOUND_INTERVAL_TICKS = 5;
     /** Ticks of cooldown - like ender pearls and chorus fruit. */
     private static final int USE_COOLDOWN = 20;
-
-    /** Non-filled segment character for the analyzer progress bar. */
-    private static final String BAR_SEGMENT_EMPTY = "\u002d"; // -
-    /** Filled segment character for the analyzer progress bar. */
-    private static final String BAR_SEGMENT_FILLED = "\u25a0"; // ■
-    // private static final String BAR_SEGMENT_FILLED = "\u2588"; // █
 
     /** The block each player is currently taking a sample of, server side. */
     private static final Map<UUID, BlockPos> TARGETS = new ConcurrentHashMap<>();
@@ -180,8 +170,9 @@ public class SoilAnalyzerItem extends Item {
 
         int total = getUseDuration(stack, player);
         int elapsed = total - remainingTicks + 1;
-        if (elapsed == 1 || elapsed % PROGRESS_INTERVAL_TICKS == 0)
-            player.displayClientMessage(progressMessage(elapsed / (double) total), true);
+        if (UseProgress.isUpdateTick(elapsed))
+            player.displayClientMessage(UseProgress.message(MESSAGE_PREFIX + "progress", elapsed / (double) total),
+                    true);
         if (elapsed % SOUND_INTERVAL_TICKS == 0) {
             BlockState state = level.getBlockState(target);
             Vec3 at = hit.getLocation();
@@ -332,19 +323,5 @@ public class SoilAnalyzerItem extends Item {
     private static void tell(Player player, Component message) {
         if (player instanceof ServerPlayer serverPlayer)
             serverPlayer.displayClientMessage(message, true);
-    }
-
-    /**
-     * @param progress How far along the sample is, from {@code 0.0} to {@code 1.0}.
-     * @return The bar and percentage shown above the hotbar.
-     */
-    private static Component progressMessage(double progress) {
-        double clamped = Math.max(0.0, Math.min(1.0, progress));
-        int filled = (int) Math.floor(clamped * BAR_SEGMENTS);
-        MutableComponent bar = Component.literal(BAR_SEGMENT_FILLED.repeat(filled)).withStyle(ChatFormatting.GREEN)
-                .append(Component.literal(BAR_SEGMENT_EMPTY.repeat(BAR_SEGMENTS - filled))
-                        .withStyle(ChatFormatting.DARK_GRAY));
-        int percent = (int) Math.floor(clamped * 100);
-        return Component.translatable(MESSAGE_PREFIX + "progress", bar, (percent < 10 ? "0" : "") + percent);
     }
 }

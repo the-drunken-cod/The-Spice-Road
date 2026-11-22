@@ -19,6 +19,7 @@ import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.registry.FabricCreativeTabHelper;
 import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.registry.ModVillagers;
+import com.drunkencod.spice_road.psychrometer.PsychrometerItem;
 import com.drunkencod.spice_road.soil.SoilAnalyzerItem;
 import com.drunkencod.spice_road.spice.SpiceProfileRegistry;
 import com.drunkencod.spice_road.spice.SpiceProfileSync;
@@ -78,6 +79,11 @@ public class SpiceRoadMod implements ModInitializer {
                         if (durability > 0)
                                 context.modify(ModItems.SOIL_ANALYZER.get(), builder -> builder
                                                 .set(DataComponents.MAX_DAMAGE, durability)
+                                                .set(DataComponents.DAMAGE, 0));
+                        int psychrometerDurability = PsychrometerItem.configuredDurability();
+                        if (psychrometerDurability > 0)
+                                context.modify(ModItems.SOAKED_PSYCHROMETER.get(), builder -> builder
+                                                .set(DataComponents.MAX_DAMAGE, psychrometerDurability)
                                                 .set(DataComponents.DAMAGE, 0));
                 });
 

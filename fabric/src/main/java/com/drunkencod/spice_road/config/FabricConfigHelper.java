@@ -521,6 +521,26 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public double getPsychrometerSampleSeconds() {
+        return value(ConfigSchema.PSYCHROMETER_SAMPLE_SECONDS, server().psychrometer.sampleSeconds);
+    }
+
+    @Override
+    public boolean isPsychrometerSurfaceRequired() {
+        return value(ConfigSchema.PSYCHROMETER_REQUIRE_SURFACE, server().psychrometer.requireSurface);
+    }
+
+    @Override
+    public boolean isPsychrometerEnabled() {
+        return common().psychrometerItem.enabled;
+    }
+
+    @Override
+    public int getPsychrometerDurability() {
+        return common().psychrometerItem.durability;
+    }
+
+    @Override
     public int getSpiceMixCapacity() {
         return value(ConfigSchema.SPICE_MIX_CAPACITY, server().spiceMix.capacity);
     }
@@ -683,6 +703,8 @@ public class FabricConfigHelper implements IConfigHelper {
         public Commands commands = new Commands();
         @ConfigEntry.Gui.CollapsibleObject
         public SoilAnalyzer soilAnalyzer = new SoilAnalyzer();
+        @ConfigEntry.Gui.CollapsibleObject
+        public Psychrometer psychrometer = new Psychrometer();
         @ConfigEntry.Gui.CollapsibleObject
         public Compat compat = new Compat();
 
@@ -921,6 +943,14 @@ public class FabricConfigHelper implements IConfigHelper {
             public int maxIdentifiableTier = ConfigSchema.SOIL_ANALYZER_MAX_IDENTIFIABLE_TIER.getDefault();
         }
 
+        /** How the Psychrometer reads the local Climate. */
+        public static class Psychrometer {
+            @ConfigEntry.Gui.Tooltip
+            public double sampleSeconds = ConfigSchema.PSYCHROMETER_SAMPLE_SECONDS.getDefault();
+            @ConfigEntry.Gui.Tooltip
+            public boolean requireSurface = ConfigSchema.PSYCHROMETER_REQUIRE_SURFACE.getDefault();
+        }
+
         /** Behavior around other mods' placeable food items. */
         public static class Compat {
             @ConfigEntry.Gui.Tooltip
@@ -940,6 +970,8 @@ public class FabricConfigHelper implements IConfigHelper {
         public WanderingTraderPool wanderingTraderPool = new WanderingTraderPool();
         @ConfigEntry.Gui.CollapsibleObject
         public SoilAnalyzerItem soilAnalyzerItem = new SoilAnalyzerItem();
+        @ConfigEntry.Gui.CollapsibleObject
+        public PsychrometerItem psychrometerItem = new PsychrometerItem();
 
         @Override
         public void validatePostLoad() {
@@ -953,6 +985,15 @@ public class FabricConfigHelper implements IConfigHelper {
             @ConfigEntry.Gui.Tooltip
             @ConfigEntry.Gui.RequiresRestart
             public int durability = ConfigSchema.SOIL_ANALYZER_DURABILITY.getDefault();
+        }
+
+        /** Whether the Psychrometer exists and how long a soaking lasts. */
+        public static class PsychrometerItem {
+            @ConfigEntry.Gui.Tooltip
+            public boolean enabled = ConfigSchema.PSYCHROMETER_ENABLED.getDefault();
+            @ConfigEntry.Gui.Tooltip
+            @ConfigEntry.Gui.RequiresRestart
+            public int durability = ConfigSchema.PSYCHROMETER_DURABILITY.getDefault();
         }
 
         /** How many entries the wandering trader's Spice offers add to its offer pool. */

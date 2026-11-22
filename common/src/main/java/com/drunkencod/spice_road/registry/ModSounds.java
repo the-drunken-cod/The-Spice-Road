@@ -31,6 +31,10 @@ public final class ModSounds {
     public static final Supplier<SoundEvent> SOIL_ANALYZER_FINISH_SAMPLING = Services.REGISTRY
             .registerSoundEvent("item.soil_analyzer.finish_sampling");
 
+    /** The Psychrometer finishes taking a reading. */
+    public static final Supplier<SoundEvent> PSYCHROMETER_FINISH_MEASURING = Services.REGISTRY
+            .registerSoundEvent("item.psychrometer.finish_measuring");
+
     private ModSounds() {
     }
 

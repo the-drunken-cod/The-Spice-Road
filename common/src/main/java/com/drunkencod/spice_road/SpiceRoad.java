@@ -51,6 +51,7 @@ public class SpiceRoad {
         ModMenus.register();
         ModItems.registerGrinder();
         ModItems.registerSoilAnalyzer();
+        ModItems.registerPsychrometers();
         ModItems.registerSpiceMixes();
         ModBlocks.register();
         ModBlockEntities.register();

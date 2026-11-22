@@ -8,6 +8,7 @@ import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import com.drunkencod.spice_road.drying.DryingRecipe;
 import com.drunkencod.spice_road.mix.SpiceMixRecipe;
 import com.drunkencod.spice_road.platform.Services;
+import com.drunkencod.spice_road.psychrometer.PsychrometerSoakRecipe;
 import com.drunkencod.spice_road.rack.WoodRackRecipe;
 
 /**
@@ -36,6 +37,14 @@ public final class ModRecipeSerializers {
      */
     public static final Supplier<RecipeSerializer<WoodRackRecipe>> WOOD_RACK = Services.REGISTRY
             .registerRecipeSerializer("crafting_wood_rack", WoodRackRecipe.Serializer::new);
+
+    /**
+     * Soaking a Dry Psychrometer with a water container - see
+     * {@link PsychrometerSoakRecipe}. Serializer ID
+     * {@code spice_road:crafting_soak_psychrometer}.
+     */
+    public static final Supplier<RecipeSerializer<PsychrometerSoakRecipe>> PSYCHROMETER_SOAK = Services.REGISTRY
+            .registerRecipeSerializer("crafting_soak_psychrometer", PsychrometerSoakRecipe.Serializer::new);
 
     private ModRecipeSerializers() {
     }

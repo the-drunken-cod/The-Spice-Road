@@ -562,6 +562,26 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public double getPsychrometerSampleSeconds() {
+        return value(ConfigSchema.PSYCHROMETER_SAMPLE_SECONDS);
+    }
+
+    @Override
+    public boolean isPsychrometerSurfaceRequired() {
+        return value(ConfigSchema.PSYCHROMETER_REQUIRE_SURFACE);
+    }
+
+    @Override
+    public boolean isPsychrometerEnabled() {
+        return value(ConfigSchema.PSYCHROMETER_ENABLED);
+    }
+
+    @Override
+    public int getPsychrometerDurability() {
+        return value(ConfigSchema.PSYCHROMETER_DURABILITY);
+    }
+
+    @Override
     public int getSpiceMixCapacity() {
         return value(ConfigSchema.SPICE_MIX_CAPACITY);
     }

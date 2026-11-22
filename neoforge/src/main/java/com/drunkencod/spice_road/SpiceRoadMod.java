@@ -42,6 +42,7 @@ import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.registry.ModBlockEntities;
 import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.registry.ModVillagers;
+import com.drunkencod.spice_road.psychrometer.PsychrometerItem;
 import com.drunkencod.spice_road.soil.SoilAnalyzerItem;
 import com.drunkencod.spice_road.registry.NeoForgeConditions;
 import com.drunkencod.spice_road.registry.NeoForgeCreativeTabHelper;
@@ -138,9 +139,9 @@ public class SpiceRoadMod {
     }
 
     /**
-     * Gives the Soil Analyzer its configured durability, which has to wait for
-     * this event: the common config isn't loaded yet when items are
-     * registered. Fabric does the same through
+     * Gives the Soil Analyzer and the soaked Psychrometer their configured
+     * durability, which has to wait for this event: the common config isn't
+     * loaded yet when items are registered. Fabric does the same through
      * {@code DefaultItemComponentEvents.MODIFY}.
      */
     private static void onModifyDefaultComponents(ModifyDefaultComponentsEvent event) {
@@ -148,6 +149,11 @@ public class SpiceRoadMod {
         if (durability > 0)
             event.modify(ModItems.SOIL_ANALYZER.get(),
                     builder -> builder.set(DataComponents.MAX_DAMAGE, durability).set(DataComponents.DAMAGE, 0));
+        int psychrometerDurability = PsychrometerItem.configuredDurability();
+        if (psychrometerDurability > 0)
+            event.modify(ModItems.SOAKED_PSYCHROMETER.get(),
+                    builder -> builder.set(DataComponents.MAX_DAMAGE, psychrometerDurability)
+                            .set(DataComponents.DAMAGE, 0));
     }
 
     /** Fabric does the same through {@code ServerTickEvents.END_SERVER_TICK}. */

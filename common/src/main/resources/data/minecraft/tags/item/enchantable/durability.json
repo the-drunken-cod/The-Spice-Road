@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "spice_road:soil_analyzer",
+    "spice_road:soaked_psychrometer"
+  ]
+}

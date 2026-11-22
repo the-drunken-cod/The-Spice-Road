@@ -16,6 +16,7 @@ The following datapack taglists are created and managed by The Spice Road and ma
 | `spice_road:spice_tree_leaves` | Contains all spice tree leaves block items. |
 | `spice_road:spice_tree_logs` | Contains all spice tree log block items. |
 | `spice_road:spice_tree_saplings` | Contains all spice tree sapling block items. |
+| `spice_road:water_containers` | Items that can soak a Dry Psychrometer in the crafting grid, leaving their crafting remainder behind (e.g. the empty bucket). Contains the water bucket and potions by default; potions only count while they are plain water bottles. |
 
 <br>
 

@@ -20,6 +20,7 @@ import com.drunkencod.spice_road.mix.MixPresetRegistry;
 import com.drunkencod.spice_road.mix.SpiceMixItem;
 import com.drunkencod.spice_road.mix.SpiceMixes;
 import com.drunkencod.spice_road.platform.Services;
+import com.drunkencod.spice_road.psychrometer.PsychrometerItem;
 import com.drunkencod.spice_road.soil.SoilAnalyzerItem;
 import com.drunkencod.spice_road.spice.ProcessedSpice;
 import com.drunkencod.spice_road.spice.Spice;
@@ -39,6 +40,12 @@ public class ModItems {
 
     /** The Soil Analyzer, which tells what Spice grows in the soil around it. */
     public static Supplier<SoilAnalyzerItem> SOIL_ANALYZER;
+
+    /** The Psychrometer before it is soaked in water, which can't measure yet. */
+    public static Supplier<PsychrometerItem> DRY_PSYCHROMETER;
+
+    /** The soaked Psychrometer, which tells the local Climate. */
+    public static Supplier<PsychrometerItem> SOAKED_PSYCHROMETER;
 
     /** The empty jar, the base of every Spice Mix. */
     public static Supplier<Item> JAR;
@@ -70,6 +77,23 @@ public class ModItems {
     }
 
     /**
+     * Registers the dry and the soaked Psychrometer, with flat item models. The
+     * soaked one's durability is not set here but through
+     * {@link PsychrometerItem#configuredDurability}, since the common config isn't
+     * loaded yet when items are registered on NeoForge. Must be called during mod
+     * initialization (see {@code SpiceRoad#init()}).
+     */
+    public static void registerPsychrometers() {
+        DRY_PSYCHROMETER = Services.REGISTRY.registerItem("dry_psychrometer", () -> new PsychrometerItem(false));
+        SOAKED_PSYCHROMETER = Services.REGISTRY.registerItem("soaked_psychrometer",
+                () -> new PsychrometerItem(true));
+        ItemModelHelper.addFlatItem("dry_psychrometer", ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
+                "item/dry_psychrometer"));
+        ItemModelHelper.addFlatItem("soaked_psychrometer", ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
+                "item/soaked_psychrometer"));
+    }
+
+    /**
      * Registers the empty jar, with a flat item model, and the Spice Mix, whose
      * model (with one override per Mix Preset) is datagenned separately. Must be
      * called during mod initialization (see {@code SpiceRoad#init()}).
@@ -93,6 +117,9 @@ public class ModItems {
         output.accept(SPICE_GRINDER.get().getDefaultInstance());
         // soil analyzer
         output.accept(SOIL_ANALYZER.get().getDefaultInstance());
+        // psychrometers
+        output.accept(DRY_PSYCHROMETER.get().getDefaultInstance());
+        output.accept(SOAKED_PSYCHROMETER.get().getDefaultInstance());
         // blockentities
         ModBlocks.DRYING_RACK_ITEMS.values().forEach(rack -> output.accept(rack.get().getDefaultInstance()));
         ModBlocks.SPICE_RACK_ITEMS.values().forEach(rack -> output.accept(rack.get().getDefaultInstance()));

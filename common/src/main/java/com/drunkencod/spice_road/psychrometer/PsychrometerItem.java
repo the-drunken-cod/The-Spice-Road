@@ -1,0 +1,258 @@
+package com.drunkencod.spice_road.psychrometer;
+
+import java.util.List;
+import java.util.Optional;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+import com.drunkencod.spice_road.Constants;
+import com.drunkencod.spice_road.item.UseProgress;
+import com.drunkencod.spice_road.platform.Services;
+import com.drunkencod.spice_road.registry.ModItems;
+import com.drunkencod.spice_road.registry.ModSounds;
+import com.drunkencod.spice_road.spice.Climate;
+import com.drunkencod.spice_road.spice.dimension.SpiceDimension;
+import com.drunkencod.spice_road.spice.dimension.SpiceDimensions;
+import com.drunkencod.spice_road.spice.region.SublevelPositions;
+
+/**
+ * The Psychrometer: a soaked one, held up in the open for a while, tells the
+ * {@link Climate} at the player's position. A dry one can't measure and has to
+ * be soaked in water first (see {@link PsychrometerSoakRecipe}). Every reading
+ * wears the soaked one; once its durability is used up it dries out instead of
+ * breaking.
+ * <p>
+ * Only the server knows the world generation surface, so the client starts the
+ * use animation whenever the cheap checks pass and the server alone decides,
+ * drives the progress and reports the Climate.
+ */
+public class PsychrometerItem extends Item {
+
+    private static final String USAGE_TOOLTIP_KEY = Constants.MOD_ID + ".tooltip.psychrometer";
+    private static final String DRY_TOOLTIP_KEY = Constants.MOD_ID + ".tooltip.psychrometer_dry";
+    private static final String MESSAGE_PREFIX = Constants.MOD_ID + ".message.psychrometer.";
+
+    /** Ticks of cooldown after a reading, so holding the button doesn't start the next one. */
+    private static final int USE_COOLDOWN = 20;
+
+    private final boolean soaked;
+
+    /**
+     * @param soaked Whether this is the soaked Psychrometer, which can measure.
+     */
+    public PsychrometerItem(boolean soaked) {
+        super(new Properties().stacksTo(1));
+        this.soaked = soaked;
+    }
+
+    /**
+     * The durability each loader gives the soaked item as a default component,
+     * when it sets those up. That is after the common config has loaded in a
+     * normal game launch, which item registration itself isn't on NeoForge.
+     *
+     * @return The configured durability, or {@code 0} if the soaked item never
+     *         dries out or the config isn't available (e.g. during data
+     *         generation).
+     */
+    public static int configuredDurability() {
+        try {
+            return Services.CONFIG.getPsychrometerDurability();
+        } catch (IllegalStateException e) {
+            return 0;
+        }
+    }
+
+    // #region Tooltip
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip,
+            TooltipFlag flag) {
+        super.appendHoverText(stack, context, tooltip, flag);
+        tooltip.add(Component.translatable(USAGE_TOOLTIP_KEY).withStyle(ChatFormatting.GRAY));
+        if (!soaked)
+            tooltip.add(Component.translatable(DRY_TOOLTIP_KEY).withStyle(ChatFormatting.GRAY));
+    }
+
+    // #region Use
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.SPYGLASS;
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+        return Math.max(1, (int) Math.round(Services.CONFIG.getPsychrometerSampleSeconds() * 20));
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        PsychrometerCheck check = check(level, player);
+        if (check != PsychrometerCheck.OK) {
+            tell(player, check.message());
+            return InteractionResultHolder.fail(stack);
+        }
+        if (player.isCreative()) {
+            if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer)
+                takeReading(serverPlayer, serverLevel);
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+        }
+        player.startUsingItem(hand);
+        return InteractionResultHolder.consume(stack);
+    }
+
+    @Override
+    public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingTicks) {
+        if (!(entity instanceof ServerPlayer player))
+            return;
+        int total = getUseDuration(stack, player);
+        int elapsed = total - remainingTicks + 1;
+        if (UseProgress.isUpdateTick(elapsed))
+            player.displayClientMessage(UseProgress.message(MESSAGE_PREFIX + "progress", elapsed / (double) total),
+                    true);
+    }
+
+    @Override
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
+        if (!level.isClientSide())
+            tell(entity, Component.empty());
+    }
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+        if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof ServerPlayer player))
+            return stack;
+        PsychrometerCheck check = check(level, player);
+        if (check != PsychrometerCheck.OK) {
+            tell(player, check.message());
+            return stack;
+        }
+        takeReading(player, serverLevel);
+        player.getCooldowns().addCooldown(this, USE_COOLDOWN);
+        return wear(stack, serverLevel, player);
+    }
+
+    // #region Reading
+
+    /**
+     * Checks whether a reading may be taken. The surface check needs the
+     * server, so the client only runs the rest.
+     *
+     * @param level  The level the player is in.
+     * @param player The player taking the reading.
+     * @return {@link PsychrometerCheck#OK}, or why the reading is refused.
+     */
+    private PsychrometerCheck check(Level level, Player player) {
+        if (!Services.CONFIG.isPsychrometerEnabled())
+            return PsychrometerCheck.DISABLED;
+        if (!soaked)
+            return PsychrometerCheck.DRY;
+        if (level instanceof ServerLevel serverLevel && !isAboveSurface(serverLevel, player))
+            return PsychrometerCheck.BELOW_SURFACE;
+        return PsychrometerCheck.OK;
+    }
+
+    /**
+     * @param level  The level the player is in.
+     * @param player The player.
+     * @return Whether the player's eyes are at or above the height the world
+     *         generator estimates for the surface, which counts the water level
+     *         as surface. Always {@code true} if the surface rule is switched
+     *         off, or the dimension finds its ground by scanning down (see
+     *         {@link com.drunkencod.spice_road.spice.dimension.SurfaceStrategy}),
+     *         as it has a ceiling or void instead of open sky.
+     */
+    private static boolean isAboveSurface(ServerLevel level, Player player) {
+        if (!Services.CONFIG.isPsychrometerSurfaceRequired())
+            return true;
+        Optional<SpiceDimension> dimension = SpiceDimensions.get(level);
+        if (dimension.isEmpty() || dimension.get().surface().isScanDown())
+            return true;
+        BlockPos pos = SublevelPositions.projectOutOfSubLevel(level, player.blockPosition());
+        ChunkGenerator generator = level.getChunkSource().getGenerator();
+        int surfaceY = generator.getBaseHeight(pos.getX(), pos.getZ(), Heightmap.Types.WORLD_SURFACE_WG, level,
+                level.getChunkSource().randomState());
+        return pos.getY() + player.getEyeHeight() >= surfaceY;
+    }
+
+    /**
+     * Tells the player the Climate they stand in, and plays the finish sound.
+     *
+     * @param player The player taking the reading.
+     * @param level  The level they are in.
+     */
+    private static void takeReading(ServerPlayer player, ServerLevel level) {
+        BlockPos pos = SublevelPositions.projectOutOfSubLevel(level, player.blockPosition());
+        Optional<Climate> climate = SpiceDimensions.get(level)
+                .flatMap(dimension -> dimension.climateOf(level.getBiome(pos), pos));
+        player.sendSystemMessage(climate
+                .map(found -> Component.translatable(MESSAGE_PREFIX + "result.found", found.getDisplayName()))
+                .orElseGet(() -> Component.translatable(MESSAGE_PREFIX + "result.none")));
+        level.playSound(null, player.blockPosition(), ModSounds.PSYCHROMETER_FINISH_MEASURING.get(),
+                SoundSource.PLAYERS, 1.0F, 1.0F);
+    }
+
+    /**
+     * Wears the soaked Psychrometer by one reading, whatever Unbreaking says,
+     * and dries it out instead of breaking it. Creative players don't wear it.
+     *
+     * @param stack  The soaked Psychrometer.
+     * @param level  The level the player is in.
+     * @param player The player who took the reading.
+     * @return The stack to hold afterwards: the same one, or a Dry Psychrometer.
+     */
+    private static ItemStack wear(ItemStack stack, ServerLevel level, ServerPlayer player) {
+        if (player.isCreative() || stack.getMaxDamage() <= 0)
+            return stack;
+        // Copied now, as a broken stack no longer has its components
+        ItemStack dried = carryOver(stack, new ItemStack(ModItems.DRY_PSYCHROMETER.get()));
+        boolean[] broke = { false };
+        stack.hurtAndBreak(1, level, player, item -> broke[0] = true);
+        return broke[0] ? dried : stack;
+    }
+
+    // #region Helpers
+
+    /**
+     * Moves what a player did to a Psychrometer over to its other form, so
+     * soaking and drying doesn't undo enchantments and renaming.
+     *
+     * @param from The Psychrometer to read from.
+     * @param to   The other form, which is changed.
+     * @return {@code to}
+     */
+    public static ItemStack carryOver(ItemStack from, ItemStack to) {
+        ItemEnchantments enchantments = from.get(DataComponents.ENCHANTMENTS);
+        if (enchantments != null && !enchantments.isEmpty())
+            to.set(DataComponents.ENCHANTMENTS, enchantments);
+        Component name = from.get(DataComponents.CUSTOM_NAME);
+        if (name != null)
+            to.set(DataComponents.CUSTOM_NAME, name);
+        return to;
+    }
+
+    /** Shows a message above the hotbar, to server-side players only. */
+    private static void tell(LivingEntity entity, Component message) {
+        if (entity instanceof ServerPlayer serverPlayer)
+            serverPlayer.displayClientMessage(message, true);
+    }
+}

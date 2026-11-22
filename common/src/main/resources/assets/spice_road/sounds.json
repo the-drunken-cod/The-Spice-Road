@@ -47,5 +47,14 @@
             }
         ],
         "subtitle": "subtitles.spice_road.soil_analyzer.finish_sampling"
+    },
+    "item.psychrometer.finish_measuring": {
+        "sounds": [
+            {
+                "name": "minecraft:block.amethyst_block.chime",
+                "type": "event"
+            }
+        ],
+        "subtitle": "subtitles.spice_road.psychrometer.finish_measuring"
     }
 }

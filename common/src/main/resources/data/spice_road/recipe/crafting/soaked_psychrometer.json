@@ -1,0 +1,28 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "spice_road:feature_enabled",
+            "feature": "psychrometer"
+        }
+    ],
+    "fabric:load_conditions": [
+        {
+            "condition": "spice_road:feature_enabled",
+            "feature": "psychrometer"
+        }
+    ],
+    "type": "spice_road:crafting_soak_psychrometer",
+    "category": "misc",
+    "ingredients": [
+        {
+            "item": "spice_road:dry_psychrometer"
+        },
+        {
+            "tag": "spice_road:water_containers"
+        }
+    ],
+    "result": {
+        "id": "spice_road:soaked_psychrometer",
+        "count": 1
+    }
+}

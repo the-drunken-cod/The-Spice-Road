@@ -1,0 +1,42 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "spice_road:feature_enabled",
+            "feature": "psychrometer"
+        }
+    ],
+    "fabric:load_conditions": [
+        {
+            "condition": "spice_road:feature_enabled",
+            "feature": "psychrometer"
+        }
+    ],
+    "type": "minecraft:crafting_shaped",
+    "category": "misc",
+    "pattern": [
+        "G G",
+        "ICI",
+        " LW"
+    ],
+    "key": {
+        "G": {
+            "tag": "c:glass_blocks/colorless"
+        },
+        "I": {
+            "tag": "c:ingots/iron"
+        },
+        "C": {
+            "item": "minecraft:comparator"
+        },
+        "L": {
+            "item": "minecraft:lightning_rod"
+        },
+        "W": {
+            "tag": "minecraft:wool"
+        }
+    },
+    "result": {
+        "id": "spice_road:dry_psychrometer",
+        "count": 1
+    }
+}

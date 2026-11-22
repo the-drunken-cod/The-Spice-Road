@@ -1,0 +1,20 @@
+{
+    "name": "Psychrometer",
+    "icon": "spice_road:soaked_psychrometer",
+    "category": "spice_road:mechanics",
+    "sortnum": 5,
+    "pages": [
+        {
+            "type": "patchouli:spotlight",
+            "item": "spice_road:soaked_psychrometer",
+            "title": "Psychrometer",
+            "link_recipe": true,
+            "text": "Two thermometers side by side, one wrapped in a soaked bit of cloth. The difference between them gives away the temperature and humidity, and with them the climate that decides which $(l:basics/what_is_a_spice)spices$() can grow here.$(br)Hold it up for a while, in the open and above the water level. Caves and the insides of mountains tell it nothing."
+        },
+        {
+            "type": "patchouli:crafting",
+            "recipe": "spice_road:crafting/dry_psychrometer",
+            "recipe2": "spice_road:crafting/soaked_psychrometer"
+        }
+    ]
+}
