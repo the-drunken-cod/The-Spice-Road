@@ -1,13 +1,13 @@
 {
     "name": "Mod Configuration",
     "icon": "minecraft:comparator",
-    "category": "spice_road:mechanics",
-    "sortnum": 7,
+    "category": "spice_road:technical",
+    "sortnum": 0,
     "pages": [
         {
             "type": "patchouli:text",
             "title": "Mod Configuration",
-            "text": "$(code)The Spice Road$() is highly customizable via three config files:$(li) Client:$(br)    Handles tooltips, rendering, particles, etc.$(li) Server:$(br)    Contains the majority of gameplay-related settings.$(li) Common / Startup:$(br)    Handles the data- and recipe-related settings."
+            "text": "$(code)The Spice Road$() is highly customizable via three config files:$(li)$(l)Client:$() Handles tooltips, rendering, particles, etc.$(li)$(l)Server:$() Contains the majority of gameplay-related settings.$(li)$(l)Common / Startup:$() Handles the data- and recipe-related settings."
         },
         {
             "type": "patchouli:text",

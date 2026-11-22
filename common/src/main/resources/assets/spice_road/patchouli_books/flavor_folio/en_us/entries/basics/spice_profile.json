@@ -26,6 +26,8 @@
                 "spice_road:mechanics/spice_grinder",
                 "spice_road:mechanics/drying_rack",
                 "spice_road:mechanics/spice_rack",
+                "spice_road:mechanics/soil_analyzer",
+                "spice_road:mechanics/psychrometer",
                 "spice_road:mechanics/spice_mixes"
             ]
         }

@@ -1,0 +1,27 @@
+{
+    "name": "Spice Trading",
+    "icon": "minecraft:villager_spawn_egg",
+    "category": "spice_road:exploration",
+    "sortnum": 2,
+    "pages": [
+        {
+            "type": "patchouli:spotlight",
+            "item": "tag:spice_road:spice_racks",
+            "title": "Spice Trader",
+            "text": "Villagers can take up the profession of a Spice Trader at any $(l:mechanics/drying_rack)Drying Rack$(). They will buy and sell $(l:basics/what_is_a_spice)Spices$() and $(l:mechanics/spice_mixes)Spice Mixes$() for Emeralds, but they are only able to source their Spices from the local climate."
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "minecraft:villager{VillagerData:{level:5, type:\"minecraft:plains\", profession:\"spice_road:spice_trader\"}}"
+        },
+        {
+            "type": "patchouli:text",
+            "title": "Wandering Trader",
+            "text": "Wandering Traders will sometimes offer you $(l:mechanics/spice_mixes)Spice Mixes$() and spice plant seeds from regions you may not have been able to visit yet."
+        },
+        {
+            "type": "patchouli:entity",
+            "entity": "minecraft:wandering_trader"
+        }
+    ]
+}

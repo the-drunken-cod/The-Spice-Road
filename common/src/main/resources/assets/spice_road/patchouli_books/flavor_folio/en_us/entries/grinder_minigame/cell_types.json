@@ -6,8 +6,8 @@
     "pages": [
         {
             "type": "patchouli:text",
-            "title": "Board Cell Types",
-            "text": "$(todo)TODO$(): Bare cells, walls, effect cells and the hidden landmines."
+            "title": "Cell Types",
+            "text": "On the Spice Grinder Board, you'll be able to find the following kinds of cells:$(li)$(l)Barren:$() No effect.$(li)$(l)Walls:$() prevent movement.$(li)$(l)Hidden$(): Converts into a Boon or Bane.$(li)$(l)Boon:$() Applies positive effects.$(li)$(l)Bane:$() Applies mostly negative effects.$(li)$(l)Landmine:$() Hidden, auto-applies negative effects."
         },
         {
             "type": "patchouli:image",
@@ -16,7 +16,7 @@
                 "spice_road:textures/gui/flavor_folio/grinder_board.png"
             ],
             "border": true,
-            "text": "$(todo)TODO$(): Screenshot of the minigame."
+            "text": "$(todo)TODO$(): Screenshot of the cell sprites."
         }
     ]
 }

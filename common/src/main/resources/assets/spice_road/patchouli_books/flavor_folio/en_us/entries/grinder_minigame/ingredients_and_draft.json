@@ -7,7 +7,7 @@
         {
             "type": "patchouli:text",
             "title": "Ingredients and Draft",
-            "text": "$(todo)TODO$(): Spice ingredients and the draft Spice Profile values shown before a run starts."
+            "text": "After opening the Spice Grinder GUI, the first thing you'll need to do is to supply a food item and add spice ingredients, like $(l:basics/what_is_a_spice)raw or processed spices$() or $(l:mechanics/spice_mixes)Spice Mixes.$() Each one imparts different $(l:basics/spice_profile)flavor values$() and some may even oppose each other. Make sure you have a few points to spend in the next step of seasoning!"
         },
         {
             "type": "patchouli:image",
@@ -16,7 +16,7 @@
                 "spice_road:textures/gui/flavor_folio/grinder_board.png"
             ],
             "border": true,
-            "text": "$(todo)TODO$(): Screenshot of the minigame."
+            "text": "$(todo)TODO$(): Screenshot of the ingredient list."
         }
     ]
 }

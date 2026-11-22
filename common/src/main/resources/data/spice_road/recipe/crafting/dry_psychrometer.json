@@ -14,7 +14,7 @@
     "type": "minecraft:crafting_shaped",
     "category": "misc",
     "pattern": [
-        "G G",
+        "GIG",
         "ICI",
         " LW"
     ],
@@ -23,7 +23,7 @@
             "tag": "c:glass_blocks/colorless"
         },
         "I": {
-            "tag": "c:ingots/iron"
+            "tag": "c:ingots/copper"
         },
         "C": {
             "item": "minecraft:comparator"

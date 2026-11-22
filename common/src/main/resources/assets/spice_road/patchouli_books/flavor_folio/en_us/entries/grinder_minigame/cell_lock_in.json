@@ -7,7 +7,7 @@
         {
             "type": "patchouli:text",
             "title": "Cell Lock-in",
-            "text": "$(todo)TODO$(): Spending points to take a cell's effects."
+            "text": "Hidden cells, Boons and Banes need to be manually locked in. This will spend a certain amount of points depending on the $(l:grinder_minigame/cell_effect_rings)cell's effect ring$() and the $(l:grinder_minigame/movement_and_axes)cell's axis.$() Landmines will automatically lock in upon stepping on them."
         },
         {
             "type": "patchouli:image",

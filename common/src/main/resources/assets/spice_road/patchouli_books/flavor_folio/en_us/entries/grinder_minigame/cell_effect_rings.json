@@ -7,7 +7,7 @@
         {
             "type": "patchouli:text",
             "title": "Cell Effect Rings",
-            "text": "$(todo)TODO$(): How effect bundles are distributed over the rings of the board."
+            "text": "Spice Grinder boards are made up of four different segments; the 3x3 area in the center (safe zone), and the 3 progressive \"rings\" around it.$()As the name suggests, the safe zone contains only $(l:grinder_minigame/cell_types)wall cells.$()$(br)The further you $(l:grinder_minigame/movement_and_axes)move your pawn$() from the center, there will be $(l:grinder_minigame/cell_types)less Bane and more Boon cells$() with better effects, but they will also cost more to $(l:grinder_minigame/cell_lock_in)lock in.$()"
         },
         {
             "type": "patchouli:image",
@@ -16,7 +16,7 @@
                 "spice_road:textures/gui/flavor_folio/grinder_board.png"
             ],
             "border": true,
-            "text": "$(todo)TODO$(): Screenshot of the minigame."
+            "text": "$(todo)TODO$(): Screenshot of the minigame, showing the 4 zones in different colors."
         }
     ]
 }

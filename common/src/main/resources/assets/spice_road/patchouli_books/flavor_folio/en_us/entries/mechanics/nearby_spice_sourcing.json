@@ -2,7 +2,7 @@
     "name": "Nearby Spice Sourcing",
     "icon": "spice_road:oak_spice_rack",
     "category": "spice_road:mechanics",
-    "sortnum": 4,
+    "sortnum": 5,
     "pages": [
         {
             "type": "patchouli:spotlight",
