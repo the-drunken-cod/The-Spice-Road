@@ -333,11 +333,43 @@
 - [x] Advancements:
     - [x] Silent advancements for finding every spice (`spice_road:discovered_spice/<spice>`).
     - [x] Progressive milestones for amount of discovered spices; 1, 5, 10, 20, all.
-- [ ] Allow durability enchants on the soil analyzer (`minecraft:enchantable/durability`).
-- [ ] Replace Spice Trader mason sounds.
+- [x] Allow durability enchants on the soil analyzer (`minecraft:enchantable/durability`).
+- [x] Replace Spice Trader mason sounds.
+    - Placeholder vanilla sounds in `sounds.json`; custom `.ogg` files are listed in the asset BOM.
+- [x] Use the proper texture for GUI slots.
+    - Custom `slot.png` / `slot_dark.png` pair, shared by the Spice Rack and Spice Grinder screens.
+- [x] Don't animate numeric flavor values of spice profile tooltip axes when enabled in the client config. Only animate the `+-` progress bar.
+- [x] Add Psychrometer to measure climate.
+    - Implemented as specified, with these decisions:
+        - Reports climate only (temperature and humidity), no soil info.
+        - "Above the surface" uses the Spice Dimension `surface` strategy (disabled for `scan_down`) and the generator's WG surface (which includes water). Configurable via `requireSurface`.
+        - Sample time is its own config (`sampleSeconds`, default 15), independent of the Soil Analyzer.
+        - Soaking uses the custom recipe type `spice_road:crafting_soak_psychrometer` with `#spice_road:water_containers` (water bucket, water potion). Enchantments and name carry over both ways.
+        - No auto-soaking; documented in a Flavor Folio article.
+    - Crafting recipes:
+        - Dry Psychrometer (shaped):  
+          G G  
+          ICI  
+           LW  
+          G: c:glass_blocks/colorless  
+          I: c:ingots/iron  
+          C: minecraft:comparator  
+          L: minecraft:lightning_rod  
+          W: minecraft:wool
+        - Soaked Psychrometer (shapeless):  
+          PW  
+          P: Dry Psychrometer  
+          W: Container with water
+    - Only takes one sample, but it takes 3x as long as the Soil Analyzer by default, and needs to be used above the WG surface & water height.
+    - Has a durability of 8 (configurable). Instead of breaking, turns back into its regular (unsoaked) form.
+    - Texture: two parallel thermometers, one covered in cloth, dripping (animated texture?) or dry.
+    - Optional, if not too expensive to implement: if Dry Psychrometer is dropped in a block of water or held by the player while standing in the rain, it gets soaked automatically.
+    - Tooltip: "Measures the local temperature and humidity"
 
 ### Down the line
 - [ ] Spice Rack "Restock" button to automatically place all spices in the player inventory of the same type as the ones contained in the Rack into it.
+- [ ] Add Xaero's minimap support; when soil analyzer is done sampling, create a waypoint automatically.
+    - Client config can set the name pattern ("spice:%s" by default) and whether it's enabled on creation (false by default).
 - [ ] Add WTHIT / Jade support for blockentities:
     - [ ] Drying Rack (e.g. `Time left (unheated): 01:35`):
         - Drying time remaining.
@@ -368,3 +400,9 @@
         - [ ] Salt: 
         - [ ] Sugar: 
         - [ ] MSG: 
+- [ ] Ultra Fertilizer: chance to spawn the region's spice where it was used.
+    - Configurable chance per tier (c:100, u:75, r:50, e:25).
+    - Configurable max tier (rare by default).
+    - Sounds and particles for successfully growing, and failing to grow.
+    - Distinct failure particles and sound, if above max tier or in spiceless region.
+    - Expensive crafting recipe (bone meal, dragon's breath, blaze powder; for 2).
