@@ -3,7 +3,6 @@ package com.drunkencod.spice_road.registry;
 import java.util.function.Supplier;
 
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.ai.village.poi.PoiType;
 import net.minecraft.world.entity.npc.VillagerProfession;
 
@@ -27,7 +26,7 @@ public final class ModVillagers {
 
     /** The villager profession that trades spices. */
     public static final Supplier<VillagerProfession> SPICE_TRADER = Services.REGISTRY
-            .registerVillagerProfession(SPICE_TRADER_ID, SPICE_TRADER_POI, SoundEvents.VILLAGER_WORK_MASON);
+            .registerVillagerProfession(SPICE_TRADER_ID, SPICE_TRADER_POI, ModSounds.SPICE_TRADER_WORK);
 
     private ModVillagers() {
     }

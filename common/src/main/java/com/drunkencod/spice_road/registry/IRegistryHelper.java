@@ -320,10 +320,12 @@ public interface IRegistryHelper {
      * @param id        Registry path (e.g. {@code "my_trader"})
      * @param jobSite   The {@link PoiType} that is both what the profession holds
      *                  and the only one it can acquire
-     * @param workSound The sound its villagers play at their workstation, if any
+     * @param workSound The sound its villagers play at their workstation, if any.
+     *                  Only read once registration has run, so it may be a
+     *                  {@link #registerSoundEvent registered} sound.
      * @return A supplier of the registered profession, only usable once
      *         registration has run.
      */
     Supplier<VillagerProfession> registerVillagerProfession(String id, ResourceKey<PoiType> jobSite,
-            @Nullable SoundEvent workSound);
+            @Nullable Supplier<SoundEvent> workSound);
 }

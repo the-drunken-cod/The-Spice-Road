@@ -226,10 +226,10 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
 
     @Override
     public Supplier<VillagerProfession> registerVillagerProfession(String id, ResourceKey<PoiType> jobSite,
-            @Nullable SoundEvent workSound) {
+            @Nullable Supplier<SoundEvent> workSound) {
         return villagerProfessions.register(id,
                 () -> new VillagerProfession(id, holder -> holder.is(jobSite), holder -> holder.is(jobSite),
-                        ImmutableSet.of(), ImmutableSet.of(), workSound));
+                        ImmutableSet.of(), ImmutableSet.of(), workSound == null ? null : workSound.get()));
     }
 
     @Override

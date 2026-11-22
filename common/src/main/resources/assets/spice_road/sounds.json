@@ -26,6 +26,19 @@
         ],
         "subtitle": "subtitles.spice_road.spice_rack.add_item"
     },
+    "entity.villager.work_spice_trader": {
+        "sounds": [
+            {
+                "name": "minecraft:block.composter.fill_success",
+                "type": "event"
+            },
+            {
+                "name": "minecraft:block.sweet_berry_bush.pick_berries",
+                "type": "event"
+            }
+        ],
+        "subtitle": "subtitles.spice_road.spice_trader.work"
+    },
     "item.soil_analyzer.finish_sampling": {
         "sounds": [
             {

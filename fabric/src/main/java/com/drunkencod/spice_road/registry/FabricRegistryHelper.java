@@ -207,11 +207,11 @@ public class FabricRegistryHelper implements IRegistryHelper {
 
     @Override
     public Supplier<VillagerProfession> registerVillagerProfession(String id, ResourceKey<PoiType> jobSite,
-            @Nullable SoundEvent workSound) {
+            @Nullable Supplier<SoundEvent> workSound) {
         VillagerProfession profession = Registry.register(BuiltInRegistries.VILLAGER_PROFESSION,
                 ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, id),
                 new VillagerProfession(id, holder -> holder.is(jobSite), holder -> holder.is(jobSite),
-                        ImmutableSet.of(), ImmutableSet.of(), workSound));
+                        ImmutableSet.of(), ImmutableSet.of(), workSound == null ? null : workSound.get()));
         return () -> profession;
     }
 
