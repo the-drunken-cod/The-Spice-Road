@@ -520,7 +520,9 @@ public final class ConfigSchema {
 
     // #region Stats
 
-    /** Ticks between checks of each player's inventory for newly discovered Spices. */
+    /**
+     * Ticks between checks of each player's inventory for newly discovered Spices.
+     */
     public static final ConfigOption<Integer> STATS_DISCOVERY_SCAN_INTERVAL_TICKS = add(
             ConfigOption.ofInt(STATS, "discoveryScanIntervalTicks", 100, 0, 1200));
 
@@ -581,7 +583,7 @@ public final class ConfigSchema {
 
     /** Seconds a player holds a soaked Psychrometer up to take one reading. */
     public static final ConfigOption<Double> PSYCHROMETER_SAMPLE_SECONDS = add(
-            ConfigOption.ofDouble(PSYCHROMETER, "sampleSeconds", 15.0, 0.5, 360.0));
+            ConfigOption.ofDouble(PSYCHROMETER, "sampleSeconds", 8.0, 0.5, 360.0));
 
     /**
      * Whether the Psychrometer only reads above the world generation surface and

@@ -50,7 +50,10 @@ public class PsychrometerItem extends Item {
     private static final String DRY_TOOLTIP_KEY = Constants.MOD_ID + ".tooltip.psychrometer_dry";
     private static final String MESSAGE_PREFIX = Constants.MOD_ID + ".message.psychrometer.";
 
-    /** Ticks of cooldown after a reading, so holding the button doesn't start the next one. */
+    /**
+     * Ticks of cooldown after a reading, so holding the button doesn't start the
+     * next one.
+     */
     private static final int USE_COOLDOWN = 20;
 
     private final boolean soaked;
@@ -95,7 +98,7 @@ public class PsychrometerItem extends Item {
 
     @Override
     public UseAnim getUseAnimation(ItemStack stack) {
-        return UseAnim.SPYGLASS;
+        return UseAnim.BLOCK;
     }
 
     @Override
