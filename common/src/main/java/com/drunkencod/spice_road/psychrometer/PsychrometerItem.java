@@ -125,13 +125,7 @@ public class PsychrometerItem extends Item {
 
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingTicks) {
-        if (!(entity instanceof ServerPlayer player))
-            return;
-        int total = getUseDuration(stack, player);
-        int elapsed = total - remainingTicks + 1;
-        if (UseProgress.isUpdateTick(elapsed))
-            player.displayClientMessage(UseProgress.message(MESSAGE_PREFIX + "progress", elapsed / (double) total),
-                    true);
+        UseProgress.display(level, entity, MESSAGE_PREFIX + "progress", getUseDuration(stack, entity), remainingTicks);
     }
 
     @Override

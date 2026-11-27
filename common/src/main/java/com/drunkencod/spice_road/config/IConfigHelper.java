@@ -489,6 +489,14 @@ public interface IConfigHelper {
     boolean isShowHelpLabels();
 
     /**
+     * Client-side. Segments of the progress bar shown above the hotbar while
+     * using the Soil Analyzer or the Psychrometer.
+     *
+     * @return The configured number of bar segments.
+     */
+    int getUseProgressBarLength();
+
+    /**
      * Client-side. How long the Spice Grinder GUI waits after a movement key
      * for a second one, so two keys pressed almost together make a diagonal step.
      *

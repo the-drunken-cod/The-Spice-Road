@@ -442,6 +442,11 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public int getUseProgressBarLength() {
+        return value(ConfigSchema.USE_PROGRESS_BAR_LENGTH);
+    }
+
+    @Override
     public int getGrinderInputBufferMs() {
         return value(ConfigSchema.GRINDER_INPUT_BUFFER_MS);
     }

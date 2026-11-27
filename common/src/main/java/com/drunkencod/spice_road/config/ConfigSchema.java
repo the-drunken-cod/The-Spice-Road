@@ -288,7 +288,7 @@ public final class ConfigSchema {
      * Fraction of a fruiting Spice Tree's leaves that bear fruit, per {@link Tier}.
      */
     public static final Map<Tier, ConfigOption<Double>> TREE_FRUITING_LEAVES_CHANCE = perTier(TREE_FRUITING_LEAVES,
-            0.4, 0.35, 0.325, 0.25, 0.0, 1.0);
+            0.4, 0.35, 0.3, 0.2, 0.0, 1.0);
 
     /** Fraction of a Spice Vine's segments that can ripen, per {@link Tier}. */
     public static final Map<Tier, ConfigOption<Double>> VINE_RIPENING_SEGMENTS_CHANCE = perTier(
@@ -463,6 +463,13 @@ public final class ConfigSchema {
     /** Whether GUIs show the {@code [?]} label that explains them on hover. */
     public static final ConfigOption<Boolean> SHOW_HELP_LABELS = add(
             ConfigOption.ofBoolean(GUI, "showHelpLabels", true));
+
+    /**
+     * Segments of the progress bar shown while using the Soil Analyzer or the
+     * Psychrometer.
+     */
+    public static final ConfigOption<Integer> USE_PROGRESS_BAR_LENGTH = add(
+            ConfigOption.ofInt(GUI, "useProgressBarLength", 8, 2, 40));
 
     // #region Tooltip
 

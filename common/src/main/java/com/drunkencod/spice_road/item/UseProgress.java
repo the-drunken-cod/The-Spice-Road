@@ -1,19 +1,20 @@
 package com.drunkencod.spice_road.item;
 
+import com.drunkencod.spice_road.platform.Services;
+
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
 
 /**
  * The progress bar shown above the hotbar while a hold-to-use item such as the
- * Soil Analyzer or the Psychrometer works.
+ * Soil Analyzer or the Psychrometer works. It is drawn on the client, so its
+ * length follows the client config.
  */
 public final class UseProgress {
-
-    /** Segments of the progress bar. */
-    private static final int BAR_SEGMENTS = 8;
-    /** Ticks between two progress bar updates. */
-    private static final int UPDATE_INTERVAL_TICKS = 2;
 
     /** Non-filled segment character. */
     private static final String BAR_SEGMENT_EMPTY = "\u002d"; // -
@@ -24,12 +25,23 @@ public final class UseProgress {
     }
 
     /**
-     * @param elapsedTicks Ticks the item has been used for, starting at {@code 1}.
-     * @return Whether the bar should be redrawn on this tick: on the first one and
-     *         then at a fixed interval.
+     * Shows the progress bar to the local player. Does nothing on the server and
+     * for other players.
+     *
+     * @param level          Level the item is used in.
+     * @param entity         Entity using the item.
+     * @param translationKey Key of the message, see
+     *                       {@link #message(String, double)}.
+     * @param totalTicks     Ticks the whole use takes.
+     * @param remainingTicks Ticks left of the use, as passed to
+     *                       {@code onUseTick}.
      */
-    public static boolean isUpdateTick(int elapsedTicks) {
-        return elapsedTicks == 1 || elapsedTicks % UPDATE_INTERVAL_TICKS == 0;
+    public static void display(Level level, LivingEntity entity, String translationKey, int totalTicks,
+            int remainingTicks) {
+        if (!level.isClientSide() || !(entity instanceof Player player))
+            return;
+        int elapsed = totalTicks - remainingTicks + 1;
+        player.displayClientMessage(message(translationKey, elapsed / (double) totalTicks), true);
     }
 
     /**
@@ -37,14 +49,21 @@ public final class UseProgress {
      *                       and the percentage as its second argument.
      * @param progress       How far along the use is, from {@code 0.0} to
      *                       {@code 1.0}.
-     * @return The bar and percentage shown above the hotbar.
+     * @return The bar and percentage shown above the hotbar. The segment that is
+     *         currently filling is drawn in a darker green once it is at least
+     *         halfway full, so the bar follows the exact progress.
      */
     public static Component message(String translationKey, double progress) {
+        int segments = Services.CONFIG.getUseProgressBarLength();
         double clamped = Math.max(0.0, Math.min(1.0, progress));
-        int filled = (int) Math.floor(clamped * BAR_SEGMENTS);
-        MutableComponent bar = Component.literal(BAR_SEGMENT_FILLED.repeat(filled)).withStyle(ChatFormatting.GREEN)
-                .append(Component.literal(BAR_SEGMENT_EMPTY.repeat(BAR_SEGMENTS - filled))
-                        .withStyle(ChatFormatting.DARK_GRAY));
+        double exact = clamped * segments;
+        int filled = (int) Math.floor(exact);
+        boolean halfFilled = filled < segments && exact - filled >= 0.5;
+        int empty = segments - filled - (halfFilled ? 1 : 0);
+        MutableComponent bar = Component.literal(BAR_SEGMENT_FILLED.repeat(filled)).withStyle(ChatFormatting.GREEN);
+        if (halfFilled)
+            bar.append(Component.literal(BAR_SEGMENT_FILLED).withStyle(ChatFormatting.DARK_GREEN));
+        bar.append(Component.literal(BAR_SEGMENT_EMPTY.repeat(empty)).withStyle(ChatFormatting.DARK_GRAY));
         int percent = (int) Math.floor(clamped * 100);
         return Component.translatable(translationKey, bar, (percent < 10 ? "0" : "") + percent);
     }

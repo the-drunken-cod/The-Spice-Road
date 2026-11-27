@@ -54,8 +54,7 @@ public enum Spice implements StringRepresentable {
             Season.SPRING, Season.SUMMER),
     MASTIC("mastic", SourceType.TREE, HarvestAction.STRIP, Climate.ARID, 4, false,
             Season.SUMMER),
-    NUTMEG("nutmeg", SourceType.TREE, HarvestAction.PICK, Climate.TROPICAL, 5, false,
-            Season.SUMMER, Season.AUTUMN),
+    NUTMEG("nutmeg", SourceType.TREE, HarvestAction.PICK, Climate.TROPICAL, 5, false, Season.SUMMER, Season.AUTUMN),
     STAR_ANISE("star_anise", SourceType.TREE, HarvestAction.PICK, Climate.TEMPERATE, 4, false,
             Season.SPRING, Season.AUTUMN),
     TAMARIND("tamarind", SourceType.TREE, HarvestAction.PICK, Climate.TROPICAL, 3, false,
@@ -130,7 +129,10 @@ public enum Spice implements StringRepresentable {
     WATER_PEPPER("water_pepper", SourceType.RHIZOME, HarvestAction.BREAK, Climate.TEMPERATE, 3, true,
             Season.SPRING, Season.SUMMER, Season.AUTUMN);
 
-    /** Sapling drop chance of a leaf block without Fortune, matching vanilla oak leaves. */
+    /**
+     * Sapling drop chance of a leaf block without Fortune, matching vanilla oak
+     * leaves.
+     */
     public static final float DEFAULT_SAPLING_DROP_CHANCE = 0.05F;
 
     /**
@@ -297,7 +299,8 @@ public enum Spice implements StringRepresentable {
         if (!Services.CONFIG.isSpiceRegionPlantingRestricted())
             return true;
 
-        // No Spice resolves in a dimension without Spices, so nothing non-hardy grows there
+        // No Spice resolves in a dimension without Spices, so nothing non-hardy grows
+        // there
         SpiceRegionLayout layout = SpiceRegionLayout.of(level).orElse(null);
         if (layout == null)
             return false;

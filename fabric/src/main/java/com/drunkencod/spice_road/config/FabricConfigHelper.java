@@ -392,6 +392,11 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public int getUseProgressBarLength() {
+        return client().gui.useProgressBarLength;
+    }
+
+    @Override
     public int getGrinderInputBufferMs() {
         return client().grinder.inputBufferMs;
     }
@@ -1071,6 +1076,8 @@ public class FabricConfigHelper implements IConfigHelper {
             public boolean darkMode = ConfigSchema.DARK_MODE.getDefault();
             @ConfigEntry.Gui.Tooltip
             public boolean showHelpLabels = ConfigSchema.SHOW_HELP_LABELS.getDefault();
+            @ConfigEntry.Gui.Tooltip
+            public int useProgressBarLength = ConfigSchema.USE_PROGRESS_BAR_LENGTH.getDefault();
         }
 
         /** Spice Grinder GUI behavior. */

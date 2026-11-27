@@ -14,6 +14,7 @@
     - Added the `spice_road:spice_discovered` criterion for datapacks, which is met by having discovered a given `spice` (a raw spice item ID), a `count` of different spices (a number or `min`/`max` range), or both.
 - **Changes:**
     - The Soil Analyzer can now be enchanted with durability enchantments (Unbreaking and Mending) and Curse of Vanishing, as can the Soaked Psychrometer.
+    - The progress bar rendered while using a Soil Analyzer or Soaked Psychrometer will now be smoother and its length can be configured in the client config.
     - The tier growth speed multipliers (`cultivation.growthSpeed`) now account for how many growth stages a spice plant, vine or fruiting leaf has, so `1.0` takes about as long to fully grow as vanilla wheat for all of them. Plants with fewer stages grow slower per stage than before, and vines and fruiting leaves are slower overall.
     - Spice Traders now make different sounds while working, as previously they used the Mason's sounds.
     - Breaking a spice plant of any age now always drops its seeds, instead of only sometimes when mature. Bad Luck can still make it drop nothing, via the `harvestLuck.seedChanceBonus` config.

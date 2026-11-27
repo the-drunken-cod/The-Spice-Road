@@ -158,6 +158,8 @@ public class SoilAnalyzerItem extends Item {
 
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingTicks) {
+        int total = getUseDuration(stack, entity);
+        UseProgress.display(level, entity, MESSAGE_PREFIX + "progress", total, remainingTicks);
         if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof ServerPlayer player))
             return;
         BlockPos target = TARGETS.get(player.getUUID());
@@ -168,11 +170,7 @@ public class SoilAnalyzerItem extends Item {
             return;
         }
 
-        int total = getUseDuration(stack, player);
         int elapsed = total - remainingTicks + 1;
-        if (UseProgress.isUpdateTick(elapsed))
-            player.displayClientMessage(UseProgress.message(MESSAGE_PREFIX + "progress", elapsed / (double) total),
-                    true);
         if (elapsed % SOUND_INTERVAL_TICKS == 0) {
             BlockState state = level.getBlockState(target);
             Vec3 at = hit.getLocation();

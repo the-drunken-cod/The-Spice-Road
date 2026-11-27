@@ -365,9 +365,14 @@
     - Texture: two parallel thermometers, one covered in cloth, dripping (animated texture?) or dry.
     - Optional, if not too expensive to implement: if Dry Psychrometer is dropped in a block of water or held by the player while standing in the rain, it gets soaked automatically.
     - Tooltip: "Measures the local temperature and humidity"
+- [x] Use actual value (not the rounded, displayed one) when rendering the progress bar shown while using the soil analyzer and psychrometer.
+- [ ] Spice Rack "Restock" button to automatically place all spices in the player inventory of the same type as the ones contained in the Rack into it.
+- [ ] [WIP] Fix tags:
+    - [ ] Register seeds as `c:seeds`, `minecraft:chicken_food`, `minecraft:parrot_food`
+- [ ] [WIP] Loot tables:
+    - [ ] Add spice maps (common & uncommon) to `minecraft:chests/village/village_cartographer`
 
 ### Down the line
-- [ ] Spice Rack "Restock" button to automatically place all spices in the player inventory of the same type as the ones contained in the Rack into it.
 - [ ] Add Xaero's minimap support; when soil analyzer is done sampling, create a waypoint automatically.
     - Client config can set the name pattern ("spice:%s" by default) and whether it's enabled on creation (false by default).
 - [ ] Add WTHIT / Jade support for blockentities:
@@ -406,3 +411,8 @@
     - Sounds and particles for successfully growing, and failing to grow.
     - Distinct failure particles and sound, if above max tier or in spiceless region.
     - Expensive crafting recipe (bone meal, dragon's breath, blaze powder; for 2).
+- [ ] Optional resourcepack to make sapling ages show different, taller models, like in Vanilla Tweaks.
+- [ ] Reevaluate and rebalance spice seed/sapling drop chances.
+- [ ] Allow eating certain spices, raw or processed.
+    - [ ] Make some raw spices like nutmeg extremely poisonous when consumed.
+- [ ] Add "spice" pottery sherd.
