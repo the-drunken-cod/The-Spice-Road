@@ -1,5 +1,9 @@
 package com.drunkencod.spice_road.rack;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -34,6 +38,11 @@ public class SpiceRackMenu extends AbstractContainerMenu {
     public static final int HOTBAR_Y = 125;
     /** Where the inventory's label goes. */
     public static final int INVENTORY_LABEL_Y = 56;
+
+    /** Button ID of the Restock button: moves the spices the rack already holds. */
+    public static final int BUTTON_RESTOCK_MATCHING = 0;
+    /** Button ID of the Restock button with Shift held: moves every spice. */
+    public static final int BUTTON_RESTOCK_ALL = 1;
 
     private final Container rack;
     private final Player viewer;
@@ -116,6 +125,87 @@ public class SpiceRackMenu extends AbstractContainerMenu {
         super.removed(player);
         rack.stopOpen(player);
     }
+
+    // #region restock
+
+    /**
+     * Handles the Restock button: moves the player's matching spices into the rack.
+     *
+     * @param player The player who clicked.
+     * @param id     {@link #BUTTON_RESTOCK_MATCHING} or {@link #BUTTON_RESTOCK_ALL}.
+     * @return Whether {@code id} is a button of this menu.
+     */
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id != BUTTON_RESTOCK_MATCHING && id != BUTTON_RESTOCK_ALL)
+            return false;
+        restock(player, id == BUTTON_RESTOCK_ALL);
+        return true;
+    }
+
+    /**
+     * Moves items from the player's inventory into the rack until the rack is full
+     * or nothing is left to move. The main inventory goes first, top-left to
+     * bottom-right, then the hotbar, then the off-hand.
+     *
+     * @param player The player to take from.
+     * @param all    Whether to move everything the rack accepts, instead of only
+     *               what is already in the rack.
+     */
+    private void restock(Player player, boolean all) {
+        List<ItemStack> present = new ArrayList<>();
+        for (int slot = 0; slot < SpiceRackBlockEntity.SLOT_COUNT; slot++) {
+            ItemStack stack = rack.getItem(slot);
+            if (!stack.isEmpty())
+                present.add(stack.copy());
+        }
+        if (!all && present.isEmpty())
+            return;
+        for (int index = SpiceRackBlockEntity.SLOT_COUNT; index < slots.size(); index++) {
+            if (SpiceRackBlockEntity.isFull(rack))
+                return;
+            Slot slot = slots.get(index);
+            if (restockStack(slot.getItem(), all, present)) {
+                if (slot.getItem().isEmpty())
+                    slot.setByPlayer(ItemStack.EMPTY);
+                else
+                    slot.setChanged();
+            }
+        }
+        if (SpiceRackBlockEntity.isFull(rack))
+            return;
+        ItemStack offhand = player.getInventory().offhand.get(0);
+        if (restockStack(offhand, all, present)) {
+            if (offhand.isEmpty())
+                player.getInventory().offhand.set(0, ItemStack.EMPTY);
+            // The off-hand isn't a slot of this menu, so it needs syncing by hand
+            if (player instanceof ServerPlayer serverPlayer) {
+                serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(-2, 0, Inventory.SLOT_OFFHAND,
+                        player.getInventory().offhand.get(0)));
+            }
+        }
+    }
+
+    /**
+     * Moves as much of a stack into the rack as fits, shrinking it.
+     *
+     * @param stack   The stack to move from.
+     * @param all     Whether any stack the rack accepts qualifies.
+     * @param present What the rack held when restocking began, which a stack has
+     *                to match unless {@code all} is set.
+     * @return Whether anything was moved.
+     */
+    private boolean restockStack(ItemStack stack, boolean all, List<ItemStack> present) {
+        if (!SpiceRackBlockEntity.accepts(stack))
+            return false;
+        if (!all && present.stream().noneMatch(other -> ItemStack.isSameItemSameComponents(other, stack)))
+            return false;
+        int before = stack.getCount();
+        moveItemStackTo(stack, 0, SpiceRackBlockEntity.SLOT_COUNT, false);
+        return stack.getCount() != before;
+    }
+
+    // #region rack slot
 
     /** A slot of the rack, which only takes what the rack accepts. */
     private static final class RackSlot extends Slot {

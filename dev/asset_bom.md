@@ -7,8 +7,6 @@ Placeholders come from the script in `tools/create_placeholder_texture/`.
 
 | Path (under `common/src/main/resources/assets/spice_road/`) | Size | Status | Used for |
 | :-- | :-- | :-- | :-- |
-| `textures/item/dry_psychrometer.png` | 16x16 | Placeholder | The Dry Psychrometer: two parallel thermometers, one wrapped in dry cloth. |
-| `textures/item/soaked_psychrometer.png` | 16x16 | Placeholder | The Soaked Psychrometer: the same, with the cloth wet and dripping (could be animated). |
 | `textures/gui/spice_grinder/slot.png` | 18x18 | Placeholder, matches the old flat look | Item slot (16x16 item area plus 1 px border) of the Spice Rack and Spice Grinder GUIs, light mode. |
 | `textures/gui/spice_grinder/slot_dark.png` | 18x18 | Placeholder | The same, dark mode. |
 | `sounds/entity/villager/work_spice_trader*.ogg` | - | Missing | The Spice Trader working at its rack. Until it exists, `entity.villager.work_spice_trader` in `sounds.json` plays vanilla composter and berry bush sounds. |

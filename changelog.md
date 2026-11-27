@@ -12,6 +12,7 @@
     - Added a chain of advancements for the number of spices you have discovered: "Seed of an Idea" (1), "Budding Botanist" (5), "Seasoned Traveler" (10) and "Spice Connoisseur" (20), leading up to "Gone Where the Pepper Grows" (all).
     - Added a silent advancement for every spice, `spice_road:discovered_spice/<spice>` (e.g. `spice_road:discovered_spice/saffron`), granted when you discover it. They have no display, so they never show up as a toast or in the advancement screen, and are meant as parents or requirements for modpacks, datapacks and other mods.
     - Added the `spice_road:spice_discovered` criterion for datapacks, which is met by having discovered a given `spice` (a raw spice item ID), a `count` of different spices (a number or `min`/`max` range), or both.
+    - Added a Restock button to the Spice Rack GUI, which moves the spices from your inventory that the rack already contains into it. Hold Shift to move every spice and spice mix the rack accepts instead (sourced from main inventory, hotbar and off-hand).
 - **Changes:**
     - The Soil Analyzer can now be enchanted with durability enchantments (Unbreaking and Mending) and Curse of Vanishing, as can the Soaked Psychrometer.
     - The progress bar rendered while using a Soil Analyzer or Soaked Psychrometer will now be smoother and its length can be configured in the client config.

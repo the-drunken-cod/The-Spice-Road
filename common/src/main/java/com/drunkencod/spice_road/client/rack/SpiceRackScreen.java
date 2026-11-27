@@ -1,8 +1,18 @@
 package com.drunkencod.spice_road.client.rack;
 
+import com.mojang.blaze3d.systems.RenderSystem;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.WidgetSprites;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
 
@@ -15,14 +25,35 @@ import com.drunkencod.spice_road.rack.SpiceRackMenu;
 
 /**
  * The Spice Rack GUI: the rack's two tiers of four slots above the player's
- * inventory, drawn with the mod's shared background and slot texture.
+ * inventory, drawn with the mod's shared background and slot texture, and a
+ * button to restock the rack from the player's inventory.
  */
 public class SpiceRackScreen extends AbstractContainerScreen<SpiceRackMenu> {
 
+    private static final String KEY_PREFIX = Constants.MOD_ID + ".gui.rack.";
     private static final int COLOR_LABEL_LIGHT = 0xFF404040;
     private static final int COLOR_LABEL_DARK = 0xFFE0E0E0;
     /** Gap between the help label and the GUI's right edge. */
     private static final int HELP_MARGIN = 8;
+    /** Left edge of the Restock button, right of the rack's slots. */
+    private static final int RESTOCK_X = 157;
+    /** Top edge of the Restock button, centered on the rack's two rows. */
+    private static final int RESTOCK_Y = 50;
+    /** Width and height of the Restock button. */
+    private static final int RESTOCK_SIZE = 12;
+    /** Width and height of the Restock button's icon. */
+    private static final int RESTOCK_ICON_SIZE = 8;
+    /**
+     * How much of its brightness the Restock button keeps while it is held down.
+     */
+    private static final float PRESSED_SHADE = 0.7F;
+    private static final ResourceLocation RESTOCK_ICON = ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
+            "textures/gui/spice_rack/restock.png");
+    /** The vanilla button's frame, so the button looks like any other. */
+    private static final WidgetSprites RESTOCK_FRAME = new WidgetSprites(
+            ResourceLocation.withDefaultNamespace("widget/button"),
+            ResourceLocation.withDefaultNamespace("widget/button_disabled"),
+            ResourceLocation.withDefaultNamespace("widget/button_highlighted"));
 
     /**
      * @param menu      The rack's menu.
@@ -37,11 +68,24 @@ public class SpiceRackScreen extends AbstractContainerScreen<SpiceRackMenu> {
     }
 
     @Override
+    protected void init() {
+        super.init();
+        addRenderableWidget(new RestockButton(leftPos + RESTOCK_X, topPos + RESTOCK_Y, this::restock));
+    }
+
+    /** Asks the server to move the spices, all of them if Shift is held. */
+    private void restock() {
+        if (minecraft != null && minecraft.gameMode != null)
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId,
+                    Screen.hasShiftDown() ? SpiceRackMenu.BUTTON_RESTOCK_ALL : SpiceRackMenu.BUTTON_RESTOCK_MATCHING);
+    }
+
+    @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
         GuiHelpLabel.render(graphics, font, leftPos + imageWidth - HELP_MARGIN, topPos + titleLabelY, mouseX, mouseY,
-                Component.translatable(Constants.MOD_ID + ".gui.rack.help.tooltip"));
+                Component.translatable(KEY_PREFIX + "help.tooltip"));
     }
 
     @Override
@@ -56,5 +100,46 @@ public class SpiceRackScreen extends AbstractContainerScreen<SpiceRackMenu> {
         int color = Services.CONFIG.isDarkMode() ? COLOR_LABEL_DARK : COLOR_LABEL_LIGHT;
         graphics.drawString(font, title, titleLabelX, titleLabelY, color, false);
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, color, false);
+    }
+
+    // #region Restock button
+
+    /**
+     * A small button that behaves like a vanilla one, with an icon on top: it
+     * gets the white outline when hovered or focused, and is tinted while held
+     * down.
+     */
+    private static final class RestockButton extends Button {
+
+        private boolean pressed;
+
+        private RestockButton(int x, int y, Runnable action) {
+            super(x, y, RESTOCK_SIZE, RESTOCK_SIZE, Component.translatable(KEY_PREFIX + "restock"),
+                    button -> action.run(), DEFAULT_NARRATION);
+            setTooltip(Tooltip.create(getMessage().copy().append(CommonComponents.NEW_LINE)
+                    .append(Component.translatable(KEY_PREFIX + "restock.shift").withStyle(ChatFormatting.DARK_GRAY))));
+        }
+
+        @Override
+        public void onClick(double mouseX, double mouseY) {
+            pressed = true;
+            super.onClick(mouseX, mouseY);
+        }
+
+        @Override
+        protected void renderWidget(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+            // Releasing the mouse away from the button doesn't reach it, so check the mouse
+            // itself
+            if (!Minecraft.getInstance().mouseHandler.isLeftPressed())
+                pressed = false;
+            float shade = pressed && isHovered() ? PRESSED_SHADE : 1F;
+            graphics.setColor(shade, shade, shade, alpha);
+            RenderSystem.enableBlend();
+            graphics.blitSprite(RESTOCK_FRAME.get(active, isHoveredOrFocused()), getX(), getY(), width, height);
+            int offset = (RESTOCK_SIZE - RESTOCK_ICON_SIZE) / 2;
+            graphics.blit(RESTOCK_ICON, getX() + offset, getY() + offset, 0, 0, RESTOCK_ICON_SIZE, RESTOCK_ICON_SIZE,
+                    RESTOCK_ICON_SIZE, RESTOCK_ICON_SIZE);
+            graphics.setColor(1F, 1F, 1F, 1F);
+        }
     }
 }
