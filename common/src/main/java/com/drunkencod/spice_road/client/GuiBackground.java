@@ -1,29 +1,29 @@
 package com.drunkencod.spice_road.client;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.resources.ResourceLocation;
 
-import com.drunkencod.spice_road.Constants;
-import com.drunkencod.spice_road.platform.Services;
-
 /**
- * The background shared by all of the mod's GUIs, in a light and a dark
- * variant picked by the client config.
+ * The background shared by all of the mod's GUIs, in the variant of the
+ * {@link GuiTheme} the client config picks.
  */
 public final class GuiBackground {
 
-    private static final ResourceLocation LIGHT = texture("background");
-    private static final ResourceLocation DARK = texture("background_dark");
+    private static final Map<GuiTheme, ResourceLocation> TEXTURES = new EnumMap<>(GuiTheme.class);
     /** Size of the background texture; it is stretched to the GUI's size. */
     private static final int TEXTURE_SIZE = 9;
     /** Width of the background texture's border, which is never stretched. */
     private static final int BORDER = 4;
 
-    private GuiBackground() {
+    static {
+        for (GuiTheme theme : GuiTheme.values())
+            TEXTURES.put(theme, theme.texture("background"));
     }
 
-    private static ResourceLocation texture(String name) {
-        return ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "textures/gui/spice_grinder/" + name + ".png");
+    private GuiBackground() {
     }
 
     /**
@@ -38,7 +38,7 @@ public final class GuiBackground {
      * @param height   Height to cover.
      */
     public static void draw(GuiGraphics graphics, int x, int y, int width, int height) {
-        ResourceLocation texture = Services.CONFIG.isDarkMode() ? DARK : LIGHT;
+        ResourceLocation texture = TEXTURES.get(GuiTheme.current());
         int b = BORDER;
         int[] destX = { x, x + b, x + width - b };
         int[] destW = { b, width - 2 * b, b };

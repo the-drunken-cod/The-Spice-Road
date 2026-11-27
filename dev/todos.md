@@ -337,7 +337,7 @@
 - [x] Replace Spice Trader mason sounds.
     - Placeholder vanilla sounds in `sounds.json`; custom `.ogg` files are listed in the asset BOM.
 - [x] Use the proper texture for GUI slots.
-    - Custom `slot.png` / `slot_dark.png` pair, shared by the Spice Rack and Spice Grinder screens.
+    - Custom `slot.png` per GUI theme (`textures/gui/themes/<theme>/`), shared by the Spice Rack and Spice Grinder screens. The themes are the `GuiTheme` enum, picked with the client config `gui.theme`; a new theme is a new constant, a texture folder and a lang entry.
 - [x] Don't animate numeric flavor values of spice profile tooltip axes when enabled in the client config. Only animate the `+-` progress bar.
 - [x] Add Psychrometer to measure climate.
     - Implemented as specified, with these decisions:

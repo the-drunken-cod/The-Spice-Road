@@ -9,6 +9,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
+import com.drunkencod.spice_road.client.GuiTheme;
 import com.drunkencod.spice_road.compat.CompatRecipeMod;
 import com.drunkencod.spice_road.compat.viewer.ViewerCategory;
 import com.drunkencod.spice_road.spice.Tier;
@@ -95,7 +96,20 @@ public class NeoForgeConfigHelper implements IConfigHelper {
             // that NeoForge's built-in config screen can't render an input for.
             return builder.define(entry.getKey(), ((Boolean) entry.getDefault()).booleanValue());
         }
+        if (entry.getType().isEnum()) {
+            return defineEnum(builder, entry);
+        }
         return defineInRange(builder, entry);
+    }
+
+    /**
+     * Defines an enum option, which NeoForge's config screen shows as a cycle
+     * button. The screen labels the values with their constant names, as the enum
+     * can't implement NeoForge's translatable-enum interface in common code.
+     */
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    private static ModConfigSpec.ConfigValue<?> defineEnum(ModConfigSpec.Builder builder, ConfigOption<?> entry) {
+        return builder.defineEnum(entry.getKey(), (Enum) entry.getDefault());
     }
 
     /**
@@ -432,8 +446,8 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     }
 
     @Override
-    public boolean isDarkMode() {
-        return value(ConfigSchema.DARK_MODE);
+    public GuiTheme getGuiTheme() {
+        return value(ConfigSchema.GUI_THEME);
     }
 
     @Override

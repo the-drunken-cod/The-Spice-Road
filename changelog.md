@@ -13,13 +13,15 @@
     - Added a silent advancement for every spice, `spice_road:discovered_spice/<spice>` (e.g. `spice_road:discovered_spice/saffron`), granted when you discover it. They have no display, so they never show up as a toast or in the advancement screen, and are meant as parents or requirements for modpacks, datapacks and other mods.
     - Added the `spice_road:spice_discovered` criterion for datapacks, which is met by having discovered a given `spice` (a raw spice item ID), a `count` of different spices (a number or `min`/`max` range), or both.
     - Added a Restock button to the Spice Rack GUI, which moves the spices from your inventory that the rack already contains into it. Hold Shift to move every spice and spice mix the rack accepts instead (sourced from main inventory, hotbar and off-hand).
+    - Added the new GUI theme "Darker". The previous "Dark" theme is about halfway between "Darker" and "Light". The client config option is no longer a toggle.
 - **Changes:**
     - The Soil Analyzer can now be enchanted with durability enchantments (Unbreaking and Mending) and Curse of Vanishing, as can the Soaked Psychrometer.
     - The progress bar rendered while using a Soil Analyzer or Soaked Psychrometer will now be smoother and its length can be configured in the client config.
     - The tier growth speed multipliers (`cultivation.growthSpeed`) now account for how many growth stages a spice plant, vine or fruiting leaf has, so `1.0` takes about as long to fully grow as vanilla wheat for all of them. Plants with fewer stages grow slower per stage than before, and vines and fruiting leaves are slower overall.
     - Spice Traders now make different sounds while working, as previously they used the Mason's sounds.
     - Breaking a spice plant of any age now always drops its seeds, instead of only sometimes when mature. Bad Luck can still make it drop nothing, via the `harvestLuck.seedChanceBonus` config.
-    - The Spice Rack and Spice Grinder GUIs now draw their item slots from a texture (`textures/gui/spice_grinder/slot.png` and `slot_dark.png`) instead of plain gray squares.
+    - The Spice Rack and Spice Grinder GUIs now draw their item slots from a texture (`slot.png`) instead of plain gray squares.
+    - The `gui.darkMode` client config option is now the `gui.theme` option, set to `LIGHT` or `DARK`. Each theme has its own texture folder, `textures/gui/themes/<theme>/`, holding the `background.png` and `slot.png` of the GUIs, so resource packs can restyle either one.
     - Right-click harvesting a spice plant now drops the same loot as breaking it (including the seeds, which didn't drop reliably before), while the plant stays. Datapack loot table changes and loot modifiers apply to it too.
     - With `tooltip.animateAxes` on, only the bars of flavor tooltips animate now. The numeric values show their final value right away. The option is now called "Animate Flavor Bars".
     - Spices are now discovered by having their seeds, cuttings, sapling or vine in your inventory, instead of the raw spice, since raw spices can be traded for. Discoveries you already made are kept.

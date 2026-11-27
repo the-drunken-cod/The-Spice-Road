@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 import com.drunkencod.spice_road.Constants;
+import com.drunkencod.spice_road.client.GuiTheme;
 import com.drunkencod.spice_road.compat.CompatRecipeMod;
 import com.drunkencod.spice_road.compat.viewer.ViewerCategory;
 import com.drunkencod.spice_road.spice.Tier;
@@ -382,8 +383,8 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
-    public boolean isDarkMode() {
-        return client().gui.darkMode;
+    public GuiTheme getGuiTheme() {
+        return client().gui.theme;
     }
 
     @Override
@@ -603,12 +604,14 @@ public class FabricConfigHelper implements IConfigHelper {
 
     private static <T extends Comparable<T>> void clampOne(Object root,
             ConfigOption<T> entry) throws ReflectiveOperationException {
-        if (entry.getMin() == null || entry.getMax() == null) {
+        boolean bounded = entry.getMin() != null && entry.getMax() != null;
+        if (!bounded && !entry.getType().isEnum()) {
             return;
         }
         Object owner = ownerFor(root, entry);
         Field field = fieldOf(owner, entry.getKey());
         T current = entry.getType().cast(field.get(owner));
+        // An enum constant that no longer exists is read back as null.
         T clamped = entry.clamp(current);
         if (!clamped.equals(current)) {
             Constants.LOG.warn("Config option {} was {}, clamped to {}", entry.getDottedPath(), current, clamped);
@@ -1073,7 +1076,8 @@ public class FabricConfigHelper implements IConfigHelper {
         /** Look shared by all of the mod's GUIs. */
         public static class Gui {
             @ConfigEntry.Gui.Tooltip
-            public boolean darkMode = ConfigSchema.DARK_MODE.getDefault();
+            @ConfigEntry.Gui.EnumHandler(option = ConfigEntry.Gui.EnumHandler.EnumDisplayOption.BUTTON)
+            public GuiTheme theme = ConfigSchema.GUI_THEME.getDefault();
             @ConfigEntry.Gui.Tooltip
             public boolean showHelpLabels = ConfigSchema.SHOW_HELP_LABELS.getDefault();
             @ConfigEntry.Gui.Tooltip

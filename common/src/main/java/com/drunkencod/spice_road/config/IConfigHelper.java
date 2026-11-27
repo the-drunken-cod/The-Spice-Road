@@ -1,5 +1,6 @@
 package com.drunkencod.spice_road.config;
 
+import com.drunkencod.spice_road.client.GuiTheme;
 import com.drunkencod.spice_road.compat.CompatRecipeMod;
 import com.drunkencod.spice_road.compat.viewer.ViewerCategory;
 import com.drunkencod.spice_road.spice.Tier;
@@ -476,9 +477,11 @@ public interface IConfigHelper {
     int getSeasoningDiversityFullDiversity();
 
     /**
-     * Client-side. Whether GUIs should be rendered in dark mode, if supported.
+     * Client-side. The look the mod's GUIs are drawn in.
+     *
+     * @return The configured theme.
      */
-    boolean isDarkMode();
+    GuiTheme getGuiTheme();
 
     /**
      * Client-side. Whether GUIs show the {@code [?]} label that explains them on

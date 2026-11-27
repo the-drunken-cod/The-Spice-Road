@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import com.drunkencod.spice_road.client.GuiTheme;
 import com.drunkencod.spice_road.compat.CompatRecipeMod;
 import com.drunkencod.spice_road.compat.viewer.ViewerCategory;
 import com.drunkencod.spice_road.platform.Services;
@@ -457,8 +458,8 @@ public final class ConfigSchema {
 
     // #region GUI
 
-    /** Whether to render GUI backgrounds in dark mode, if supported. */
-    public static final ConfigOption<Boolean> DARK_MODE = add(ConfigOption.ofBoolean(GUI, "darkMode", false));
+    /** The look of the mod's GUIs: their background, slots and text color. */
+    public static final ConfigOption<GuiTheme> GUI_THEME = add(ConfigOption.ofEnum(GUI, "theme", GuiTheme.LIGHT));
 
     /** Whether GUIs show the {@code [?]} label that explains them on hover. */
     public static final ConfigOption<Boolean> SHOW_HELP_LABELS = add(

@@ -12,7 +12,7 @@
         {
             "type": "patchouli:text",
             "title": "Client Config",
-            "text": "It can be modified by pressing $(code)Esc$(), clicking $(code)Mods$(), selecting $(code)The Spice Road$() in the list, clicking the $(code)Config$() or $(code)Configure$() button, then selecting $(code)Client Settings$().$(br)In here, you can enable the GUI dark mode, change the way blockentities and tooltips render, and the Spice Grinder GUI handling, and more."
+            "text": "It can be modified by pressing $(code)Esc$(), clicking $(code)Mods$(), selecting $(code)The Spice Road$() in the list, clicking the $(code)Config$() or $(code)Configure$() button, then selecting $(code)Client Settings$().$(br)In here, you can pick the GUI theme, change the way blockentities and tooltips render, and the Spice Grinder GUI handling, and more."
         },
         {
             "type": "patchouli:text",

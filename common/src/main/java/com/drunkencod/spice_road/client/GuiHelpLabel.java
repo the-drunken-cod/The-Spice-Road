@@ -22,8 +22,6 @@ public final class GuiHelpLabel {
 
     private static final String KEY_PREFIX = Constants.MOD_ID + ".gui.help.";
     private static final Component TEXT = Component.literal("[?]");
-    private static final int COLOR_LIGHT = 0xFF404040;
-    private static final int COLOR_DARK = 0xFFE0E0E0;
     /** Widest the tooltip's text may be before it wraps. */
     private static final int TOOLTIP_WIDTH = 220;
     /** How far the hover area extends past the text to the left and right. */
@@ -53,7 +51,7 @@ public final class GuiHelpLabel {
             return;
         int width = font.width(TEXT);
         int x = rightX - width;
-        graphics.drawString(font, TEXT, x, y, Services.CONFIG.isDarkMode() ? COLOR_DARK : COLOR_LIGHT, false);
+        graphics.drawString(font, TEXT, x, y, GuiTheme.current().getTextColor(), false);
         if (mouseX >= x - HOVER_PADDING_X && mouseX < x + width + HOVER_PADDING_X && mouseY >= y - HOVER_OFFSET_Y
                 && mouseY < y - HOVER_OFFSET_Y + font.lineHeight)
             graphics.renderTooltip(font, tooltip(font, description), mouseX, mouseY);

@@ -20,7 +20,7 @@ import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.client.GuiBackground;
 import com.drunkencod.spice_road.client.GuiHelpLabel;
 import com.drunkencod.spice_road.client.GuiSlot;
-import com.drunkencod.spice_road.platform.Services;
+import com.drunkencod.spice_road.client.GuiTheme;
 import com.drunkencod.spice_road.rack.SpiceRackMenu;
 
 /**
@@ -31,8 +31,6 @@ import com.drunkencod.spice_road.rack.SpiceRackMenu;
 public class SpiceRackScreen extends AbstractContainerScreen<SpiceRackMenu> {
 
     private static final String KEY_PREFIX = Constants.MOD_ID + ".gui.rack.";
-    private static final int COLOR_LABEL_LIGHT = 0xFF404040;
-    private static final int COLOR_LABEL_DARK = 0xFFE0E0E0;
     /** Gap between the help label and the GUI's right edge. */
     private static final int HELP_MARGIN = 8;
     /** Left edge of the Restock button, right of the rack's slots. */
@@ -97,7 +95,7 @@ public class SpiceRackScreen extends AbstractContainerScreen<SpiceRackMenu> {
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        int color = Services.CONFIG.isDarkMode() ? COLOR_LABEL_DARK : COLOR_LABEL_LIGHT;
+        int color = GuiTheme.current().getTextColor();
         graphics.drawString(font, title, titleLabelX, titleLabelY, color, false);
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, color, false);
     }

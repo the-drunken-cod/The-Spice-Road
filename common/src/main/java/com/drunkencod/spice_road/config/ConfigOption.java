@@ -60,6 +60,22 @@ public final class ConfigOption<T extends Comparable<T>> {
     }
 
     /**
+     * Declares an option that picks one constant of an enum. Both loaders show it
+     * as a button that cycles through the constants and store its
+     * {@link Enum#name()}.
+     *
+     * @param <E>          The enum type.
+     * @param section      The section the option lives in.
+     * @param key          The option's key within that section.
+     * @param defaultValue The value a freshly written config gets.
+     * @return The declared entry.
+     */
+    public static <E extends Enum<E>> ConfigOption<E> ofEnum(ConfigSection section, String key, E defaultValue) {
+        return new ConfigOption<>(section, key, defaultValue.getDeclaringClass(), () -> defaultValue, null, null,
+                Restart.NONE);
+    }
+
+    /**
      * Declares an integer option.
      *
      * @param section      The section the option lives in.

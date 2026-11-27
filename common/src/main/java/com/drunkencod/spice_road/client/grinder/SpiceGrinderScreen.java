@@ -43,6 +43,7 @@ import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.client.GuiBackground;
 import com.drunkencod.spice_road.client.GuiHelpLabel;
 import com.drunkencod.spice_road.client.GuiSlot;
+import com.drunkencod.spice_road.client.GuiTheme;
 import com.drunkencod.spice_road.grinder.GrinderActions;
 import com.drunkencod.spice_road.grinder.GrinderIntentPayload;
 import com.drunkencod.spice_road.grinder.GrinderLayout;
@@ -81,10 +82,6 @@ public class SpiceGrinderScreen extends AbstractContainerScreen<SpiceGrinderMenu
     private static final int COLOR_TEXT = 0xFFE0E0E0;
     private static final int COLOR_DIM = 0xFF808080;
     private static final int COLOR_WARNING = 0xFFFFD040;
-    /** The color vanilla draws container titles in. */
-    private static final int COLOR_TITLE = 0xFF404040;
-    /** The title color on the dark mode background. */
-    private static final int COLOR_TITLE_DARK = 0xFFE0E0E0;
     private static final int MESSAGE_TICKS = 60;
     /** Pitch of the grindstone sound played when the pawn moves. */
     private static final float PITCH_MOVE = 1.4F;
@@ -682,7 +679,7 @@ public class SpiceGrinderScreen extends AbstractContainerScreen<SpiceGrinderMenu
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        int color = Services.CONFIG.isDarkMode() ? COLOR_TITLE_DARK : COLOR_TITLE;
+        int color = GuiTheme.current().getTextColor();
         graphics.drawString(font, title, titleLabelX, titleLabelY, color, false);
         if (view().cheatMode())
             graphics.drawString(font, Component.translatable(KEY_PREFIX + "cheat_mode"), GrinderLayout.CHEAT_LABEL_X,
