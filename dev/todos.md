@@ -367,9 +367,9 @@
     - Tooltip: "Measures the local temperature and humidity"
 - [x] Use actual value (not the rounded, displayed one) when rendering the progress bar shown while using the soil analyzer and psychrometer.
 - [x] Spice Rack "Restock" button to automatically place all spices in the player inventory of the same type as the ones contained in the Rack into it.
-- [ ] [WIP] Fix tags:
+- [ ] Fix tags:
     - [ ] Register seeds as `c:seeds`, `minecraft:chicken_food`, `minecraft:parrot_food`
-- [ ] [WIP] Loot tables:
+- [ ] Loot tables:
     - [ ] Add spice maps (common & uncommon) to `minecraft:chests/village/village_cartographer`
 
 ### Down the line
