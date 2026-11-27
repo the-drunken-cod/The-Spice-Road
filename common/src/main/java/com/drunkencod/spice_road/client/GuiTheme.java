@@ -15,12 +15,16 @@ import com.drunkencod.spice_road.platform.Services;
  * language file. It then shows up in the client config on its own.
  */
 public enum GuiTheme {
-
-    /** The default, vanilla-like look. */
     LIGHT("light", 0xFF404040),
-    /** A dark background with light text. */
-    DARK("dark", 0xFFE0E0E0),
-    DARKER("darker", 0xFFE0E0E0);
+    DARK("dark", 0xFFF0F0F0),
+    DARKER("darker", 0xFFAFAFAF),
+    LAVENDER_PURPLE("lavender_purple", 0xFFFFC1F9),
+    LIGHT_BLUE("light_blue", 0xFF000C54),
+    MIDNIGHT_BLUE("midnight_blue", 0xFFACB8E2),
+    NIGELLA_PINK("nigella_pink", 0xFF550925),
+    ROSEMARY_GREEN("rosemary_green", 0xFF112804),
+    SAFFLOWER_ORANGE("safflower_orange", 0xFFF2E660),
+    SUMAC_RED("sumac_red", 0xFFF78C4F);
 
     private final String id;
     private final int textColor;

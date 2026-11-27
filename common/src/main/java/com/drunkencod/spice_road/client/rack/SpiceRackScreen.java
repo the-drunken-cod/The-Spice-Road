@@ -34,9 +34,9 @@ public class SpiceRackScreen extends AbstractContainerScreen<SpiceRackMenu> {
     /** Gap between the help label and the GUI's right edge. */
     private static final int HELP_MARGIN = 8;
     /** Left edge of the Restock button, right of the rack's slots. */
-    private static final int RESTOCK_X = 157;
+    private static final int RESTOCK_X = 154;
     /** Top edge of the Restock button, centered on the rack's two rows. */
-    private static final int RESTOCK_Y = 50;
+    private static final int RESTOCK_Y = 49;
     /** Width and height of the Restock button. */
     private static final int RESTOCK_SIZE = 12;
     /** Width and height of the Restock button's icon. */

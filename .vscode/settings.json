@@ -1,7 +1,12 @@
 {
+    "editor.tabSize": 4,
+    "editor.detectIndentation": false,
+
     "java.compile.nullAnalysis.mode": "disabled",
     "java.configuration.updateBuildConfiguration": "automatic",
+
     "git.ignoreLimitWarning": true,
-    "editor.tabSize": 4,
-    "editor.detectIndentation": false
+
+    // requires extension: naumovs.color-highlight
+    "color-highlight.useARGB": true,
 }
