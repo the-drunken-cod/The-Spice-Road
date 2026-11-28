@@ -189,6 +189,7 @@
     "emi_loot.chest.spice_road:inject/minecraft/chests/desert_pyramid": "Desert Pyramid Spice Map Loot",
     "emi_loot.chest.spice_road:inject/minecraft/chests/pillager_outpost": "Pillager Outpost Spice Map Loot",
     "emi_loot.chest.spice_road:inject/minecraft/chests/shipwreck_map": "Shipwreck Spice Map Loot",
+    "emi_loot.chest.spice_road:inject/minecraft/chests/village/village_cartographer": "Cartographer House Spice Map Loot",
     "emi_loot.chest.spice_road:inject/minecraft/chests/woodland_mansion": "Woodland Mansion Spice Map Loot",
     "emi.category.spice_road.drying": "Drying",
     "emi.category.spice_road.spice_origin": "Spice Origin",

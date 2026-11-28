@@ -8,17 +8,21 @@
         - Every reading wears it, and when its durability runs out it dries out into a Dry Psychrometer instead of breaking. Enchantments and the name carry over.
         - Configurable in the server config (`psychrometer`): hold time (15 seconds by default) and whether the surface is required. The common config (`psychrometerItem`) can turn the items and their recipes off (recipes apply on `/reload`) and set how many readings a soaking lasts (8 by default, `0` keeps it soaked; restart required).
         - Datapacks can add other water containers with the `#spice_road:water_containers` item tag.
-    - Added the `spice_road:crafting_soak_psychrometer` recipe type, which works like a shapeless recipe but only accepts plain water bottles as potions and carries the Psychrometer's enchantments and name over.
-    - Added a chain of advancements for the number of spices you have discovered: "Seed of an Idea" (1), "Budding Botanist" (5), "Seasoned Traveler" (10) and "Spice Connoisseur" (20), leading up to "Gone Where the Pepper Grows" (all).
-    - Added a silent advancement for every spice, `spice_road:discovered_spice/<spice>` (e.g. `spice_road:discovered_spice/saffron`), granted when you discover it. They have no display, so they never show up as a toast or in the advancement screen, and are meant as parents or requirements for modpacks, datapacks and other mods.
-    - Added the `spice_road:spice_discovered` criterion for datapacks, which is met by having discovered a given `spice` (a raw spice item ID), a `count` of different spices (a number or `min`/`max` range), or both.
+        - Added the `spice_road:crafting_soak_psychrometer` recipe type, which works like a shapeless recipe but only accepts plain water bottles as potions and carries the Psychrometer's enchantments and name over.
     - Added a Restock button to the Spice Rack GUI, which moves the spices from your inventory that the rack already contains into it. Hold Shift to move every spice and spice mix the rack accepts instead (sourced from main inventory, hotbar and off-hand).
     - Added many new colorful GUI themes, configurable via the client config, under "GUIs". The old toggle option has been replaced.
     - Added the new grayscale GUI theme "Darker". The previous "Dark" theme is about halfway between "Darker" and "Light".
+    - Added a chain of advancements for the number of spices you have discovered: "Seed of an Idea" (1), "Budding Botanist" (5), "Seasoned Traveler" (10) and "Spice Connoisseur" (20), leading up to "Gone Where the Pepper Grows" (all).
+    - Added a silent advancement for every spice, `spice_road:discovered_spice/<spice>` (e.g. `spice_road:discovered_spice/saffron`), granted when you discover it. They have no display, so they never show up as a toast or in the advancement screen, and are meant as parents or requirements for modpacks, datapacks and other mods.
+        - Added the `spice_road:spice_discovered` criterion for datapacks, which is met by having discovered a given `spice` (a raw spice item ID), a `count` of different spices (a number or `min`/`max` range), or both.
+    - Spice seeds (except rhizome cuttings and saplings) are now in the `c:seeds`, `minecraft:chicken_food` and `minecraft:parrot_food` item tags, so chickens and parrots are lured and fed with them.
+    - The raw items of the flowering spices (lavender, nigella, safflower and saffron) are now in the `minecraft:bee_food` item tag, so bees are lured by and can be bred with them.
+    - Rhizomes / cuttings are now in the `minecraft:pig_food` tag to match carrots, beetroot and potatoes.
 - **Changes:**
-    - The Soil Analyzer can now be enchanted with durability enchantments (Unbreaking and Mending) and Curse of Vanishing, as can the Soaked Psychrometer.
+    - The Soil Analyzer can now be enchanted with durability enchantments (Unbreaking and Mending) and Curse of Vanishing (as can the Soaked Psychrometer).
     - The progress bar rendered while using a Soil Analyzer or Soaked Psychrometer will now be smoother and its length can be configured in the client config.
     - The tier growth speed multipliers (`cultivation.growthSpeed`) now account for how many growth stages a spice plant, vine or fruiting leaf has, so `1.0` takes about as long to fully grow as vanilla wheat for all of them. Plants with fewer stages grow slower per stage than before, and vines and fruiting leaves are slower overall.
+    - Common and uncommon spice maps can now be found in cartographer house chests in villages (35% and 20%). Like the other spice map loot, it's controlled by the server config. Datapacks can change it via the inject table `spice_road:inject/minecraft/chests/village/village_cartographer`.
     - Spice Traders now make different sounds while working, as previously they used the Mason's sounds.
     - Breaking a spice plant of any age now always drops its seeds, instead of only sometimes when mature. Bad Luck can still make it drop nothing, via the `harvestLuck.seedChanceBonus` config.
     - The Spice Rack and Spice Grinder GUIs now draw their item slots from a texture (`slot.png`) instead of plain gray squares.

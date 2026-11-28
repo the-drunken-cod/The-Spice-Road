@@ -23,8 +23,6 @@ The following datapack taglists are created and managed by The Spice Road and ma
 ## Block Tags
 | Tag | Description |
 | :-- | :-- |
-| `spice_road:
-| `spice_road:
 | `spice_road:spice_growable` | Natural ground wild spice plants survive on besides farmland. Only `#minecraft:dirt` by default. |
 | `spice_road:aquatic_spice_growable` | Ground aquatic spices like wasabi grow on under water. Contains dirt, sand, gravel, terracotta and clay by default. |
 | `spice_road:pond_shore_replaceable` | Ground a spice pond's shore may paint over, unless the pond sets its own `replaceable` tag. |
@@ -40,6 +38,8 @@ The following datapack taglists are created and managed by The Spice Road and ma
 | Tag | Description |
 | :-- | :-- |
 | `minecraft:flowers` | Contains `#spice_road:spice_crops`, `#spice_road:spice_vines` and fruiting spice tree leaves, so bees can pollinate them. Bees only visit ripe spice plants unless the `cultivation.beesPollinateUnripe` config option is enabled. Remove entries to stop bees from visiting them at all. Spice crops are deliberately not in `minecraft:bee_growables`, since bee-grown crops would skip the spice region and growth-speed rules. |
+| `c:seeds`, `minecraft:chicken_food`, `minecraft:parrot_food` | Contain the seeds of all spice plants, but not rhizome cuttings. |
+| `minecraft:bee_food` | Contains the raw items of the flowering spices (lavender, nigella, safflower and saffron), so bees follow players holding them and can be bred with them. |
 
 <br>
 

@@ -22,6 +22,7 @@ import com.drunkencod.spice_road.item.SpiceItemTags;
 import com.drunkencod.spice_road.registry.ModBlocks;
 import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.spice.ProcessedSpice;
+import com.drunkencod.spice_road.spice.SourceType;
 import com.drunkencod.spice_road.spice.Spice;
 import com.drunkencod.spice_road.spice.Tier;
 
@@ -38,6 +39,11 @@ import com.drunkencod.spice_road.spice.Tier;
  * its Processed Spices, which Mix Presets use to take either.</li>
  * <li>{@link SpiceItemTags#SPICE_PLANT_SEEDS} and the Spice Tree log, leaves
  * and sapling tags, plus {@code c:stripped_logs}.</li>
+ * <li>{@code c:seeds}, {@code minecraft:chicken_food} and
+ * {@code minecraft:parrot_food}, from the Spice Plants' seeds (not their
+ * cuttings).</li>
+ * <li>{@code minecraft:bee_food}, from the raw items of the flower patch Spices
+ * (e.g. lavender and saffron).</li>
  * <li>{@link SpiceItemTags#SPICE_RACKS} and {@link SpiceItemTags#DRYING_RACKS},
  * and {@link SpiceItemTags#SPICE_STORAGE} including the Spice Racks.</li>
  * <li>The (initially empty) {@link SpiceItemTags#RETAINS_FLAVOR},
@@ -79,6 +85,16 @@ public class SpiceItemTagProvider extends RawTagProvider<Item> {
         // #region plants and trees
         futures.add(save(cachedOutput, SpiceItemTags.SPICE_PLANT_SEEDS,
                 entries(SpicePlants.getRegistered().values().stream().map(plant -> plant.seedItem().get()))));
+        List<TagValue> seeds = entries(SpicePlants.getRegistered().values().stream()
+                .filter(plant -> plant.spice().getSourceType() != SourceType.RHIZOME)
+                .map(plant -> plant.seedItem().get()));
+        futures.add(save(cachedOutput, ResourceLocation.fromNamespaceAndPath("c", "seeds"), seeds));
+        futures.add(save(cachedOutput, ResourceLocation.withDefaultNamespace("chicken_food"), seeds));
+        futures.add(save(cachedOutput, ResourceLocation.withDefaultNamespace("parrot_food"), seeds));
+        futures.add(save(cachedOutput, ResourceLocation.withDefaultNamespace("bee_food"),
+                entries(SpicePlants.getRegistered().values().stream()
+                        .filter(plant -> plant.spice().getSourceType() == SourceType.FLOWER_PATCH)
+                        .map(plant -> plant.productItem().get()))));
         futures.add(save(cachedOutput, SpiceItemTags.SPICE_TREE_LOGS, entries(SpiceTrees.getRegistered().values()
                 .stream().flatMap(tree -> Stream.of(tree.getLog().get(), tree.getStrippedLog().get()))
                 .map(Block::asItem))));

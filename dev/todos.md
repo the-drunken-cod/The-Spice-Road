@@ -367,10 +367,10 @@
     - Tooltip: "Measures the local temperature and humidity"
 - [x] Use actual value (not the rounded, displayed one) when rendering the progress bar shown while using the soil analyzer and psychrometer.
 - [x] Spice Rack "Restock" button to automatically place all spices in the player inventory of the same type as the ones contained in the Rack into it.
-- [ ] Fix tags:
-    - [ ] Register seeds as `c:seeds`, `minecraft:chicken_food`, `minecraft:parrot_food`
-- [ ] Loot tables:
-    - [ ] Add spice maps (common & uncommon) to `minecraft:chests/village/village_cartographer`
+- [x] Fix tags:
+    - [x] Register seeds as `c:seeds`, `minecraft:chicken_food`, `minecraft:parrot_food` (seeds only, not rhizome cuttings).
+- [x] Loot tables:
+    - [x] Add spice maps (common & uncommon) to `minecraft:chests/village/village_cartographer` (35% / 20%, via inject table).
 
 ### Down the line
 - [ ] Add Xaero's minimap support; when soil analyzer is done sampling, create a waypoint automatically.
