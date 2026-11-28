@@ -42,7 +42,9 @@ import com.drunkencod.spice_road.spice.region.SublevelPositions;
  * <p>
  * Only the server knows the world generation surface, so the client starts the
  * use animation whenever the cheap checks pass and the server alone decides,
- * drives the progress and reports the Climate.
+ * drives the progress and reports the Climate. The checks only run once, when
+ * the use starts. A refused or cancelled use puts the item on the same cooldown
+ * as a finished reading, to prevent spamming.
  */
 public class PsychrometerItem extends Item {
 
@@ -51,8 +53,8 @@ public class PsychrometerItem extends Item {
     private static final String MESSAGE_PREFIX = Constants.MOD_ID + ".message.psychrometer.";
 
     /**
-     * Ticks of cooldown after a reading, so holding the button doesn't start the
-     * next one.
+     * Ticks of cooldown after a reading, or a refused or cancelled use, so holding
+     * the button doesn't start the next one.
      */
     private static final int USE_COOLDOWN = 20;
 
@@ -112,11 +114,13 @@ public class PsychrometerItem extends Item {
         PsychrometerCheck check = check(level, player);
         if (check != PsychrometerCheck.OK) {
             tell(player, check.message());
+            cooldown(player);
             return InteractionResultHolder.fail(stack);
         }
         if (player.isCreative()) {
             if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer)
                 takeReading(serverPlayer, serverLevel);
+            cooldown(player);
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }
         player.startUsingItem(hand);
@@ -130,29 +134,27 @@ public class PsychrometerItem extends Item {
 
     @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
-        if (!level.isClientSide())
-            tell(entity, Component.empty());
+        if (level.isClientSide())
+            return;
+        tell(entity, Component.empty());
+        cooldown(entity);
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof ServerPlayer player))
             return stack;
-        PsychrometerCheck check = check(level, player);
-        if (check != PsychrometerCheck.OK) {
-            tell(player, check.message());
-            return stack;
-        }
+        // The surface was checked when the use started, so moving meanwhile doesn't void it
         takeReading(player, serverLevel);
-        player.getCooldowns().addCooldown(this, USE_COOLDOWN);
+        cooldown(player);
         return wear(stack, serverLevel, player);
     }
 
     // #region Reading
 
     /**
-     * Checks whether a reading may be taken. The surface check needs the
-     * server, so the client only runs the rest.
+     * Checks whether a reading may be taken, when the use starts. The surface
+     * check needs the server, so the client only runs the rest.
      *
      * @param level  The level the player is in.
      * @param player The player taking the reading.
@@ -163,7 +165,7 @@ public class PsychrometerItem extends Item {
             return PsychrometerCheck.DISABLED;
         if (!soaked)
             return PsychrometerCheck.DRY;
-        if (level instanceof ServerLevel serverLevel && !isAboveSurface(serverLevel, player))
+        if (level instanceof ServerLevel serverLevel && !isInTheOpen(serverLevel, player))
             return PsychrometerCheck.BELOW_SURFACE;
         return PsychrometerCheck.OK;
     }
@@ -171,14 +173,17 @@ public class PsychrometerItem extends Item {
     /**
      * @param level  The level the player is in.
      * @param player The player.
-     * @return Whether the player's eyes are at or above the height the world
-     *         generator estimates for the surface, which counts the water level
-     *         as surface. Always {@code true} if the surface rule is switched
-     *         off, or the dimension finds its ground by scanning down (see
+     * @return Whether the player is in the open: their eyes are at or above the
+     *         height the world generator estimates for the surface (which counts
+     *         the water level as surface), or the column of blocks from their
+     *         head up to that height is all air, as in a ravine or an open pit.
+     *         Anything placed above the generated surface doesn't count. Always
+     *         {@code true} if the surface rule is switched off, or the dimension
+     *         finds its ground by scanning down (see
      *         {@link com.drunkencod.spice_road.spice.dimension.SurfaceStrategy}),
      *         as it has a ceiling or void instead of open sky.
      */
-    private static boolean isAboveSurface(ServerLevel level, Player player) {
+    private static boolean isInTheOpen(ServerLevel level, Player player) {
         if (!Services.CONFIG.isPsychrometerSurfaceRequired())
             return true;
         Optional<SpiceDimension> dimension = SpiceDimensions.get(level);
@@ -188,7 +193,29 @@ public class PsychrometerItem extends Item {
         ChunkGenerator generator = level.getChunkSource().getGenerator();
         int surfaceY = generator.getBaseHeight(pos.getX(), pos.getZ(), Heightmap.Types.WORLD_SURFACE_WG, level,
                 level.getChunkSource().randomState());
-        return pos.getY() + player.getEyeHeight() >= surfaceY;
+        int headY = pos.getY() + (int) Math.floor(player.getEyeHeight());
+        if (headY >= surfaceY)
+            return true;
+        BlockPos.MutableBlockPos column = new BlockPos.MutableBlockPos(pos.getX(), headY, pos.getZ());
+        int topY = Math.min(surfaceY, level.getMaxBuildHeight());
+        for (int y = headY; y < topY; y++) {
+            column.setY(y);
+            if (!level.getBlockState(column).isAir())
+                return false;
+        }
+        return true;
+    }
+
+    /**
+     * Puts the Psychrometer on cooldown for the player, so a refused or
+     * cancelled use can't be repeated every tick. Does nothing on the client,
+     * as the server syncs the cooldown.
+     *
+     * @param entity The entity that tried to use the Psychrometer.
+     */
+    private void cooldown(LivingEntity entity) {
+        if (entity instanceof ServerPlayer player)
+            player.getCooldowns().addCooldown(this, USE_COOLDOWN);
     }
 
     /**

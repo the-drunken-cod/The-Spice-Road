@@ -595,7 +595,8 @@ public final class ConfigSchema {
 
     /**
      * Whether the Psychrometer only reads above the world generation surface and
-     * water level, so caves and the inside of mountains can't be measured.
+     * water level, or with only air above the player up to it, so caves and the
+     * inside of mountains can't be measured.
      */
     public static final ConfigOption<Boolean> PSYCHROMETER_REQUIRE_SURFACE = add(
             ConfigOption.ofBoolean(PSYCHROMETER, "requireSurface", true));

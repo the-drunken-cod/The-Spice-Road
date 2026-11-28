@@ -395,7 +395,7 @@
     "spice_road.configuration.harvestLuck.yieldBonus.tooltip": "Chance, per level of Luck, of a harvest yielding extra Spice (one more per level of Luck). Bad Luck instead gives the same chance, per level, of the harvest yielding no Spice at all. 0.25 means 25% at level 1, 50% at level 2, and so on. 0 turns it off.",
     "spice_road.configuration.harvestLuck.yieldBonus": "Spice Yield Chance per Luck Level",
     "spice_road.configuration.harvestLuck": "Harvest Luck",
-    "spice_road.configuration.psychrometer.requireSurface.tooltip": "Whether the Psychrometer only reads while the player is at or above the height the world generator gave the surface (water level counts as surface), so caves and the insides of mountains can't be measured. Doesn't apply in dimensions like the Nether where ground is found by scanning down.",
+    "spice_road.configuration.psychrometer.requireSurface.tooltip": "Whether the Psychrometer only reads while the player is at or above the height the world generator gave the surface (water level counts as surface), or has nothing but air above them up to that height, so caves and the insides of mountains can't be measured. Doesn't apply in dimensions like the Nether where ground is found by scanning down.",
     "spice_road.configuration.psychrometer.requireSurface": "Require Surface",
     "spice_road.configuration.psychrometer.sampleSeconds.tooltip": "Seconds a soaked Psychrometer must be held up to take one reading.",
     "spice_road.configuration.psychrometer.sampleSeconds": "Seconds per Reading",

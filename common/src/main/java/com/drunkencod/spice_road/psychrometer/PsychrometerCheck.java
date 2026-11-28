@@ -13,7 +13,10 @@ public enum PsychrometerCheck {
     DISABLED("disabled"),
     /** The Psychrometer hasn't been soaked in water. */
     DRY("dry"),
-    /** The player is below the world generation surface or the water level. */
+    /**
+     * The player is below the world generation surface or the water level, with
+     * something other than air above them.
+     */
     BELOW_SURFACE("below_surface");
 
     private static final String KEY_PREFIX = "spice_road.message.psychrometer.";

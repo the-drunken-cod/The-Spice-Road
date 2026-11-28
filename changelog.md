@@ -4,7 +4,7 @@
 
 - **Features:**
     - Added the Psychrometer, which tells the Climate of the spot you stand in. Craft a Dry Psychrometer, then soak it by crafting it together with a water bucket or water bottle (the empty container is returned). Hold right-click with the Soaked Psychrometer for a while, outdoors, to get a reading.
-        - It needs you to be at or above the world generation surface and the water level, so caves and the insides of mountains can't be measured. Dimensions that find their ground by scanning down (the Nether and End scaffolds) skip this rule.
+        - It needs you to be at or above the world generation surface and the water level, or to have nothing but air above you up to that height (e.g. in a ravine), so caves and the insides of mountains can't be measured. Dimensions that find their ground by scanning down (the Nether and End scaffolds) skip this rule.
         - Every reading wears it, and when its durability runs out it dries out into a Dry Psychrometer instead of breaking. Enchantments and the name carry over.
         - Configurable in the server config (`psychrometer`): hold time (15 seconds by default) and whether the surface is required. The common config (`psychrometerItem`) can turn the items and their recipes off (recipes apply on `/reload`) and set how many readings a soaking lasts (8 by default, `0` keeps it soaked; restart required).
         - Datapacks can add other water containers with the `#spice_road:water_containers` item tag.
