@@ -59,6 +59,8 @@ Encourages local production and specialized trade and has lots of compat for oth
   - Added base config services for Neo and Fabric.
   - Added a base registry helper for Neo and Fabric.
   - Added base datagen services for Neo and Fabric.
+- [Blockbench](https://blockbench.net/) for creating models.
+- [Paint.NET](https://paint.net/) and [Aseprite](https://www.aseprite.org/) for creating textures.
 
 <br>
 
