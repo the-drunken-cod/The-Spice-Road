@@ -16,7 +16,9 @@ public enum ModFeature implements StringRepresentable {
     /** The Soil Analyzer item and its recipe. */
     SOIL_ANALYZER("soil_analyzer"),
     /** The Psychrometer items and their recipes. */
-    PSYCHROMETER("psychrometer");
+    PSYCHROMETER("psychrometer"),
+    /** The Collapsed Wheelbarrow structure. */
+    COLLAPSED_WHEELBARROW("collapsed_wheelbarrow");
 
     /** Codec of a feature by its serialized name. */
     public static final Codec<ModFeature> CODEC = StringRepresentable.fromEnum(ModFeature::values);
@@ -43,6 +45,7 @@ public enum ModFeature implements StringRepresentable {
         return switch (this) {
             case SOIL_ANALYZER -> Services.CONFIG.isSoilAnalyzerEnabled();
             case PSYCHROMETER -> Services.CONFIG.isPsychrometerEnabled();
+            case COLLAPSED_WHEELBARROW -> Services.CONFIG.isCollapsedWheelbarrowEnabled();
         };
     }
 }

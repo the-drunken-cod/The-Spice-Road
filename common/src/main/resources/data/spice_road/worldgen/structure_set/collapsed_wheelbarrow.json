@@ -1,0 +1,34 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "spice_road:feature_enabled",
+      "feature": "collapsed_wheelbarrow"
+    }
+  ],
+  "fabric:load_conditions": [
+    {
+      "condition": "spice_road:feature_enabled",
+      "feature": "collapsed_wheelbarrow"
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "exclusion_zone": {
+      "chunk_count": 6,
+      "other_set": "minecraft:villages"
+    },
+    "salt": 1987654321,
+    "separation": 8,
+    "spacing": 34
+  },
+  "structures": [
+    {
+      "structure": "spice_road:collapsed_wheelbarrow_plains",
+      "weight": 1
+    },
+    {
+      "structure": "spice_road:collapsed_wheelbarrow_desert",
+      "weight": 1
+    }
+  ]
+}

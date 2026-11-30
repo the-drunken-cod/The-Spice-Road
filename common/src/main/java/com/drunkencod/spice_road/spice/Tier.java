@@ -61,6 +61,16 @@ public enum Tier implements StringRepresentable {
                 ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "spice_tiers/" + getSerializedName()));
     }
 
+    /**
+     * @return The item tag of the raw item of every Spice of this tier, e.g.
+     *         {@code #spice_road:spices/raw/common}. Unlike {@link #getItemTag()},
+     *         it holds no Processed Spices, seeds or saplings.
+     */
+    public TagKey<Item> getRawSpiceTag() {
+        return TagKey.create(Registries.ITEM,
+                ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "spices/raw/" + getSerializedName()));
+    }
+
     @Override
     public String getSerializedName() {
         return name().toLowerCase(Locale.ROOT);

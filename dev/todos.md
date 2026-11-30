@@ -371,19 +371,57 @@
     - [x] Register seeds as `c:seeds`, `minecraft:chicken_food`, `minecraft:parrot_food` (seeds only, not rhizome cuttings).
 - [x] Loot tables:
     - [x] Add spice maps (common & uncommon) to `minecraft:chests/village/village_cartographer` (35% / 20%, via inject table).
-
-### Down the line
 - [ ] Add Xaero's minimap support; when soil analyzer is done sampling, create a waypoint automatically.
-    - Client config can set the name pattern ("spice:%s" by default) and whether it's enabled on creation (false by default).
+    - Client config can toggle the feature, set the name pattern ("spice:%s" by default) and whether it's enabled on creation (false by default).
 - [ ] Add WTHIT / Jade support for blockentities:
-    - [ ] Drying Rack (e.g. `Time left (unheated): 01:35`):
+    - [ ] Drying Rack (e.g. `Unheated, 01:35 left.`):
         - Drying time remaining.
         - Heated status.
     - [ ] Spice Grinder (e.g. `Currently Seasoning: 1x Bread`):
         - Seasoning status.
+- [ ] When spices are added by datapacks, make the tooltip state "Spice ingredient" instead of "Seasoned"
+- [ ] Turn spice profile axis color gray when value is 0.
 - [ ] Rework Spice Mix to allow for multiple uses before the jar is empty (4 by default).  
   This way the mixes get more of a reason to exist, and the required quantities of rarer and more common spices will average out better.  
   Also rebalance the `flavor.mixOpposingFactor` config option.
+- [x] Collapsed wheelbarrow structure.
+    - Decisions: no Flavor Folio item in pool 9 (Patchouli is optional), tall grass is left to the NBT (re-save without it), the Dry Psychrometer has no damage to randomize, mix/spice pools use item tags (`#spice_road:spices/raw/<tier>`).
+    - About as rare as villages.
+    - Plains variant for `#c:is_forest` and `#c:is_plains`, desert variant for `#c:is_desert`.
+    - Processor that decays away 60% of foliage (short grass, tall grass, dead bush).
+    - Floor made partially out of gravel, processor that turns 15% of it into sus gravel.
+        - [x] Add "spice" pottery sherd, dug up from the structure's sus gravel.
+        - Other loot: Spice Grinder, Dry Psychrometer (random damage), String, Paper, Iron Hoe (random damage), Spruce Slab, Oak Planks, Chain, Plenty Pottery Sherd, Explorer Pottery Sherd, Shelter Pottery Sherd.
+    - Has a barrel with a custom loot table (`spice_road:collapsed_wheelbarrow`), with pools:
+        - pool 1 (1 map):
+            - 20% common spice map
+            - 10% uncommon spice map
+            - rest% minecraft:empty
+        - pool 2 (1st type of mix):
+            - 100% 2-4 random preset lower-tier spice mix of the same type
+        - pool 3 (2nd type of mix):
+            - 50% 1-4 random preset lower-tier spice mix of the same type
+            - rest% minecraft:empty
+        - pool 4 (1st type of spice):
+            - 100% 2-6 common spice of the same type
+        - pool 5 (2nd type of spice):
+            - 50% 1-6 uncommon spice of the same type
+            - rest% minecraft:empty
+        - pool 6 (empty jar):
+            - 100% 0-5 jar
+        - pool 7 (clutter 1):
+            - 66.6% 1-4 wool
+            - 33.3% 2-6 string
+        - pool 8 (clutter 2):
+            - 66.6% 2-6 stick
+            - 33.3% 1-3 emerald
+        - pool 9 (clutter 3):
+            - 25% 1-2 book
+            - 25% flavor folio
+            - rest% minecraft:empty
+    - [x] Remove spice map from all pools except village cartographer, pillager outpost and shipwreck map chest.
+
+### Down the line
 - [ ] Custom Sounds
     - [ ] Add sound effect when finishing spice run.
         - Progressive sound effects for saturation modifier, regular run and flawless run.
@@ -415,4 +453,4 @@
 - [ ] Reevaluate and rebalance spice seed/sapling drop chances.
 - [ ] Allow eating certain spices, raw or processed.
     - [ ] Make some raw spices like nutmeg extremely poisonous when consumed.
-- [ ] Add "spice" pottery sherd.
+- [ ] Double-r-click on Drying Rack with empty hand places spices from the inventory in it.

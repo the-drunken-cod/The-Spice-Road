@@ -547,6 +547,11 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public boolean isCollapsedWheelbarrowEnabled() {
+        return common().collapsedWheelbarrow.enabled;
+    }
+
+    @Override
     public int getSpiceMixCapacity() {
         return value(ConfigSchema.SPICE_MIX_CAPACITY, server().spiceMix.capacity);
     }
@@ -980,6 +985,8 @@ public class FabricConfigHelper implements IConfigHelper {
         public SoilAnalyzerItem soilAnalyzerItem = new SoilAnalyzerItem();
         @ConfigEntry.Gui.CollapsibleObject
         public PsychrometerItem psychrometerItem = new PsychrometerItem();
+        @ConfigEntry.Gui.CollapsibleObject
+        public CollapsedWheelbarrow collapsedWheelbarrow = new CollapsedWheelbarrow();
 
         @Override
         public void validatePostLoad() {
@@ -1002,6 +1009,12 @@ public class FabricConfigHelper implements IConfigHelper {
             @ConfigEntry.Gui.Tooltip
             @ConfigEntry.Gui.RequiresRestart
             public int durability = ConfigSchema.PSYCHROMETER_DURABILITY.getDefault();
+        }
+
+        /** Whether Collapsed Wheelbarrows generate. */
+        public static class CollapsedWheelbarrow {
+            @ConfigEntry.Gui.Tooltip
+            public boolean enabled = ConfigSchema.COLLAPSED_WHEELBARROW_ENABLED.getDefault();
         }
 
         /** How many entries the wandering trader's Spice offers add to its offer pool. */

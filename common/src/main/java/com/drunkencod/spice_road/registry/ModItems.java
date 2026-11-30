@@ -53,6 +53,9 @@ public class ModItems {
     /** A jar filled with spices. */
     public static Supplier<SpiceMixItem> SPICE_MIX;
 
+    /** The pottery sherd with the spice pattern, found in a Collapsed Wheelbarrow's suspicious gravel. */
+    public static Supplier<Item> SPICE_POTTERY_SHERD;
+
     /**
      * Registers the Spice Grinder, with a flat item model. Must be called during
      * mod initialization (see {@code SpiceRoad#init()}).
@@ -105,6 +108,18 @@ public class ModItems {
                 () -> new SpiceMixItem(new Item.Properties().craftRemainder(JAR.get())));
     }
 
+    /**
+     * Registers the Spice Pottery Sherd, with a flat item model. Its pattern is
+     * {@link ModPotPatterns#SPICE}. Must be called during mod initialization (see
+     * {@code SpiceRoad#init()}).
+     */
+    public static void registerPotterySherds() {
+        SPICE_POTTERY_SHERD = Services.REGISTRY.registerItem("spice_pottery_sherd",
+                () -> new Item(new Item.Properties()));
+        ItemModelHelper.addFlatItem("spice_pottery_sherd", ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
+                "item/spice_pottery_sherd"));
+    }
+
     // #region creative tabs
 
     /**
@@ -120,6 +135,8 @@ public class ModItems {
         // psychrometers
         output.accept(DRY_PSYCHROMETER.get().getDefaultInstance());
         output.accept(SOAKED_PSYCHROMETER.get().getDefaultInstance());
+        // pottery sherds
+        output.accept(SPICE_POTTERY_SHERD.get().getDefaultInstance());
         // blockentities
         ModBlocks.DRYING_RACK_ITEMS.values().forEach(rack -> output.accept(rack.get().getDefaultInstance()));
         ModBlocks.SPICE_RACK_ITEMS.values().forEach(rack -> output.accept(rack.get().getDefaultInstance()));

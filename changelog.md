@@ -1,6 +1,17 @@
 # `0.1.0`
 
-## `0.2.0-alpha.11`
+## `0.1.0-alpha.11`
+
+- **Features:**
+    - Added the Collapsed Wheelbarrow, a small structure about as rare as villages that generates in plains, forests and deserts (`#c:is_plains`, `#c:is_forest`, `#c:is_desert`). It holds a barrel of leftover goods (spice mixes, common and uncommon spices, empty jars, clutter and sometimes a spice map) and patches of suspicious gravel.
+        - Configurable in the common config (`collapsedWheelbarrow`), where it can be turned off (restart required).
+        - The loot is in the `spice_road:collapsed_wheelbarrow` loot table, and the suspicious gravel loot in `spice_road:collapsed_wheelbarrow/suspicious_gravel`. The foliage and gravel are handled by the `spice_road:collapsed_wheelbarrow` processor list. Datapacks can change the biomes via the `#spice_road:has_structure/collapsed_wheelbarrow/plains` and `.../desert` biome tags.
+    - Added the Spice Pottery Sherd, which can be brushed out of the Collapsed Wheelbarrow's suspicious gravel. Four of them make a Decorated Pot with a spice on its side.
+    - Added the `spice_road:random_mix_preset` loot function (turns a `spice_road:spice_mix` stack into a random preset, up to a `max_tier`) and the `spice_road:feature_enabled` loot condition (checks a `feature`, like the toggles in the common config).
+    - Added the `#spice_road:spices/raw/<tier>` item tags, holding the raw items of the Spices of each tier.
+    - Added a Flavor Folio article about the Collapsed Wheelbarrow.
+- **Changes:**
+    - Spice maps no longer generate in desert pyramid and woodland mansion chests. They can now be found in pillager outposts, shipwreck map chests, cartographer houses and Collapsed Wheelbarrows.
 
 <br>
 

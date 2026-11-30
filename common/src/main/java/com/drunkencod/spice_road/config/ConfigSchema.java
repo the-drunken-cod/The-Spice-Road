@@ -123,6 +123,12 @@ public final class ConfigSchema {
      */
     public static final ConfigSection PSYCHROMETER_ITEM = ConfigSection.root(ConfigFile.COMMON,
             "psychrometerItem");
+    /**
+     * Whether Collapsed Wheelbarrows generate. Read when datapacks load, so it
+     * lives in the common file.
+     */
+    public static final ConfigSection COLLAPSED_WHEELBARROW = ConfigSection.root(ConfigFile.COMMON,
+            "collapsedWheelbarrow");
     /** Behavior around other mods' placeable food items. */
     public static final ConfigSection COMPAT = ConfigSection.root(ConfigFile.SERVER, "compat");
     /** Which optional mods get recipes loaded. */
@@ -612,6 +618,12 @@ public final class ConfigSchema {
     public static final ConfigOption<Integer> PSYCHROMETER_DURABILITY = add(
             ConfigOption.ofInt(PSYCHROMETER_ITEM, "durability", 8, 0, 4096)
                     .restart(ConfigOption.Restart.GAME));
+
+    // #region Collapsed Wheelbarrow
+
+    /** Whether Collapsed Wheelbarrows generate in newly generated chunks. */
+    public static final ConfigOption<Boolean> COLLAPSED_WHEELBARROW_ENABLED = add(
+            ConfigOption.ofBoolean(COLLAPSED_WHEELBARROW, "enabled", true));
 
     // #region Compat
 

@@ -26,6 +26,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.DecoratedPotPattern;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
@@ -147,6 +148,19 @@ public interface IRegistryHelper {
      *         registration has run.
      */
     Holder<MapDecorationType> registerMapDecorationType(String id, Supplier<MapDecorationType> factory);
+
+    /**
+     * Register a {@link DecoratedPotPattern} under the mod's namespace. Its
+     * texture is read from
+     * {@code assets/<namespace>/textures/entity/decorated_pot/<asset path>.png}.
+     * Frozen as early as {@link #registerFeature}, with the same consequences.
+     *
+     * @param id      Registry path (e.g. {@code "my_pattern"})
+     * @param assetId The ID of the pattern's texture, without its folder and
+     *                extension (e.g. {@code my_mod:my_pottery_pattern})
+     * @return The key of the registered pattern.
+     */
+    ResourceKey<DecoratedPotPattern> registerDecoratedPotPattern(String id, ResourceLocation assetId);
 
     /**
      * Register a {@link MobEffect} under the mod's namespace. Its icon is read

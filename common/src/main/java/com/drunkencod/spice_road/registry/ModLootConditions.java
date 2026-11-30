@@ -4,6 +4,7 @@ import java.util.function.Supplier;
 
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
 
+import com.drunkencod.spice_road.loot.FeatureEnabledCondition;
 import com.drunkencod.spice_road.loot.HarvestSeedChanceCondition;
 import com.drunkencod.spice_road.loot.SpiceMapLootEnabledCondition;
 import com.drunkencod.spice_road.loot.SpiceRegionSupportedCondition;
@@ -28,6 +29,11 @@ public final class ModLootConditions {
     public static final Supplier<LootItemConditionType> HARVEST_SEED_CHANCE = Services.REGISTRY
             .registerLootConditionType("harvest_seed_chance",
                     () -> new LootItemConditionType(HarvestSeedChanceCondition.CODEC));
+
+    /** {@code spice_road:feature_enabled} - see {@link FeatureEnabledCondition}. */
+    public static final Supplier<LootItemConditionType> FEATURE_ENABLED = Services.REGISTRY
+            .registerLootConditionType("feature_enabled",
+                    () -> new LootItemConditionType(FeatureEnabledCondition.CODEC));
 
     private ModLootConditions() {
     }

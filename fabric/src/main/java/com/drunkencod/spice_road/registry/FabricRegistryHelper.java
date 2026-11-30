@@ -42,6 +42,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.DecoratedPotPattern;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
@@ -128,6 +129,14 @@ public class FabricRegistryHelper implements IRegistryHelper {
                 ResourceKey.create(Registries.MAP_DECORATION_TYPE,
                         ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, id)),
                 factory.get());
+    }
+
+    @Override
+    public ResourceKey<DecoratedPotPattern> registerDecoratedPotPattern(String id, ResourceLocation assetId) {
+        ResourceKey<DecoratedPotPattern> key = ResourceKey.create(Registries.DECORATED_POT_PATTERN,
+                ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, id));
+        Registry.register(BuiltInRegistries.DECORATED_POT_PATTERN, key, new DecoratedPotPattern(assetId));
+        return key;
     }
 
     @Override

@@ -34,6 +34,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.DecoratedPotPattern;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator;
@@ -82,6 +83,9 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
 
     private final DeferredRegister<MapDecorationType> mapDecorationTypes = DeferredRegister
             .create(Registries.MAP_DECORATION_TYPE, Constants.MOD_ID);
+
+    private final DeferredRegister<DecoratedPotPattern> decoratedPotPatterns = DeferredRegister
+            .create(Registries.DECORATED_POT_PATTERN, Constants.MOD_ID);
 
     private final DeferredRegister<CriterionTrigger<?>> criterionTriggers = DeferredRegister
             .create(Registries.TRIGGER_TYPE, Constants.MOD_ID);
@@ -167,6 +171,13 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
     @Override
     public Holder<MapDecorationType> registerMapDecorationType(String id, Supplier<MapDecorationType> factory) {
         return mapDecorationTypes.register(id, factory);
+    }
+
+    @Override
+    public ResourceKey<DecoratedPotPattern> registerDecoratedPotPattern(String id, ResourceLocation assetId) {
+        decoratedPotPatterns.register(id, () -> new DecoratedPotPattern(assetId));
+        return ResourceKey.create(Registries.DECORATED_POT_PATTERN,
+                ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, id));
     }
 
     @Override
@@ -268,6 +279,7 @@ public class NeoForgeRegistryHelper implements IRegistryHelper {
         lootConditionTypes.register(eventBus);
         lootFunctionTypes.register(eventBus);
         mapDecorationTypes.register(eventBus);
+        decoratedPotPatterns.register(eventBus);
         placementModifierTypes.register(eventBus);
         treeDecoratorTypes.register(eventBus);
         criterionTriggers.register(eventBus);

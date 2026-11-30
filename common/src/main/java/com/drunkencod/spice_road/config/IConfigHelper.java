@@ -714,6 +714,14 @@ public interface IConfigHelper {
     int getPsychrometerDurability();
 
     /**
+     * Part of the common config, so it's readable before any world exists, but
+     * only consulted when datapacks load (the structure set).
+     *
+     * @return Whether Collapsed Wheelbarrows generate.
+     */
+    boolean isCollapsedWheelbarrowEnabled();
+
+    /**
      * @return The most spices of all kinds one Spice Mix holds.
      */
     int getSpiceMixCapacity();

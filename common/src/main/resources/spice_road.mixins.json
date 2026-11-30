@@ -4,6 +4,7 @@
   "package": "com.drunkencod.spice_road.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "DecoratedPotPatternsMixin",
     "FlavoredFoodPlacementMixin",
     "FlowingFluidMixin",
     "ItemStackMixin",

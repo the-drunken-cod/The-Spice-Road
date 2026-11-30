@@ -601,6 +601,11 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public boolean isCollapsedWheelbarrowEnabled() {
+        return value(ConfigSchema.COLLAPSED_WHEELBARROW_ENABLED);
+    }
+
+    @Override
     public int getSpiceMixCapacity() {
         return value(ConfigSchema.SPICE_MIX_CAPACITY);
     }

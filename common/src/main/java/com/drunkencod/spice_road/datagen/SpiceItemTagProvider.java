@@ -33,7 +33,8 @@ import com.drunkencod.spice_road.spice.Tier;
  * <li>{@link SpiceItemTags#RAW_SPICES}, {@link SpiceItemTags#PROCESSED_SPICES}
  * and {@link SpiceItemTags#SPICES} including both.</li>
  * <li>Each {@link Tier#getItemTag() tier tag}, from its Spices' raw,
- * processed, seeds, sapling and vine items.</li>
+ * processed, seeds, sapling and vine items, and each
+ * {@link Tier#getRawSpiceTag() raw spice tier tag} with only the raw ones.</li>
  * <li>Each {@link ProcessedSpice#variantTag variant tag}: a Spice's raw item
  * and
  * its Processed Spices, which Mix Presets use to take either.</li>
@@ -44,6 +45,7 @@ import com.drunkencod.spice_road.spice.Tier;
  * cuttings).</li>
  * <li>{@code minecraft:bee_food}, from the raw items of the flower patch Spices
  * (e.g. lavender and saffron).</li>
+ * <li>{@code minecraft:decorated_pot_sherds}, from the Spice Pottery Sherd.</li>
  * <li>{@link SpiceItemTags#SPICE_RACKS} and {@link SpiceItemTags#DRYING_RACKS},
  * and {@link SpiceItemTags#SPICE_STORAGE} including the Spice Racks.</li>
  * <li>The (initially empty) {@link SpiceItemTags#RETAINS_FLAVOR},
@@ -71,8 +73,11 @@ public class SpiceItemTagProvider extends RawTagProvider<Item> {
         futures.add(save(cachedOutput, SpiceItemTags.SPICES, List.of(
                 TagValue.tag(SpiceItemTags.RAW_SPICES),
                 TagValue.tag(SpiceItemTags.PROCESSED_SPICES))));
-        for (Tier tier : Tier.values())
+        for (Tier tier : Tier.values()) {
             futures.add(save(cachedOutput, tier.getItemTag(), entries(tierItems(tier))));
+            futures.add(save(cachedOutput, tier.getRawSpiceTag(), entries(Arrays.stream(Spice.values())
+                    .filter(spice -> spice.getTier() == tier).map(spice -> ModItems.byId(spice.getId())))));
+        }
         for (Spice spice : Spice.values()) {
             TagKey<Item> variants = ProcessedSpice.variantTag(spice);
             if (variants != null) {
@@ -81,6 +86,10 @@ public class SpiceItemTagProvider extends RawTagProvider<Item> {
                         ProcessedSpice.bySource(spice).stream().map(ProcessedSpice::getItem)))));
             }
         }
+
+        // #region pottery
+        futures.add(save(cachedOutput, ResourceLocation.withDefaultNamespace("decorated_pot_sherds"),
+                entries(Stream.of(ModItems.SPICE_POTTERY_SHERD.get()))));
 
         // #region plants and trees
         futures.add(save(cachedOutput, SpiceItemTags.SPICE_PLANT_SEEDS,

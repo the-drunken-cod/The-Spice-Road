@@ -1,0 +1,18 @@
+{
+    "name": "Collapsed Wheelbarrow",
+    "icon": "minecraft:barrel",
+    "category": "spice_road:exploration",
+    "sortnum": 3,
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "title": "Collapsed Wheelbarrow",
+            "text": "Traders traveling the old roads sometimes lost their cargo. In plains, forests and deserts you may still find a collapsed wheelbarrow, about as rare as a village, with a barrel of leftover goods: $(l:mechanics/spice_mixes)Spice Mixes$(), common and uncommon $(l:basics/what_is_a_spice)Spices$(), empty jars and now and then a $(l:exploration/spice_maps)Spice Map$()."
+        },
+        {
+            "type": "patchouli:text",
+            "title": "Suspicious Gravel",
+            "text": "Part of the floor is suspicious gravel. Brush it carefully for scraps of the trader's kit: tools, odds and ends and pottery sherds, including one that shows a spice."
+        }
+    ]
+}

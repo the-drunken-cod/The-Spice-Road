@@ -14,6 +14,7 @@ import com.drunkencod.spice_road.registry.ModDataComponents;
 import com.drunkencod.spice_road.registry.ModLootConditions;
 import com.drunkencod.spice_road.registry.ModLootFunctions;
 import com.drunkencod.spice_road.registry.ModMapDecorations;
+import com.drunkencod.spice_road.registry.ModPotPatterns;
 import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.registry.ModMenus;
 import com.drunkencod.spice_road.registry.ModMobEffects;
@@ -53,6 +54,7 @@ public class SpiceRoad {
         ModItems.registerSoilAnalyzer();
         ModItems.registerPsychrometers();
         ModItems.registerSpiceMixes();
+        ModItems.registerPotterySherds();
         ModBlocks.register();
         ModBlockEntities.register();
         ModVillagers.register();
@@ -80,6 +82,7 @@ public class SpiceRoad {
         ModLootConditions.register();
         ModLootFunctions.register();
         ModMapDecorations.register();
+        ModPotPatterns.register();
         ModCriteriaTriggers.register();
         FoodEatenAdvancements.register();
         SeasoningEffectApplier.register();
