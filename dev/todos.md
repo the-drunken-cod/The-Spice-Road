@@ -429,6 +429,7 @@
             - 25% flavor folio
             - rest% minecraft:empty
     - [x] Remove spice map from all pools except village cartographer, pillager outpost and shipwreck map chest.
+- [ ] when psychrometer is too sheltered, the progress bar still shows up and can be completed to 100%, but no reading is produced.
 
 ### Down the line
 - [ ] Custom Sounds

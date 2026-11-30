@@ -35,6 +35,10 @@ public final class ModSounds {
     public static final Supplier<SoundEvent> PSYCHROMETER_FINISH_MEASURING = Services.REGISTRY
             .registerSoundEvent("item.psychrometer.finish_measuring");
 
+    /** The Soaked Psychrometer dries into a Dry Psychrometer. */
+    public static final Supplier<SoundEvent> PSYCHROMETER_DRY_OUT = Services.REGISTRY
+            .registerSoundEvent("item.psychrometer.dry_out");
+
     private ModSounds() {
     }
 

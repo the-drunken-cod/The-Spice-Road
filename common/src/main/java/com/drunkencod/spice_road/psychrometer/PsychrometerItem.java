@@ -9,6 +9,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -119,7 +120,7 @@ public class PsychrometerItem extends Item {
         }
         if (player.isCreative()) {
             if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer)
-                takeReading(serverPlayer, serverLevel);
+                takeReading(serverPlayer, serverLevel, false);
             cooldown(player);
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
         }
@@ -144,10 +145,12 @@ public class PsychrometerItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!(level instanceof ServerLevel serverLevel) || !(entity instanceof ServerPlayer player))
             return stack;
-        // The surface was checked when the use started, so moving meanwhile doesn't void it
-        takeReading(player, serverLevel);
+        // The surface was checked when the use started, so moving meanwhile doesn't
+        // void it
+        ItemStack result = wear(stack, serverLevel, player);
+        takeReading(player, serverLevel, result != stack);
         cooldown(player);
-        return wear(stack, serverLevel, player);
+        return result;
     }
 
     // #region Reading
@@ -219,20 +222,23 @@ public class PsychrometerItem extends Item {
     }
 
     /**
-     * Tells the player the Climate they stand in, and plays the finish sound.
+     * Tells the player the Climate they stand in, and plays the finish sound, or
+     * the dry out sound if this was the last reading.
      *
-     * @param player The player taking the reading.
-     * @param level  The level they are in.
+     * @param player   The player taking the reading.
+     * @param level    The level they are in.
+     * @param driedOut Whether the Psychrometer dried out with this reading.
      */
-    private static void takeReading(ServerPlayer player, ServerLevel level) {
+    private static void takeReading(ServerPlayer player, ServerLevel level, boolean driedOut) {
         BlockPos pos = SublevelPositions.projectOutOfSubLevel(level, player.blockPosition());
         Optional<Climate> climate = SpiceDimensions.get(level)
                 .flatMap(dimension -> dimension.climateOf(level.getBiome(pos), pos));
         player.sendSystemMessage(climate
                 .map(found -> Component.translatable(MESSAGE_PREFIX + "result.found", found.getDisplayName()))
                 .orElseGet(() -> Component.translatable(MESSAGE_PREFIX + "result.none")));
-        level.playSound(null, player.blockPosition(), ModSounds.PSYCHROMETER_FINISH_MEASURING.get(),
-                SoundSource.PLAYERS, 1.0F, 1.0F);
+        SoundEvent sound = driedOut ? ModSounds.PSYCHROMETER_DRY_OUT.get()
+                : ModSounds.PSYCHROMETER_FINISH_MEASURING.get();
+        level.playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, 1.0F, driedOut ? 0.6F : 1.0F);
     }
 
     /**

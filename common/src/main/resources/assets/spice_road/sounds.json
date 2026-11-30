@@ -56,5 +56,14 @@
             }
         ],
         "subtitle": "subtitles.spice_road.psychrometer.finish_measuring"
+    },
+    "item.psychrometer.dry_out": {
+        "sounds": [
+            {
+                "name": "minecraft:block.fire.extinguish",
+                "type": "event"
+            }
+        ],
+        "subtitle": "subtitles.spice_road.psychrometer.dry_out"
     }
 }
