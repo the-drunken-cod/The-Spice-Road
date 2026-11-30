@@ -1,0 +1,15 @@
+{
+    "name": "Developer Documentation",
+    "icon": "minecraft:lectern",
+    "category": "spice_road:technical",
+    "sortnum": 2,
+    "pages": [
+        {
+            "type": "patchouli:link",
+            "title": "Developer Documentation",
+            "url": "https://github.com/the-drunken-cod/The-Spice-Road/tree/1.21.1/docs",
+            "link_text": "Open Dev Docs",
+            "text": "If you're interested in $(l:technical/developer_guide)making datapacks$() or in how the mod works internally, you should check out the developer documentation below."
+        }
+    ]
+}

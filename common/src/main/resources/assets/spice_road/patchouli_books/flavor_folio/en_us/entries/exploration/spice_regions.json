@@ -11,13 +11,18 @@
         },
         {
             "type": "patchouli:text",
+            "title": "Spice Selection",
+            "text": "When a region is created, it will pick a random spice based on the world seed, from a list of spices that are appropriate to the region's climate. The $(l:mechanics/psychrometer)Psychrometer$() can be used to tell which climate one is in, which can hint to the spices that potentially grow nearby."
+        },
+        {
+            "type": "patchouli:text",
             "title": "Spice Groves",
-            "text": "At each spice region's center, a grove is created. If the ground is suitable, it will solely consist of the spice plants. If not, a small pond and patch of dirt-like blocks will generate. Around these groves, smaller satellite groves may also generate."
+            "text": "At each spice region's heart, a grove is created. If the ground is suitable, it will solely consist of the spice plants. If not, a small pond and patch of dirt-like blocks will be found instead.$(br)Sprinkled around these groves, smaller satellite groves may also generate."
         },
         {
             "type": "patchouli:text",
             "title": "Dimensions",
-            "text": "Although The Spice Road only ships with spices in the overworld, the Nether and End are already set up for generating spice regions. Refer to the developer documentation on how to modify the spice regions in different dimensions."
+            "text": "Although The Spice Road only ships with spices in the overworld, the Nether and End are already set up for generating spice regions. Refer to the $(l:technical/developer_guide)developer guide() on how to modify the spice regions in different dimensions."
         }
     ]
 }

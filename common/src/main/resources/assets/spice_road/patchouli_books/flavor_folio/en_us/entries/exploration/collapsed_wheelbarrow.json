@@ -7,12 +7,12 @@
         {
             "type": "patchouli:text",
             "title": "Collapsed Wheelbarrow",
-            "text": "Traders traveling the old roads sometimes lost their cargo. In plains, forests and deserts you may still find a collapsed wheelbarrow, about as rare as a village, with a barrel of leftover goods: $(l:mechanics/spice_mixes)Spice Mixes$(), common and uncommon $(l:basics/what_is_a_spice)Spices$(), empty jars and now and then a $(l:exploration/spice_maps)Spice Map$()."
+            "text": "Traders traveling the old treacherous roads would sometimes arrive at the next village empty-handed, or never arrive at all...$(br)In some biomes like plains, forests and deserts you may still find their collapsed wheelbarrows, about as rare as villages, with a barrel containing their leftover goods."
         },
         {
             "type": "patchouli:text",
             "title": "Suspicious Gravel",
-            "text": "Part of the floor is suspicious gravel. Brush it carefully for scraps of the trader's kit: tools, odds and ends and pottery sherds, including one that shows a spice."
+            "text": "Part of the cargo found its way onto the floor, where it will need to be carefully brushed up. Maybe you'll find a clue as to what happened to the unfortunate owners of the wheelbarrow, or maybe just another treasure that needs to be uncovered."
         }
     ]
 }

@@ -7,7 +7,7 @@
         {
             "type": "patchouli:text",
             "title": "Spice Maps",
-            "text": "Maps leading to certain $(l:exploration/spice_regions)spice regions$() can be found throughout the world, in pillager outposts, in shipwrecks, in the chests of cartography houses and in $(l:exploration/collapsed_wheelbarrow)collapsed wheelbarrows$()."
+            "text": "Maps leading to certain $(l:exploration/spice_regions)spice regions$() can be found throughout the world, in places where shinies and traders concentrate, as well as in their $(l:exploration/collapsed_wheelbarrow)caravans' remains.$()"
         },
         {
             "type": "patchouli:text",
