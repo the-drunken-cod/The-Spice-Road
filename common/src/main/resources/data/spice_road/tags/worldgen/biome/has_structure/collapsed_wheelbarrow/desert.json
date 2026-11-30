@@ -1,8 +1,13 @@
 {
   "replace": false,
   "values": [
+    "minecraft:desert",
     {
-      "id": "#c:is_desert",
+      "id": "#c:is_sandy",
+      "required": false
+    },
+    {
+      "id": "#c:is_beach",
       "required": false
     }
   ]

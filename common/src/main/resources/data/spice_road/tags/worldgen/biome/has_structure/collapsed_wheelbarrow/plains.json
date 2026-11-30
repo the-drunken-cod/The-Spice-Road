@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
+    "minecraft:plains",
+    "minecraft:forest",
+    "minecraft:cherry_grove",
+    "minecraft:windswept_hills",
     {
       "id": "#c:is_plains",
       "required": false
