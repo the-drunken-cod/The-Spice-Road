@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 import com.drunkencod.spice_road.spice.FlavorAxis;
+import com.drunkencod.spice_road.spice.SpiceProfile;
 import com.drunkencod.spice_road.spice.board.BoardLayout;
 import com.drunkencod.spice_road.spice.board.RunState;
 
@@ -26,12 +27,15 @@ import com.drunkencod.spice_road.spice.board.RunState;
  *
  * @param food      The food stack being seasoned; every food in it gets the result.
  * @param spices    How many of each spice item were consumed per food.
+ * @param mixAdjustment What the opposing factor of the Spice Mixes among the
+ *                  spices adds to their plain flavor sum (per food), zero if
+ *                  none were mixes.
  * @param boardSeed The seed of the board, fixed when the run started.
  * @param layout    The layout the board was built to, fixed when the run started.
  * @param state     The state of the run.
  */
-public record SeasoningSession(ItemStack food, Map<Item, Integer> spices, long boardSeed, BoardLayout layout,
-        RunState state) {
+public record SeasoningSession(ItemStack food, Map<Item, Integer> spices, SpiceProfile mixAdjustment, long boardSeed,
+        BoardLayout layout, RunState state) {
 
     private record Entry(Item item, int count) {
 
@@ -53,6 +57,8 @@ public record SeasoningSession(ItemStack food, Map<Item, Integer> spices, long b
     public static final Codec<SeasoningSession> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ItemStack.CODEC.fieldOf("food").forGetter(SeasoningSession::food),
             SPICES_CODEC.fieldOf("spices").forGetter(SeasoningSession::spices),
+            SpiceProfile.CODEC.optionalFieldOf("mix_adjustment", SpiceProfile.ZERO)
+                    .forGetter(SeasoningSession::mixAdjustment),
             Codec.LONG.fieldOf("board_seed").forGetter(SeasoningSession::boardSeed),
             BoardLayout.CODEC.fieldOf("layout").forGetter(SeasoningSession::layout),
             RunState.CODEC.fieldOf("state").forGetter(SeasoningSession::state))
@@ -67,8 +73,8 @@ public record SeasoningSession(ItemStack food, Map<Item, Integer> spices, long b
      * {@link #isPlaceholder} to tell placeholders apart, and {@link #placeholder}
      * to make one for a food.
      */
-    public static final SeasoningSession PLACEHOLDER = new SeasoningSession(new ItemStack(Items.BARRIER), Map.of(), 0L,
-            BoardLayout.DEFAULT,
+    public static final SeasoningSession PLACEHOLDER = new SeasoningSession(new ItemStack(Items.BARRIER), Map.of(),
+            SpiceProfile.ZERO, 0L, BoardLayout.DEFAULT,
             new RunState(0, 0, Collections.nCopies(FlavorAxis.values().length, 0),
                     Collections.nCopies(FlavorAxis.values().length, 0D), List.of(), List.of(), List.of()));
 
@@ -91,7 +97,7 @@ public record SeasoningSession(ItemStack food, Map<Item, Integer> spices, long b
      *         {@code food} and nothing else.
      */
     public static SeasoningSession placeholder(ItemStack food) {
-        return new SeasoningSession(food, Map.of(), 0L, BoardLayout.DEFAULT, PLACEHOLDER.state);
+        return new SeasoningSession(food, Map.of(), SpiceProfile.ZERO, 0L, BoardLayout.DEFAULT, PLACEHOLDER.state);
     }
 
     /**
@@ -108,14 +114,15 @@ public record SeasoningSession(ItemStack food, Map<Item, Integer> spices, long b
      * @return This session with the run in {@code newState}.
      */
     public SeasoningSession withState(RunState newState) {
-        return new SeasoningSession(food, spices, boardSeed, layout, newState);
+        return new SeasoningSession(food, spices, mixAdjustment, boardSeed, layout, newState);
     }
 
     /**
-     * @param newSpices The spices per food after one was added.
-     * @return This session with {@code newSpices}.
+     * @param newSpices         The spices per food after one was added.
+     * @param newMixAdjustment  The mix adjustment after it was added.
+     * @return This session with {@code newSpices} and {@code newMixAdjustment}.
      */
-    public SeasoningSession withSpices(Map<Item, Integer> newSpices) {
-        return new SeasoningSession(food, newSpices, boardSeed, layout, state);
+    public SeasoningSession withSpices(Map<Item, Integer> newSpices, SpiceProfile newMixAdjustment) {
+        return new SeasoningSession(food, newSpices, newMixAdjustment, boardSeed, layout, state);
     }
 }

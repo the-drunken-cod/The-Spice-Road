@@ -611,6 +611,11 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public int getSpiceMixUses() {
+        return value(ConfigSchema.SPICE_MIX_USES);
+    }
+
+    @Override
     public double getDryingRackSpeedMultiplier() {
         return value(ConfigSchema.DRYING_RACK_SPEED_MULTIPLIER);
     }

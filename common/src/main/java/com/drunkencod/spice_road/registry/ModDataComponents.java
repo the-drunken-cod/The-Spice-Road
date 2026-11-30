@@ -3,7 +3,9 @@ package com.drunkencod.spice_road.registry;
 import java.util.function.Supplier;
 
 import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.ItemStack;
 
 import com.drunkencod.spice_road.grinder.SeasoningSession;
@@ -53,6 +55,18 @@ public final class ModDataComponents {
                     () -> DataComponentType.<SpiceMix>builder()
                             .persistent(SpiceMix.CODEC)
                             .networkSynchronized(SpiceMix.STREAM_CODEC)
+                            .build());
+
+    /**
+     * How many uses a Spice Mix has left before its jar is empty - see
+     * {@code SpiceMixes#usesOf}. A mix without it has all of its uses left.
+     * Persistent (saved to NBT) and network synchronized.
+     */
+    public static final Supplier<DataComponentType<Integer>> SPICE_MIX_USES = Services.REGISTRY
+            .registerDataComponentType("spice_mix_uses",
+                    () -> DataComponentType.<Integer>builder()
+                            .persistent(ExtraCodecs.POSITIVE_INT)
+                            .networkSynchronized(ByteBufCodecs.VAR_INT)
                             .build());
 
     /**

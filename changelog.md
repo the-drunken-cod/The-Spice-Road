@@ -12,6 +12,13 @@
     - Added a Flavor Folio article about the Collapsed Wheelbarrow.
 - **Changes:**
     - Spice maps no longer generate in desert pyramid and woodland mansion chests. They can now be found in pillager outposts, shipwreck map chests, cartographer houses and Collapsed Wheelbarrows.
+    - Spice Mixes can now be used 4 times before the jar is empty, instead of once. Every use brings all the spices in the jar, in a crafting recipe or for one food in the Spice Grinder, and the mix comes back with one use fewer (the empty jar after the last). Partly used mixes show a bar and their uses left, and don't stack with fresh ones. Configurable with the server config option `spiceMix.uses`, which only affects newly made mixes. Mixes of the same contents are still one kind in the Spice Grinder, which counts and uses them per use and uses up partly used jars first. Mixes you already have count as fresh.
+        - Spice Traders and wandering traders sell and buy mixes with all their uses left, for the same price as before.
+        - The recipe remainder of a mix is now stack-sensitive on both loaders (NeoForge's `getCraftingRemainingItem`, Fabric's `getRecipeRemainder`), for mods that craft with the mix item.
+    - The `flavor.mixOpposingFactor` server config option now also applies to the points a Spice Mix gives in the Spice Grinder, not only to the numbers on its tooltip.
+    - Axes with a flavor value of exactly 0 are now shown in gray in flavor tooltips.
+- **Fixes:**
+    - Fixed the shift hint of items that a datapack turned into spices (by giving them a Spice Profile) saying "Seasoned" instead of "Spice ingredient".
 
 <br>
 

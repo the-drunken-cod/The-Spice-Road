@@ -18,7 +18,6 @@ import com.drunkencod.spice_road.config.IConfigHelper;
 import com.drunkencod.spice_road.grinder.GrinderView.Event;
 import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.registry.ModDataComponents;
-import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.spice.FlavorAxis;
 import com.drunkencod.spice_road.spice.Seasoning;
 import com.drunkencod.spice_road.spice.SpiceProfile;
@@ -141,11 +140,8 @@ public final class GrinderActions {
         draft.forEach((spice, count) -> needed.put(spice, count * food.getCount()));
         if (!consumeSpices(player, sources, needed))
             return Event.REFUSED;
-        int jars = 0;
-        for (Map.Entry<GrinderSpice, Integer> entry : needed.entrySet())
-            jars += entry.getKey().mix().isPresent() ? entry.getValue() : 0;
-        returnJars(player, jars);
         Map<Item, Integer> spices = GrinderSpice.expand(draft);
+        SpiceProfile mixAdjustment = mixAdjustment(draft);
 
         IConfigHelper config = Services.CONFIG;
         long worldSeed = player.serverLevel().getServer().getWorldData().worldGenOptions().seed();
@@ -154,9 +150,9 @@ public final class GrinderActions {
         var layout = BoardLayoutRegistry.get();
         SeasoningBoard board = AutomaticSeasoning.board(boardSeed, layout);
         SeasoningRun run = new SeasoningRun(board, AutomaticSeasoning.rules(config),
-                PointsLedger.start(rawProfile(spices, config), SpiceProfiles::effectiveValue));
+                PointsLedger.start(rawProfile(spices, mixAdjustment, config), SpiceProfiles::effectiveValue));
 
-        menu.setSession(new SeasoningSession(food, spices, boardSeed, layout, run.state()));
+        menu.setSession(new SeasoningSession(food, spices, mixAdjustment, boardSeed, layout, run.state()));
         menu.clearFood();
         menu.draft().clear();
         return Event.NONE;
@@ -178,7 +174,7 @@ public final class GrinderActions {
             if (available.getOrDefault(spice.getKey(), 0) < spice.getValue() * food.getCount())
                 return false;
         }
-        PointsLedger ledger = PointsLedger.start(rawProfile(GrinderSpice.expand(menu.draft()), Services.CONFIG),
+        PointsLedger ledger = PointsLedger.start(draftProfile(menu.draft(), Services.CONFIG),
                 SpiceProfiles::effectiveValue);
         for (FlavorAxis axis : FlavorAxis.values()) {
             if (ledger.points(axis) > 0D)
@@ -230,9 +226,8 @@ public final class GrinderActions {
         if (!withinCaps(spices, Services.CONFIG)
                 || !consumeSpices(player, SpiceSources.of(player), Map.of(spice, foods)))
             return Event.REFUSED;
-        menu.setSession(session.withSpices(spices));
-        if (spice.mix().isPresent())
-            returnJars(player, foods);
+        menu.setSession(session.withSpices(spices,
+                session.mixAdjustment().add(mixAdjustment(Map.of(spice, 1)))));
         return Event.NONE;
     }
 
@@ -266,23 +261,6 @@ public final class GrinderActions {
         if (!player.getAbilities().instabuild)
             return sources.consume(needed);
         return needed.entrySet().stream().allMatch(entry -> sources.count(entry.getKey()) >= entry.getValue());
-    }
-
-    /**
-     * Gives the player the jars of the Spice Mixes they used, dropping what doesn't
-     * fit. Nothing is returned to a player with infinite materials, as their
-     * Spice Mixes weren't used up.
-     */
-    private static void returnJars(ServerPlayer player, int count) {
-        if (player.getAbilities().instabuild)
-            return;
-        Item jar = ModItems.JAR.get();
-        int left = count;
-        while (left > 0) {
-            int stack = Math.min(left, jar.getDefaultMaxStackSize());
-            player.getInventory().placeItemBackInInventory(new ItemStack(jar, stack));
-            left -= stack;
-        }
     }
 
     private static Event accept(SpiceGrinderMenu menu, ServerPlayer player, boolean confirmed) {
@@ -353,7 +331,7 @@ public final class GrinderActions {
 
     private static GrinderView draftView(SpiceGrinderMenu menu, Event event, IConfigHelper config,
             Map<GrinderSpice, Integer> available) {
-        PointsLedger ledger = PointsLedger.start(rawProfile(GrinderSpice.expand(menu.draft()), config),
+        PointsLedger ledger = PointsLedger.start(draftProfile(menu.draft(), config),
                 SpiceProfiles::effectiveValue);
         List<Double> points = new ArrayList<>();
         List<Integer> poles = new ArrayList<>();
@@ -381,15 +359,36 @@ public final class GrinderActions {
             IConfigHelper config = Services.CONFIG;
             SeasoningBoard board = AutomaticSeasoning.board(session.boardSeed(), session.layout());
             SeasoningRun run = SeasoningRun.restore(board, AutomaticSeasoning.rules(config),
-                    rawProfile(session.spices(), config), SpiceProfiles::effectiveValue, session.state());
+                    rawProfile(session.spices(), session.mixAdjustment(), config), SpiceProfiles::effectiveValue,
+                    session.state());
             return new Run(board, run);
         }
     }
 
-    private static SpiceProfile rawProfile(Map<Item, Integer> spicesPerFood, IConfigHelper config) {
+    private static SpiceProfile rawProfile(Map<Item, Integer> spicesPerFood, SpiceProfile mixAdjustment,
+            IConfigHelper config) {
         Map<Item, Double> amounts = new HashMap<>();
         spicesPerFood.forEach((item, count) -> amounts.put(item, count.doubleValue()));
-        return AutomaticSeasoning.rawProfileOf(amounts, config);
+        return AutomaticSeasoning.rawProfileOf(amounts, config, mixAdjustment);
+    }
+
+    /** @return The raw profile of what the draft adds to one food, including its mixes' adjustment. */
+    private static SpiceProfile draftProfile(Map<GrinderSpice, Integer> draft, IConfigHelper config) {
+        return rawProfile(GrinderSpice.expand(draft), mixAdjustment(draft), config);
+    }
+
+    /**
+     * @param counts How many of each kind of spice is added to one food.
+     * @return What the opposing factor of the Spice Mixes among them adds to
+     *         the plain sum of their spices (see {@link SpiceProfiles#mixAdjustment}).
+     */
+    private static SpiceProfile mixAdjustment(Map<GrinderSpice, Integer> counts) {
+        SpiceProfile total = SpiceProfile.ZERO;
+        for (Map.Entry<GrinderSpice, Integer> entry : counts.entrySet()) {
+            if (entry.getKey().mix().isPresent())
+                total = total.add(SpiceProfiles.mixAdjustment(entry.getKey().mix().get()).scale(entry.getValue()));
+        }
+        return total;
     }
 
     private static Optional<GrinderSpice> spiceOf(GrinderIntentPayload intent) {

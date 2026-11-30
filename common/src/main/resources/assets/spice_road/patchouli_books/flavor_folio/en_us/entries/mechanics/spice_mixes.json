@@ -8,7 +8,7 @@
             "type": "patchouli:spotlight",
             "item": "spice_road:spice_mix",
             "title": "Spice Mixes",
-            "text": "Adding up to 8 spices together in a jar is a good way of creating preset spice mixes that can apply more flavoring at once. Any configuration of spices is allowed, including duplicates. For some specific proportions of spices, the mix will gain a custom name and texture."
+            "text": "Adding up to 8 spices together in a jar is a good way of creating preset spice mixes that can apply more flavoring at once. Any configuration of spices is allowed, including duplicates. For some specific proportions of spices, the mix will gain a custom name and texture.$(br2)A mix can be used 4 times before its jar is empty, and every use brings all of its spices."
         },
         {
             "type": "patchouli:crafting",

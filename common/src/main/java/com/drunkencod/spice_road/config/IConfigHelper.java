@@ -727,6 +727,12 @@ public interface IConfigHelper {
     int getSpiceMixCapacity();
 
     /**
+     * @return How many times a freshly crafted Spice Mix can be used before
+     *         its jar is empty.
+     */
+    int getSpiceMixUses();
+
+    /**
      * @return The multiplier on how fast every Drying Rack dries.
      */
     double getDryingRackSpeedMultiplier();

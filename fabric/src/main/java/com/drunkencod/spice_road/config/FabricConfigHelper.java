@@ -557,6 +557,11 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public int getSpiceMixUses() {
+        return value(ConfigSchema.SPICE_MIX_USES, server().spiceMix.uses);
+    }
+
+    @Override
     public double getDryingRackSpeedMultiplier() {
         return value(ConfigSchema.DRYING_RACK_SPEED_MULTIPLIER, server().dryingRack.speedMultiplier);
     }
@@ -914,6 +919,8 @@ public class FabricConfigHelper implements IConfigHelper {
         public static class SpiceMix {
             @ConfigEntry.Gui.Tooltip
             public int capacity = ConfigSchema.SPICE_MIX_CAPACITY.getDefault();
+            @ConfigEntry.Gui.Tooltip
+            public int uses = ConfigSchema.SPICE_MIX_USES.getDefault();
         }
 
         /** The Drying Rack's speed and sounds. */

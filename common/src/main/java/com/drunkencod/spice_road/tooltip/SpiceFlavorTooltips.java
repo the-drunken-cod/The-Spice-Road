@@ -57,6 +57,8 @@ public class SpiceFlavorTooltips {
     public static final int VALUE_SCALE = 1;
     /** Color ({@code 0xRRGGBB}) of the label brackets and label separator. */
     public static final int BRACKET_COLOR = 0x777777;
+    /** Color ({@code 0xRRGGBB}) of the label and number of an axis whose score is exactly zero. */
+    public static final int NEUTRAL_COLOR = 0xAAAAAA;
 
     /**
      * Fixed-point resolution of the layout math, in units per pixel. Fonts with
@@ -192,7 +194,7 @@ public class SpiceFlavorTooltips {
         for (FlavorAxis axis : FlavorAxis.values()) {
             double value = profile.get(axis);
             boolean positive = value >= 0D;
-            MutableComponent line = Component.empty().append(axisLabel(axis, positive, bothLabels));
+            MutableComponent line = Component.empty().append(axisLabel(axis, positive, bothLabels, value == 0D));
             if (showValues) {
                 line.append(valueSeparator())
                         .append(padder.build(rowsWidth - valueRowWidth(axis, positive, value, bothLabels)))
@@ -246,7 +248,7 @@ public class SpiceFlavorTooltips {
         Component bar = Component.literal(barText(halfSteps, positive)).withColor(axis.getColor(positive));
         Component leftBar = positive ? Component.empty() : bar;
 
-        MutableComponent label = axisLabel(axis, positive, bothLabels);
+        MutableComponent label = axisLabel(axis, positive, bothLabels, value == 0D);
         MutableComponent line = Component.empty()
                 .append(padder.build(barWidth - width(leftBar)))
                 .append(leftBar)
@@ -279,7 +281,7 @@ public class SpiceFlavorTooltips {
      *         the padding between them
      */
     private static int valueRowWidth(FlavorAxis axis, boolean positive, double value, boolean bothLabels) {
-        return width(axisLabel(axis, positive, bothLabels)) + width(valueSeparator())
+        return width(axisLabel(axis, positive, bothLabels, value == 0D)) + width(valueSeparator())
                 + width(valueNumber(axis, positive, value));
     }
 
@@ -299,7 +301,7 @@ public class SpiceFlavorTooltips {
         double roundedVal = Math.round(value * scale) / scale;
 
         return Component.literal(String.valueOf(roundedVal))
-                .withColor(axis.getColor(positive));
+                .withColor(value == 0D ? NEUTRAL_COLOR : axis.getColor(positive));
     }
 
     /**
@@ -327,10 +329,25 @@ public class SpiceFlavorTooltips {
      * @return The display label
      */
     public static MutableComponent axisLabel(FlavorAxis axis, boolean positive, boolean bothLabels) {
+        return axisLabel(axis, positive, bothLabels, false);
+    }
+
+    /**
+     * Like {@link #axisLabel(FlavorAxis, boolean, boolean)}, but optionally in
+     * {@link #NEUTRAL_COLOR} instead of the poles' colors.
+     *
+     * @param axis       The Flavor Axis
+     * @param positive   Which pole the value is on
+     * @param bothLabels Whether to show both pole labels
+     * @param neutral    Whether the axis' score is zero, so it favors no pole
+     * @return The display label
+     */
+    private static MutableComponent axisLabel(FlavorAxis axis, boolean positive, boolean bothLabels,
+            boolean neutral) {
         if (!bothLabels)
-            return poleLabel(axis, positive);
-        MutableComponent negativeLabel = poleLabel(axis, false);
-        MutableComponent positiveLabel = poleLabel(axis, true);
+            return poleLabel(axis, positive, neutral);
+        MutableComponent negativeLabel = poleLabel(axis, false, neutral);
+        MutableComponent positiveLabel = poleLabel(axis, true, neutral);
         (positive ? positiveLabel : negativeLabel).withStyle(ChatFormatting.BOLD, ChatFormatting.UNDERLINE);
         return Component.empty()
                 .append(negativeLabel)
@@ -341,11 +358,12 @@ public class SpiceFlavorTooltips {
     /**
      * @param axis     The Flavor Axis
      * @param positive Which pole to label
+     * @param neutral  Whether to use {@link #NEUTRAL_COLOR} instead of the pole's color
      * @return The pole's translated name, in the pole's color
      */
-    private static MutableComponent poleLabel(FlavorAxis axis, boolean positive) {
+    private static MutableComponent poleLabel(FlavorAxis axis, boolean positive, boolean neutral) {
         return Component.translatable(positive ? axis.positiveTranslationKey() : axis.negativeTranslationKey())
-                .withColor(axis.getColor(positive));
+                .withColor(neutral ? NEUTRAL_COLOR : axis.getColor(positive));
     }
 
     /**

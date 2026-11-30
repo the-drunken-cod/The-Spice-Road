@@ -95,6 +95,20 @@ public final class AutomaticSeasoning {
      *         amount.
      */
     public static SpiceProfile rawProfileOf(Map<Item, Double> amounts, IConfigHelper config) {
+        return rawProfileOf(amounts, config, SpiceProfile.ZERO);
+    }
+
+    /**
+     * @param amounts    The true amount of each spice item on a food.
+     * @param config     The config to read the spice caps from.
+     * @param adjustment Added to the sum, like what the opposing factor of
+     *                   the Spice Mixes it was ground from changes (see
+     *                   {@code SpiceProfiles#mixAdjustment}).
+     * @return The raw profile of the amounts that count under the spice caps
+     *         plus {@code adjustment}.
+     */
+    public static SpiceProfile rawProfileOf(Map<Item, Double> amounts, IConfigHelper config,
+            SpiceProfile adjustment) {
         Comparator<Item> byId = Comparator.comparing(item -> BuiltInRegistries.ITEM.getKey(item));
         Map<Item, Double> counted = SpiceCaps.capAmounts(amounts, byId, config.getSeasoningMaxSpicesPerKind(),
                 config.getSeasoningMaxSpices());
@@ -103,7 +117,7 @@ public final class AutomaticSeasoning {
             raw = raw.add(SpiceProfileRegistry.getDefault(contributor.getKey()).orElse(SpiceProfile.ZERO)
                     .scale(contributor.getValue()));
         }
-        return raw.map(value -> Math.abs(value) < PROFILE_NOISE ? 0D : value);
+        return raw.add(adjustment).map(value -> Math.abs(value) < PROFILE_NOISE ? 0D : value);
     }
 
     /**

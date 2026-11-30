@@ -428,6 +428,10 @@ public final class ConfigSchema {
     public static final ConfigOption<Integer> SPICE_MIX_CAPACITY = add(
             ConfigOption.ofInt(SPICE_MIX, "capacity", 8, 1, 64));
 
+    /** How many times a freshly crafted Spice Mix can be used before its jar is empty. */
+    public static final ConfigOption<Integer> SPICE_MIX_USES = add(
+            ConfigOption.ofInt(SPICE_MIX, "uses", 4, 1, 64));
+
     // #region Drying Rack
 
     /** Multiplier on how fast every Drying Rack dries. */

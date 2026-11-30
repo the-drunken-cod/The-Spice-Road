@@ -2,7 +2,6 @@ package com.drunkencod.spice_road.grinder;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 import net.minecraft.core.registries.Registries;
@@ -21,7 +20,8 @@ import com.drunkencod.spice_road.spice.SpiceProfileRegistry;
 /**
  * One kind of thing the Spice Grinder can add to a food: a loose Spice Item, or
  * a Spice Mix with particular contents. Mixes with different contents are
- * different kinds, even though they are the same item.
+ * different kinds, even though they are the same item. How many uses a mix has
+ * left doesn't make it a different kind.
  *
  * @param item The Spice Item, or the Spice Mix item for a mix.
  * @param mix  What the mix holds, empty for a loose spice.
@@ -78,14 +78,6 @@ public record GrinderSpice(Item item, Optional<SpiceMix> mix) {
     /** @return How many of each Spice Item one of it holds. */
     public Map<Item, Integer> perUnit() {
         return mix.map(SpiceMix::spices).orElseGet(() -> Map.of(item, 1));
-    }
-
-    /**
-     * @param stack A stack.
-     * @return Whether it is one of this kind.
-     */
-    public boolean matches(ItemStack stack) {
-        return stack.is(item) && Objects.equals(stack.get(ModDataComponents.SPICE_MIX.get()), mix.orElse(null));
     }
 
     /** @return A stack of one, for showing it. */

@@ -120,13 +120,16 @@ public final class SpiceTradePricing {
      * @param unit  One unit of a good.
      * @param count How many are asked for.
      * @return The cost, which for a Spice Mix only accepts one with exactly
-     *         the same contents (so a preset is bought as its standard batch).
+     *         the same contents and all of its uses left (so a preset is
+     *         bought as its standard batch, unused).
      */
     private static ItemCost costOf(ItemStack unit, int count) {
         ItemCost cost = new ItemCost(unit.getItem(), count);
         Optional<SpiceMix> mix = SpiceMixes.contentsOf(unit);
         if (mix.isEmpty())
             return cost;
-        return cost.withComponents(builder -> builder.expect(ModDataComponents.SPICE_MIX.get(), mix.get()));
+        int uses = SpiceMixes.usesOf(unit);
+        return cost.withComponents(builder -> builder.expect(ModDataComponents.SPICE_MIX.get(), mix.get())
+                .expect(ModDataComponents.SPICE_MIX_USES.get(), uses));
     }
 }

@@ -87,6 +87,12 @@ public final class SpiceProfileTooltips {
     /** Translation key of the header above the spices a Spice Mix holds. */
     private static final String MIX_CONTENTS_KEY = Constants.MOD_ID + ".tooltip.spice_mix.contents";
 
+    /**
+     * Translation key of the line telling how many uses a Spice Mix has left,
+     * taking the uses left and its maximum as arguments.
+     */
+    private static final String MIX_USES_KEY = Constants.MOD_ID + ".tooltip.spice_mix.uses";
+
     /** Translation key of the header above a seasoned food's effects. */
     private static final String SEASONING_EFFECTS_KEY = Constants.MOD_ID + ".tooltip.seasoning_effects";
 
@@ -155,7 +161,8 @@ public final class SpiceProfileTooltips {
 
     /**
      * @param stack A filled Spice Mix.
-     * @return The "Contains:" header and one line per held spice with its count.
+     * @return The "Contains:" header, one line per held spice with its count and
+     *         how many uses are left of the mix.
      */
     private static List<Component> mixContentsLines(ItemStack stack) {
         List<Component> lines = new ArrayList<>();
@@ -164,6 +171,9 @@ public final class SpiceProfileTooltips {
             mix.spices().forEach((item, count) -> lines.add(Component.literal(" ")
                     .append(Component.translatable(FLAVOR_CONTRIBUTOR_KEY, item.getDescription(), count))
                     .withStyle(ChatFormatting.DARK_GRAY)));
+            int uses = SpiceMixes.usesOf(stack);
+            lines.add(Component.translatable(MIX_USES_KEY, uses, Math.max(uses, SpiceMixes.maxUses()))
+                    .withStyle(ChatFormatting.GRAY));
         });
         return lines;
     }
@@ -286,10 +296,13 @@ public final class SpiceProfileTooltips {
      * @param stack The stack being hovered.
      * @return The line shown in place of {@link #shiftLines(ItemStack)} while
      *         Shift isn't held - for a tiered Spice Item, the tier line merged
-     *         with the hint, otherwise the plain hint.
+     *         with the hint, otherwise the plain hint, which calls anything
+     *         with a Spice Profile (including items a datapack made a spice)
+     *         a spice ingredient and anything else seasoned.
      */
     private static Component shiftHintLine(ItemStack stack) {
-        boolean isSpice = stack.is(SpiceItemTags.SPICES) || stack.has(ModDataComponents.SPICE_MIX.get());
+        boolean isSpice = stack.is(SpiceItemTags.SPICES) || stack.has(ModDataComponents.SPICE_MIX.get())
+                || SpiceProfiles.get(stack).isPresent();
         Optional<Tier> tier = isSpice ? tierOf(stack) : Optional.empty();
         if (tier.isPresent())
             return spiceHintLine(tier.get(), lineKeyOf(stack));

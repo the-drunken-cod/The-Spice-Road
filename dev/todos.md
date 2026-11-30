@@ -379,11 +379,19 @@
         - Heated status.
     - [ ] Spice Grinder (e.g. `Currently Seasoning: 1x Bread`):
         - Seasoning status.
-- [ ] When spices are added by datapacks, make the tooltip state "Spice ingredient" instead of "Seasoned"
-- [ ] Turn spice profile axis color gray when value is 0.
-- [ ] Rework Spice Mix to allow for multiple uses before the jar is empty (4 by default).  
+- [x] When spices are added by datapacks, make the tooltip state "Spice ingredient" instead of "Seasoned"
+    - Anything with a Spice Profile now counts as a spice for the shift hint, not only items in `#spice_road:spices`.
+- [x] Turn spice profile axis color gray when value is 0.
+    - Label and number of an axis at exactly 0 use `SpiceFlavorTooltips#NEUTRAL_COLOR`; its bar is empty anyway.
+- [x] Rework Spice Mix to allow for multiple uses before the jar is empty (4 by default).  
   This way the mixes get more of a reason to exist, and the required quantities of rarer and more common spices will average out better.  
   Also rebalance the `flavor.mixOpposingFactor` config option.
+    - One use = the jar's whole contents (so a crafted jar is worth 4 batches of its spices). Server config `spiceMix.uses` (default 4).
+    - Uses left are the `spice_road:spice_mix_uses` component (absent = all left), so mixes of the same contents stay one kind for the Grinder, viewers and trades. Trades expect the full count.
+    - Crafting remainder is the mix with one use fewer (or the empty jar), via loader hooks on `SpiceMixItem`. Bar and "Uses left" tooltip line on partly used mixes.
+    - The Grinder counts mixes per use, takes partly used jars first (`MixUsePlanner`) and hands back what is left of each jar from `SpiceSources#consume`.
+    - `flavor.mixOpposingFactor` (default unchanged, 0.5) now also applies in the Grinder: `SeasoningSession#mixAdjustment` carries the softening of the mixes in a run, which only exists in the session, not in seasoned food's contributors.
+    - Wheelbarrow barrel loot and trader prices were left as they were, so those mixes are now worth more uses for the same spices; revisit when balancing.
 - [x] Collapsed wheelbarrow structure.
     - Decisions: no Flavor Folio item in pool 9 (Patchouli is optional), tall grass is left to the NBT (re-save without it), the Dry Psychrometer has no damage to randomize, mix/spice pools use item tags (`#spice_road:spices/raw/<tier>`).
     - About as rare as villages.

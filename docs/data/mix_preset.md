@@ -7,7 +7,7 @@
 <br>
 
 ## Introduction
-A Spice Mix is a jar filled with spices, crafted similarly to a firework star: one empty jar plus up to 8 (configurable) spices, in any arrangement. A mix used as a recipe ingredient brings all its spices into the result at once, as if they were added loose, and gives the empty jar back.  
+A Spice Mix is a jar filled with spices, crafted similarly to a firework star: one empty jar plus up to 8 (configurable) spices, in any arrangement. A mix has several uses (4 by default, set with the server config option `spiceMix.uses`). Every use as a recipe ingredient brings all its spices into the result at once, as if they were added loose, and gives the mix back with one use fewer, or the empty jar after its last use. A mix in the Spice Grinder works the same way, a use per food.  
 A Mix Preset is a named combination of spices in fixed proportions. When the spices in the grid match a preset's proportions, at any multiple that fits into the jar, the result is that preset's mix (with its own name and look) instead of a plain "Spice Mix". Presets always win over a plain mix.
 
 <br>

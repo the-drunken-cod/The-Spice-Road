@@ -76,6 +76,23 @@ public final class SpiceProfiles {
     }
 
     /**
+     * @param mix One use of a Spice Mix.
+     * @return How much the opposing factor (see {@link #mixSum}) changes what
+     *         the spices of {@code mix} amount to on each axis, to be added to
+     *         the plain sum of the same spices when they are ground from the
+     *         mix. {@link SpiceProfile#ZERO} if the factor is {@code 1} or no
+     *         axis has opposing spices.
+     */
+    public static SpiceProfile mixAdjustment(SpiceMix mix) {
+        double[][] sums = mixSums(mix);
+        double factor = Services.CONFIG.getFlavorMixOpposingFactor();
+        double[] adjustment = new double[sums[0].length];
+        for (int i = 0; i < adjustment.length; i++)
+            adjustment[i] = softened(sums[0][i], sums[1][i], factor) - (sums[0][i] + sums[1][i]);
+        return new SpiceProfile(adjustment);
+    }
+
+    /**
      * Sums the Default Profiles of a Spice Mix's spices, weighted by their
      * counts. On each axis, the weaker of the positive and negative
      * contributions is first multiplied by the configured opposing factor, so
@@ -85,6 +102,20 @@ public final class SpiceProfiles {
      * @return The softened sum, not yet averaged or saturated.
      */
     private static SpiceProfile mixSum(SpiceMix mix) {
+        double[][] sums = mixSums(mix);
+        double factor = Services.CONFIG.getFlavorMixOpposingFactor();
+        double[] sum = new double[sums[0].length];
+        for (int i = 0; i < sum.length; i++)
+            sum[i] = softened(sums[0][i], sums[1][i], factor);
+        return new SpiceProfile(sum);
+    }
+
+    /**
+     * @param mix The Spice Mix.
+     * @return Per axis, the weighted sum of the spices' positive values at
+     *         index {@code 0} and of their negative values at index {@code 1}.
+     */
+    private static double[][] mixSums(SpiceMix mix) {
         FlavorAxis[] axes = FlavorAxis.values();
         double[] positive = new double[axes.length];
         double[] negative = new double[axes.length];
@@ -100,15 +131,17 @@ public final class SpiceProfiles {
                     negative[axis.ordinal()] += weighted;
             }
         }
-        double factor = Services.CONFIG.getFlavorMixOpposingFactor();
-        double[] sum = new double[axes.length];
-        for (int i = 0; i < sum.length; i++) {
-            if (positive[i] > -negative[i])
-                sum[i] = positive[i] + negative[i] * factor;
-            else
-                sum[i] = positive[i] * factor + negative[i];
-        }
-        return new SpiceProfile(sum);
+        return new double[][] { positive, negative };
+    }
+
+    /**
+     * @param positive The sum of one axis' positive contributions.
+     * @param negative The sum of its negative contributions, at most zero.
+     * @param factor   The opposing factor.
+     * @return The axis' value with the weaker side multiplied by {@code factor}.
+     */
+    private static double softened(double positive, double negative, double factor) {
+        return positive > -negative ? positive + negative * factor : positive * factor + negative;
     }
 
     /**

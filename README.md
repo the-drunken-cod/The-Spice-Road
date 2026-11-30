@@ -42,7 +42,7 @@ Encourages local production and specialized trade and has lots of compat for oth
 ## Features:
 - **42 new spice plants now generate in dedicated regions throughout the overworld.** They are dependent on climate, but not bound to biomes and the region size is configurable.
     - Spices can be harvested from trees (bark or fruiting leaves), crops, bushes and rhizomes (some of which need to grow submerged in shallow water).
-    - Mix up to 8 spices together in any configuration into the new Spice Mix item.
+    - Mix up to 8 spices together in any configuration into the new Spice Mix item, which can be used several times.
     - Comes with 12 default Spice Mix presets with a custom name and texture.
 - **Common spices may be taken back home and grown**, but a good portion of them will **only mature if produced locally.**  
   This incentivizes exploration, as well as establishing trade routes and associations on servers. From Hanseatic League to West India Company, there's something for everyone.

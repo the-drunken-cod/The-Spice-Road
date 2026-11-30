@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomModelData;
 
+import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.registry.ModDataComponents;
 import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.spice.SpiceProfileRegistry;
@@ -43,12 +44,13 @@ public final class SpiceMixes {
 
     /**
      * @param mix What the jar holds.
-     * @return A Spice Mix stack of one, with the custom model data of its
-     *         preset, if it has one.
+     * @return A Spice Mix stack of one with all of its uses left, with the
+     *         custom model data of its preset, if it has one.
      */
     public static ItemStack stackOf(SpiceMix mix) {
         ItemStack stack = new ItemStack(ModItems.SPICE_MIX.get());
         stack.set(ModDataComponents.SPICE_MIX.get(), mix);
+        stack.set(ModDataComponents.SPICE_MIX_USES.get(), maxUses());
         mix.preset().flatMap(MixPresetRegistry::get).flatMap(MixPreset::customModelData)
                 .ifPresent(data -> stack.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(data)));
         return stack;
@@ -60,6 +62,45 @@ public final class SpiceMixes {
      */
     public static Optional<SpiceMix> contentsOf(ItemStack stack) {
         return Optional.ofNullable(stack.get(ModDataComponents.SPICE_MIX.get()));
+    }
+
+    /** @return How many uses a freshly crafted Spice Mix has, per the config. */
+    public static int maxUses() {
+        return Services.CONFIG.getSpiceMixUses();
+    }
+
+    /**
+     * @param stack A stack.
+     * @return How many uses it has left if it is a filled Spice Mix (all of
+     *         them if it doesn't say), otherwise {@code 0}.
+     */
+    public static int usesOf(ItemStack stack) {
+        if (!stack.has(ModDataComponents.SPICE_MIX.get()))
+            return 0;
+        return stack.getOrDefault(ModDataComponents.SPICE_MIX_USES.get(), maxUses());
+    }
+
+    /**
+     * @param stack A filled Spice Mix.
+     * @param uses  How many uses it should have left.
+     * @return A copy of one of {@code stack} with {@code uses} uses left, or
+     *         an empty jar if that isn't above zero.
+     */
+    public static ItemStack withUses(ItemStack stack, int uses) {
+        if (uses <= 0)
+            return new ItemStack(ModItems.JAR.get());
+        ItemStack copy = stack.copyWithCount(1);
+        copy.set(ModDataComponents.SPICE_MIX_USES.get(), uses);
+        return copy;
+    }
+
+    /**
+     * @param stack A filled Spice Mix.
+     * @return What is left of one of it after a use: the same mix with one
+     *         use fewer, or an empty jar after its last.
+     */
+    public static ItemStack afterUse(ItemStack stack) {
+        return withUses(stack, usesOf(stack) - 1);
     }
 
     /**
