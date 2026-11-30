@@ -1,7 +1,10 @@
 package com.drunkencod.spice_road.psychrometer;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -13,6 +16,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -58,6 +62,16 @@ public class PsychrometerItem extends Item {
      * the button doesn't start the next one.
      */
     private static final int USE_COOLDOWN = 20;
+
+    /** Ticks after a refused use started until the server ends it. */
+    private static final int REFUSAL_END_TICKS = 2;
+    /** Ticks after a refused use started until the player is told why. */
+    private static final int REFUSAL_MESSAGE_TICKS = 4;
+
+    /**
+     * Refused uses that are still waiting to end, by player. Server thread only.
+     */
+    private static final Map<UUID, Refusal> REFUSALS = new HashMap<>();
 
     private final boolean soaked;
 
@@ -113,6 +127,11 @@ public class PsychrometerItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         PsychrometerCheck check = check(level, player);
+        if (check == PsychrometerCheck.BELOW_SURFACE && !player.isCreative()
+                && player instanceof ServerPlayer serverPlayer) {
+            refuse(serverPlayer, hand, check);
+            return InteractionResultHolder.consume(stack);
+        }
         if (check != PsychrometerCheck.OK) {
             tell(player, check.message());
             cooldown(player);
@@ -134,6 +153,13 @@ public class PsychrometerItem extends Item {
     }
 
     @Override
+    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
+        super.inventoryTick(stack, level, entity, slotId, isSelected);
+        if (!level.isClientSide() && entity instanceof ServerPlayer player)
+            advanceRefusal(player);
+    }
+
+    @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
         if (level.isClientSide())
             return;
@@ -151,6 +177,61 @@ public class PsychrometerItem extends Item {
         takeReading(player, serverLevel, result != stack);
         cooldown(player);
         return result;
+    }
+
+    // #region Refusal
+
+    /**
+     * Refuses a use the client already started, as only the server can run the
+     * surface check. The server can only end the client's use by changing the
+     * synced use state, which is sent a tick after it changes, and the message
+     * must arrive after that, or the client's progress bar would overwrite it. So
+     * the server starts the use, ends it two ticks later, and shows the message
+     * two ticks after that (see {@link #advanceRefusal}).
+     *
+     * @param player The player whose use is refused.
+     * @param hand   The hand holding the Psychrometer.
+     * @param check  Why the use is refused.
+     */
+    private static void refuse(ServerPlayer player, InteractionHand hand, PsychrometerCheck check) {
+        if (REFUSALS.containsKey(player.getUUID()))
+            return;
+        REFUSALS.put(player.getUUID(), new Refusal(check, player.tickCount, false));
+        player.startUsingItem(hand);
+    }
+
+    /**
+     * Moves a pending {@link #refuse refusal} of the player along, if there is
+     * one.
+     *
+     * @param player The player holding a Psychrometer.
+     */
+    private static void advanceRefusal(ServerPlayer player) {
+        Refusal refusal = REFUSALS.get(player.getUUID());
+        if (refusal == null)
+            return;
+        int age = player.tickCount - refusal.startTick();
+        if (age < 0 || age > REFUSAL_MESSAGE_TICKS * 5) {
+            // Stale, as the player left or dropped the Psychrometer in the meantime
+            REFUSALS.remove(player.getUUID());
+        } else if (!refusal.ended() && age >= REFUSAL_END_TICKS) {
+            REFUSALS.put(player.getUUID(), new Refusal(refusal.check(), refusal.startTick(), true));
+            if (player.getUseItem().getItem() instanceof PsychrometerItem)
+                player.releaseUsingItem();
+        } else if (refusal.ended() && age >= REFUSAL_MESSAGE_TICKS) {
+            REFUSALS.remove(player.getUUID());
+            tell(player, refusal.check().message());
+        }
+    }
+
+    /**
+     * A refused use that is waiting to end and show its message.
+     *
+     * @param check     Why the use is refused.
+     * @param startTick The player's tick count when the use started.
+     * @param ended     Whether the use was ended already.
+     */
+    private record Refusal(PsychrometerCheck check, int startTick, boolean ended) {
     }
 
     // #region Reading
@@ -238,7 +319,8 @@ public class PsychrometerItem extends Item {
                 .orElseGet(() -> Component.translatable(MESSAGE_PREFIX + "result.none")));
         SoundEvent sound = driedOut ? ModSounds.PSYCHROMETER_DRY_OUT.get()
                 : ModSounds.PSYCHROMETER_FINISH_MEASURING.get();
-        level.playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, 1.0F, driedOut ? 0.6F : 1.0F);
+        level.playSound(null, player.blockPosition(), sound, SoundSource.PLAYERS, driedOut ? 0.6F : 1.0F,
+                driedOut ? 1.5F : 1.0F);
     }
 
     /**

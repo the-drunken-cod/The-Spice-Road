@@ -22,6 +22,7 @@
     - Axes with a flavor value of exactly 0 are now shown in gray in flavor tooltips.
 - **Fixes:**
     - Fixed the shift hint of items that a datapack turned into spices (by giving them a Spice Profile) saying "Seasoned" instead of "Spice ingredient".
+    - Psychrometer will now no longer appear to get successfully used without producing a reading when it's too sheltered.
 
 <br>
 
