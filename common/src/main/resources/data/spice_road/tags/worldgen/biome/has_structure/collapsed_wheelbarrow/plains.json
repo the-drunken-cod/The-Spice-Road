@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "minecraft:plains",
+    "minecraft:savanna",
     "minecraft:forest",
     "minecraft:cherry_grove",
     "minecraft:windswept_hills",
