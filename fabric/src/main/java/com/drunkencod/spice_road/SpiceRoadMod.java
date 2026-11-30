@@ -26,6 +26,7 @@ import com.drunkencod.spice_road.spice.SpiceProfileSync;
 import com.drunkencod.spice_road.spice.board.SeasoningWorld;
 import com.drunkencod.spice_road.spice.effect.SeasoningEffectSync;
 import com.drunkencod.spice_road.stats.DiscoveredSpiceTracker;
+import com.drunkencod.spice_road.soil.AnalysisWaypointPayload;
 import com.drunkencod.spice_road.stats.DiscoveredSpicesSync;
 import com.drunkencod.spice_road.villager.SpiceMapTrade;
 import com.drunkencod.spice_road.villager.trader.SpiceTraderListing;
@@ -163,6 +164,7 @@ public class SpiceRoadMod implements ModInitializer {
                 PayloadTypeRegistry.playS2C().register(SeasoningEffectSync.TYPE, SeasoningEffectSync.STREAM_CODEC);
                 PayloadTypeRegistry.playS2C().register(MixPresetSync.TYPE, MixPresetSync.STREAM_CODEC);
                 PayloadTypeRegistry.playS2C().register(DiscoveredSpicesSync.TYPE, DiscoveredSpicesSync.STREAM_CODEC);
+                PayloadTypeRegistry.playS2C().register(AnalysisWaypointPayload.TYPE, AnalysisWaypointPayload.STREAM_CODEC);
                 CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> {
                         if (!client)
                                 SpiceProfileRegistry.resolve();

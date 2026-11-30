@@ -11,7 +11,9 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 import com.drunkencod.spice_road.client.GuiTheme;
 import com.drunkencod.spice_road.compat.CompatRecipeMod;
+import com.drunkencod.spice_road.compat.map.MapMod;
 import com.drunkencod.spice_road.compat.viewer.ViewerCategory;
+import com.drunkencod.spice_road.soil.SoilAnalysis;
 import com.drunkencod.spice_road.spice.Tier;
 
 /**
@@ -95,6 +97,9 @@ public class NeoForgeConfigHelper implements IConfigHelper {
             // resolution over define(String, boolean), returning a plain ConfigValue
             // that NeoForge's built-in config screen can't render an input for.
             return builder.define(entry.getKey(), ((Boolean) entry.getDefault()).booleanValue());
+        }
+        if (entry.getType() == String.class) {
+            return builder.define(entry.getKey(), (String) entry.getDefault());
         }
         if (entry.getType().isEnum()) {
             return defineEnum(builder, entry);
@@ -643,5 +648,29 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     @Override
     public int getSpiceRackItemRenderDistance() {
         return value(ConfigSchema.SPICE_RACK_ITEM_RENDER_DISTANCE);
+    }
+
+    @Override
+    public boolean isAnalysisWaypointCreated(SoilAnalysis.Outcome outcome) {
+        return switch (outcome) {
+            case NAMED -> value(ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_NAMED);
+            case UNKNOWN -> value(ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_UNKNOWN);
+            case NONE -> value(ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_NONE);
+        };
+    }
+
+    @Override
+    public String getAnalysisWaypointNamePattern() {
+        return value(ConfigSchema.ANALYSIS_WAYPOINTS_NAME_PATTERN);
+    }
+
+    @Override
+    public boolean isAnalysisWaypointEnabledOnCreation() {
+        return value(ConfigSchema.ANALYSIS_WAYPOINTS_ENABLED_ON_CREATION);
+    }
+
+    @Override
+    public boolean isAnalysisWaypointMapEnabled(MapMod map) {
+        return value(ConfigSchema.ANALYSIS_WAYPOINT_MAPS.get(map));
     }
 }

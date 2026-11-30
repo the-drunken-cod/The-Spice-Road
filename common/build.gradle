@@ -33,6 +33,12 @@ dependencies {
     // APIs above, so the Flavor Folio's page types live here once.
     compileOnly "vazkii.patchouli:Patchouli-xplat:${patchouli_version}"
 
+    // Map mods (optional), Mojang-mapped like the NeoForge jars they're taken from.
+    // Only lets this module's own compile see them; fabric/ declares its own remapped
+    // Xaero's, and both loaders recompile the integration from here.
+    compileOnly "maven.modrinth:xaeros-minimap:${xaeros_minimap_neoforge_version}"
+    compileOnly("dev.ftb.mods:ftb-chunks-neoforge:${ftb_chunks_version}") { transitive = false }
+
     // Sable Companion.
     // Only lets this module's own standalone compile see the API; fabric/ and
     // neoforge/ each declare their own loader-specific artifact that actually

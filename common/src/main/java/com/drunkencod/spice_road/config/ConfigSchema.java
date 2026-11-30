@@ -10,6 +10,8 @@ import java.util.Set;
 
 import com.drunkencod.spice_road.client.GuiTheme;
 import com.drunkencod.spice_road.compat.CompatRecipeMod;
+import com.drunkencod.spice_road.compat.map.AnalysisWaypoint;
+import com.drunkencod.spice_road.compat.map.MapMod;
 import com.drunkencod.spice_road.compat.viewer.ViewerCategory;
 import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.spice.Tier;
@@ -101,6 +103,12 @@ public final class ConfigSchema {
     public static final ConfigSection GUI = ConfigSection.root(ConfigFile.CLIENT, "gui");
     /** Which of the mod's categories Recipe Viewers (JEI, EMI) show. */
     public static final ConfigSection RECIPE_VIEWER = ConfigSection.root(ConfigFile.CLIENT, "recipeViewer");
+    /**
+     * Which map mods get a waypoint from a finished Soil Analyzer analysis, and
+     * what it looks like.
+     */
+    public static final ConfigSection ANALYSIS_WAYPOINTS = ConfigSection.root(ConfigFile.CLIENT,
+            "analysisWaypoints");
     /** Player statistics the mod tracks. */
     public static final ConfigSection STATS = ConfigSection.root(ConfigFile.SERVER, "stats");
     /** The mod's commands. */
@@ -428,7 +436,10 @@ public final class ConfigSchema {
     public static final ConfigOption<Integer> SPICE_MIX_CAPACITY = add(
             ConfigOption.ofInt(SPICE_MIX, "capacity", 8, 1, 64));
 
-    /** How many times a freshly crafted Spice Mix can be used before its jar is empty. */
+    /**
+     * How many times a freshly crafted Spice Mix can be used before its jar is
+     * empty.
+     */
     public static final ConfigOption<Integer> SPICE_MIX_USES = add(
             ConfigOption.ofInt(SPICE_MIX, "uses", 4, 1, 64));
 
@@ -654,6 +665,40 @@ public final class ConfigSchema {
      */
     public static final Map<ViewerCategory, ConfigOption<Boolean>> RECIPE_VIEWER_CATEGORIES = recipeViewerToggles();
 
+    // #region Analysis Waypoints
+
+    /** Whether an analysis that names its Spice leaves a waypoint. */
+    public static final ConfigOption<Boolean> ANALYSIS_WAYPOINTS_CREATE_NAMED = add(
+            ConfigOption.ofBoolean(ANALYSIS_WAYPOINTS, "createDiscovered", true));
+
+    /**
+     * Whether an analysis that finds a Spice the player can't identify leaves a
+     * waypoint.
+     */
+    public static final ConfigOption<Boolean> ANALYSIS_WAYPOINTS_CREATE_UNKNOWN = add(
+            ConfigOption.ofBoolean(ANALYSIS_WAYPOINTS, "createUnknown", true));
+
+    /** Whether an analysis that finds no Spice leaves a waypoint. */
+    public static final ConfigOption<Boolean> ANALYSIS_WAYPOINTS_CREATE_NONE = add(
+            ConfigOption.ofBoolean(ANALYSIS_WAYPOINTS, "createNone", false));
+
+    /**
+     * The name of an Analysis Waypoint, where {@code %s} stands for the Spice's
+     * name, "Unknown" or "None".
+     */
+    public static final ConfigOption<String> ANALYSIS_WAYPOINTS_NAME_PATTERN = add(
+            ConfigOption.ofString(ANALYSIS_WAYPOINTS, "namePattern", AnalysisWaypoint.DEFAULT_NAME_PATTERN));
+
+    /** Whether a new Analysis Waypoint is shown right away rather than hidden. */
+    public static final ConfigOption<Boolean> ANALYSIS_WAYPOINTS_ENABLED_ON_CREATION = add(
+            ConfigOption.ofBoolean(ANALYSIS_WAYPOINTS, "enabledOnCreation", true));
+
+    /**
+     * Whether Analysis Waypoints are created in each {@link MapMod}, keyed by its
+     * config key.
+     */
+    public static final Map<MapMod, ConfigOption<Boolean>> ANALYSIS_WAYPOINT_MAPS = analysisWaypointMapToggles();
+
     private ConfigSchema() {
     }
 
@@ -730,6 +775,13 @@ public final class ConfigSchema {
         for (CompatRecipeMod mod : CompatRecipeMod.values())
             byMod.put(mod, add(ConfigOption.ofBoolean(COMPAT_RECIPES, mod.getModId(), true)));
         return Collections.unmodifiableMap(byMod);
+    }
+
+    private static Map<MapMod, ConfigOption<Boolean>> analysisWaypointMapToggles() {
+        Map<MapMod, ConfigOption<Boolean>> byMap = new EnumMap<>(MapMod.class);
+        for (MapMod map : MapMod.values())
+            byMap.put(map, add(ConfigOption.ofBoolean(ANALYSIS_WAYPOINTS, map.getConfigKey(), true)));
+        return Collections.unmodifiableMap(byMap);
     }
 
     private static Map<ViewerCategory, ConfigOption<Boolean>> recipeViewerToggles() {

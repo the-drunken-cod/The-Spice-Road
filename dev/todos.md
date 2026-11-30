@@ -371,8 +371,9 @@
     - [x] Register seeds as `c:seeds`, `minecraft:chicken_food`, `minecraft:parrot_food` (seeds only, not rhizome cuttings).
 - [x] Loot tables:
     - [x] Add spice maps (common & uncommon) to `minecraft:chests/village/village_cartographer` (35% / 20%, via inject table).
-- [ ] Add Xaero's minimap support; when soil analyzer is done sampling, create a waypoint automatically.
-    - Client config can toggle the feature, set the name pattern ("spice:%s" by default) and whether it's enabled on creation (false by default).
+- [x] Add Xaero's minimap support; when soil analyzer is done sampling, create a waypoint automatically.
+    - [x] Client config can toggle the feature, set the name pattern ("spice:%s" by default) and whether it's enabled on creation (false by default).
+    - [x] Also supports FTB Chunks. One toggle per map mod, and one per outcome (named / unknown / none; none is off by default). Always created, even next to an earlier one.
 - [ ] Add WTHIT / Jade support for blockentities:
     - [ ] Drying Rack (e.g. `Unheated, 01:35 left.`):
         - Drying time remaining.

@@ -282,7 +282,11 @@ public class SoilAnalyzerItem extends Item {
         if (after.count() >= required) {
             stack.remove(ModDataComponents.SOIL_SAMPLES.get());
             Optional<Spice> resolved = SoilAnalysis.resolve(level, after);
-            player.sendSystemMessage(SoilAnalysis.report(player, resolved));
+            SoilAnalysis.Result result = SoilAnalysis.evaluate(player, resolved);
+            player.sendSystemMessage(SoilAnalysis.report(result));
+            // The map mods live on the client, which makes the waypoint from this
+            Services.NETWORK.sendToPlayer(player, AnalysisWaypointPayload.of(result, level.dimension(),
+                    after.centroid()));
             if (resolved.isPresent())
                 ModCriteriaTriggers.SOIL_ANALYZED.get().trigger(player);
             level.playSound(null, player.blockPosition(), ModSounds.SOIL_ANALYZER_FINISH_SAMPLING.get(),

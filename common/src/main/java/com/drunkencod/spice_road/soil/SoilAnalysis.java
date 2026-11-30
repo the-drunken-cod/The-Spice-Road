@@ -98,24 +98,49 @@ public final class SoilAnalysis {
     }
 
     /**
-     * Words what a finished set of samples tells the player.
+     * What a finished analysis tells one player.
      *
-     * @param player   The player who took them.
-     * @param resolved The result of {@link #resolve}.
-     * @return The message to send the player. A discovered Spice's name carries its
-     *         Tier color and shows the tooltip of the item that has its Spice
-     *         Profile on hover. Creative players always get the Spice's name,
-     *         whether discovered and whatever its Tier.
+     * @param outcome What the analysis can say.
+     * @param spice   The Spice it names; {@code null} unless {@code outcome} is
+     *                {@link Outcome#NAMED}.
      */
-    public static Component report(ServerPlayer player, Optional<Spice> resolved) {
+    public record Result(Outcome outcome, @Nullable Spice spice) {
+    }
+
+    /**
+     * Decides what a finished set of samples tells a player, which is all they
+     * may learn about the Spice that resolved.
+     *
+     * @param player   The player who took the samples.
+     * @param resolved The result of {@link #resolve}.
+     * @return The outcome, and the Spice if it is named. Creative players always
+     *         get the Spice's name, whether discovered and whatever its Tier.
+     */
+    public static Result evaluate(ServerPlayer player, Optional<Spice> resolved) {
         boolean creative = player.isCreative();
         boolean discovered = creative || resolved.isPresent() && DiscoveredSpices.of(player.server).itemsOf(player.getUUID())
                 .contains(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, resolved.get().getId()));
         int maxTier = creative ? Tier.EPIC.ordinal() : Services.CONFIG.getSoilAnalyzerMaxIdentifiableTier();
         Outcome outcome = outcome(resolved, maxTier, discovered);
-        if (outcome == Outcome.NAMED) {
-            Item raw = ModItems.byId(resolved.get().getId());
-            Item tooltipItem = tooltipItem(resolved.get());
+        // Before registration there is no item to name the Spice by
+        if (outcome == Outcome.NAMED
+                && (ModItems.byId(resolved.get().getId()) == null || tooltipItem(resolved.get()) == null))
+            outcome = Outcome.UNKNOWN;
+        return new Result(outcome, outcome == Outcome.NAMED ? resolved.get() : null);
+    }
+
+    /**
+     * Words what an analysis tells the player.
+     *
+     * @param result The result of {@link #evaluate}.
+     * @return The message to send the player. A named Spice carries its Tier
+     *         color and shows the tooltip of the item that has its Spice Profile
+     *         on hover.
+     */
+    public static Component report(Result result) {
+        if (result.outcome() == Outcome.NAMED && result.spice() != null) {
+            Item raw = ModItems.byId(result.spice().getId());
+            Item tooltipItem = tooltipItem(result.spice());
             if (raw != null && tooltipItem != null) {
                 // The raw item names the Spice, the variant with a profile fills the hover tooltip
                 MutableComponent name = new ItemStack(raw).getDisplayName().copy().withStyle(style -> style
@@ -123,8 +148,8 @@ public final class SoilAnalysis {
                                 new HoverEvent.ItemStackInfo(new ItemStack(tooltipItem)))));
                 return Component.translatable(KEY_PREFIX + "found", name);
             }
-            outcome = Outcome.UNKNOWN;
+            return Component.translatable(KEY_PREFIX + "unknown");
         }
-        return Component.translatable(KEY_PREFIX + (outcome == Outcome.NONE ? "none" : "unknown"));
+        return Component.translatable(KEY_PREFIX + (result.outcome() == Outcome.NONE ? "none" : "unknown"));
     }
 }

@@ -2,7 +2,9 @@ package com.drunkencod.spice_road.config;
 
 import com.drunkencod.spice_road.client.GuiTheme;
 import com.drunkencod.spice_road.compat.CompatRecipeMod;
+import com.drunkencod.spice_road.compat.map.MapMod;
 import com.drunkencod.spice_road.compat.viewer.ViewerCategory;
+import com.drunkencod.spice_road.soil.SoilAnalysis;
 import com.drunkencod.spice_road.spice.Tier;
 
 /**
@@ -771,4 +773,37 @@ public interface IConfigHelper {
      *         draw its items.
      */
     int getSpiceRackItemRenderDistance();
+
+    /**
+     * Client-side.
+     *
+     * @param outcome What a finished Soil Analyzer analysis told the player.
+     * @return Whether that result leaves an Analysis Waypoint.
+     */
+    boolean isAnalysisWaypointCreated(SoilAnalysis.Outcome outcome);
+
+    /**
+     * Client-side.
+     *
+     * @return The name pattern of Analysis Waypoints, where {@code %s} stands
+     *         for the Spice's name, "Unknown" or "None". May be blank if
+     *         hand-edited.
+     */
+    String getAnalysisWaypointNamePattern();
+
+    /**
+     * Client-side.
+     *
+     * @return Whether a new Analysis Waypoint is shown right away rather than
+     *         hidden.
+     */
+    boolean isAnalysisWaypointEnabledOnCreation();
+
+    /**
+     * Client-side.
+     *
+     * @param map A supported map mod.
+     * @return Whether Analysis Waypoints are created in it.
+     */
+    boolean isAnalysisWaypointMapEnabled(MapMod map);
 }

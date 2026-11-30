@@ -55,6 +55,7 @@ import com.drunkencod.spice_road.client.grinder.SpiceGrinderScreen;
 import com.drunkencod.spice_road.spice.SpiceProfileSync;
 import com.drunkencod.spice_road.spice.board.SeasoningWorld;
 import com.drunkencod.spice_road.spice.effect.SeasoningEffectSync;
+import com.drunkencod.spice_road.soil.AnalysisWaypointPayload;
 import com.drunkencod.spice_road.stats.DiscoveredSpicesSync;
 import com.drunkencod.spice_road.stats.DiscoveredSpiceTracker;
 import com.drunkencod.spice_road.villager.SpiceMapTrade;
@@ -268,6 +269,8 @@ public class SpiceRoadMod {
                 .playToClient(MixPresetSync.TYPE, MixPresetSync.STREAM_CODEC,
                         (payload, context) -> payload.handle())
                 .playToClient(DiscoveredSpicesSync.TYPE, DiscoveredSpicesSync.STREAM_CODEC,
+                        (payload, context) -> payload.handle())
+                .playToClient(AnalysisWaypointPayload.TYPE, AnalysisWaypointPayload.STREAM_CODEC,
                         (payload, context) -> payload.handle())
                 .playToClient(GrinderViewPayload.TYPE, GrinderViewPayload.STREAM_CODEC,
                         (payload, context) -> payload.handle())

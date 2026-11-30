@@ -65,6 +65,15 @@ repositories {
         }
         filter { includeGroup('dev.emi') }
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'FTB'
+                url = 'https://maven.ftb.dev/releases'
+            }
+        }
+        filter { includeGroupAndSubgroups('dev.ftb') }
+    }
     maven {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com'
@@ -137,7 +146,9 @@ processResources {
             'cooking_for_blockheads_min_version': cooking_for_blockheads_min_version,
             'appleskin_min_version'        : appleskin_min_version,
             'jei_min_version'              : jei_min_version,
-            'modmenu_min_version'          : modmenu_min_version
+            'modmenu_min_version'          : modmenu_min_version,
+            'xaeros_minimap_min_version'   : xaeros_minimap_min_version,
+            'ftb_chunks_min_version'       : ftb_chunks_min_version
     ]
 
     filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/neoforge.mods.toml', '*.mixins.json']) {

@@ -80,6 +80,10 @@ dependencies {
     // from common. The same Mojang-mapped jar as common.
     compileOnly "vazkii.patchouli:Patchouli-xplat:${patchouli_version}"
 
+    // Optional map mods, only needed to recompile the Analysis Waypoint integration from common.
+    compileOnly "maven.modrinth:xaeros-minimap:${xaeros_minimap_neoforge_version}"
+    compileOnly("dev.ftb.mods:ftb-chunks-neoforge:${ftb_chunks_version}") { transitive = false }
+
     // Sable Companion.
     // jarJar bundles the actual shim jar into our own, so it ships and runs
     // regardless of whether the player has Sable installed.

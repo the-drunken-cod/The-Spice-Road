@@ -60,6 +60,19 @@ public final class ConfigOption<T extends Comparable<T>> {
     }
 
     /**
+     * Declares a free-text option. It has no range, so a hand-edited value is
+     * never rejected; code reading it has to cope with blank text.
+     *
+     * @param section      The section the option lives in.
+     * @param key          The option's key within that section.
+     * @param defaultValue The value a freshly written config gets.
+     * @return The declared entry.
+     */
+    public static ConfigOption<String> ofString(ConfigSection section, String key, String defaultValue) {
+        return new ConfigOption<>(section, key, String.class, () -> defaultValue, null, null, Restart.NONE);
+    }
+
+    /**
      * Declares an option that picks one constant of an enum. Both loaders show it
      * as a button that cycles through the constants and store its
      * {@link Enum#name()}.

@@ -7,7 +7,9 @@ import java.util.Map;
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.client.GuiTheme;
 import com.drunkencod.spice_road.compat.CompatRecipeMod;
+import com.drunkencod.spice_road.compat.map.MapMod;
 import com.drunkencod.spice_road.compat.viewer.ViewerCategory;
+import com.drunkencod.spice_road.soil.SoilAnalysis;
 import com.drunkencod.spice_road.spice.Tier;
 
 import me.shedaniel.autoconfig.AutoConfig;
@@ -591,6 +593,35 @@ public class FabricConfigHelper implements IConfigHelper {
         return client().spiceRack.itemRenderDistance;
     }
 
+    @Override
+    public boolean isAnalysisWaypointCreated(SoilAnalysis.Outcome outcome) {
+        ClientConfigData.AnalysisWaypoints waypoints = client().analysisWaypoints;
+        return switch (outcome) {
+            case NAMED -> waypoints.createDiscovered;
+            case UNKNOWN -> waypoints.createUnknown;
+            case NONE -> waypoints.createNone;
+        };
+    }
+
+    @Override
+    public String getAnalysisWaypointNamePattern() {
+        return client().analysisWaypoints.namePattern;
+    }
+
+    @Override
+    public boolean isAnalysisWaypointEnabledOnCreation() {
+        return client().analysisWaypoints.enabledOnCreation;
+    }
+
+    @Override
+    public boolean isAnalysisWaypointMapEnabled(MapMod map) {
+        ClientConfigData.AnalysisWaypoints waypoints = client().analysisWaypoints;
+        return switch (map) {
+            case XAEROS_MINIMAP -> waypoints.xaerosMinimap;
+            case FTB_CHUNKS -> waypoints.ftbChunks;
+        };
+    }
+
     // #region Clamping
 
     /**
@@ -1024,7 +1055,9 @@ public class FabricConfigHelper implements IConfigHelper {
             public boolean enabled = ConfigSchema.COLLAPSED_WHEELBARROW_ENABLED.getDefault();
         }
 
-        /** How many entries the wandering trader's Spice offers add to its offer pool. */
+        /**
+         * How many entries the wandering trader's Spice offers add to its offer pool.
+         */
         public static class WanderingTraderPool {
             @ConfigEntry.Gui.Tooltip
             @ConfigEntry.Gui.RequiresRestart
@@ -1061,10 +1094,34 @@ public class FabricConfigHelper implements IConfigHelper {
         public SpiceRackDisplay spiceRack = new SpiceRackDisplay();
         @ConfigEntry.Gui.CollapsibleObject
         public RecipeViewer recipeViewer = new RecipeViewer();
+        @ConfigEntry.Gui.CollapsibleObject
+        public AnalysisWaypoints analysisWaypoints = new AnalysisWaypoints();
 
         @Override
         public void validatePostLoad() {
             clampToSchema(this, ConfigFile.CLIENT);
+        }
+
+        /**
+         * Which map mods get a waypoint from a finished Soil Analyzer analysis, and
+         * what it looks like.
+         */
+        public static class AnalysisWaypoints {
+            @ConfigEntry.Gui.Tooltip
+            public boolean createDiscovered = ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_NAMED.getDefault();
+            @ConfigEntry.Gui.Tooltip
+            public boolean createUnknown = ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_UNKNOWN.getDefault();
+            @ConfigEntry.Gui.Tooltip
+            public boolean createNone = ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_NONE.getDefault();
+            @ConfigEntry.Gui.Tooltip
+            public String namePattern = ConfigSchema.ANALYSIS_WAYPOINTS_NAME_PATTERN.getDefault();
+            @ConfigEntry.Gui.Tooltip
+            public boolean enabledOnCreation = ConfigSchema.ANALYSIS_WAYPOINTS_ENABLED_ON_CREATION.getDefault();
+            @ConfigEntry.Gui.Tooltip
+            public boolean xaerosMinimap = ConfigSchema.ANALYSIS_WAYPOINT_MAPS.get(MapMod.XAEROS_MINIMAP)
+                    .getDefault();
+            @ConfigEntry.Gui.Tooltip
+            public boolean ftbChunks = ConfigSchema.ANALYSIS_WAYPOINT_MAPS.get(MapMod.FTB_CHUNKS).getDefault();
         }
 
         /** Drying Rack effects. */
@@ -1081,7 +1138,9 @@ public class FabricConfigHelper implements IConfigHelper {
             public int itemRenderDistance = ConfigSchema.SPICE_RACK_ITEM_RENDER_DISTANCE.getDefault();
         }
 
-        /** Which of the mod's categories Recipe Viewers show, one field per category. */
+        /**
+         * Which of the mod's categories Recipe Viewers show, one field per category.
+         */
         public static class RecipeViewer {
             @ConfigEntry.Gui.Tooltip
             public boolean spiceProfile = ConfigSchema.RECIPE_VIEWER_CATEGORIES.get(ViewerCategory.SPICE_PROFILE)
