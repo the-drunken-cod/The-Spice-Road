@@ -9,19 +9,19 @@
 - **Features:**
     - Added the Collapsed Wheelbarrow, a small structure about as rare as villages that generates in many different biomes, and keeps its distance from villages. It holds a barrel of leftover goods (spice mixes, common and uncommon spices, empty jars, clutter and sometimes a spice map) and patches of suspicious gravel.
         - Configurable in the common config (`collapsedWheelbarrow`), where it can be turned off (restart required).
-        - The loot is in the `spice_road:collapsed_wheelbarrow` loot table, and the suspicious gravel loot in `spice_road:collapsed_wheelbarrow/suspicious_gravel`. The foliage and gravel are handled by the `spice_road:collapsed_wheelbarrow` processor list. Datapacks can change the biomes via the `#spice_road:has_structure/collapsed_wheelbarrow/plains` and `.../desert` biome tags.
-    - Added the Spice Pottery Sherd, which can be brushed out of the Collapsed Wheelbarrow's suspicious gravel. Four of them make a Decorated Pot with a spice on its side.
-    - Added the `spice_road:random_mix_preset` loot function (turns a `spice_road:spice_mix` stack into a random preset, up to a `max_tier`) and the `spice_road:feature_enabled` loot condition (checks a `feature`, like the toggles in the common config).
-    - Added the `#spice_road:spices/raw/<tier>` item tags, holding the raw items of the Spices of each tier.
-    - Added a Flavor Folio article about the Collapsed Wheelbarrow.
+        - The loot is in the `spice_road:collapsed_wheelbarrow` loot table, and the suspicious gravel loot in `spice_road:collapsed_wheelbarrow/suspicious_gravel`. Datapacks can change the biomes via the `#spice_road:has_structure/collapsed_wheelbarrow/grass`, `.../sand` and `.../other` biome tags.
+    - Added the Spice Pottery Sherd, which can be brushed out of the Collapsed Wheelbarrow's suspicious gravel.
     - Added support for [Xaero's Minimap](https://modrinth.com/mod/xaeros-minimap) (24.5.0 or newer) and [FTB Chunks](https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge) (2101.1.0 or newer): when the Soil Analyzer finishes an analysis, a waypoint is created at the center of the samples. It is named `spice:<spice>` (`Unknown` or `None` when the result isn't known or there is none), colored by the Spice's Tier and starts out hidden.
         - Configurable in the client config (`analysisWaypoints`): which results get a waypoint (named and unknown by default, none is off), the name pattern (`%s` is replaced by the result), whether new waypoints start visible, and one toggle for each map mod.
         - What the waypoint tells is the same as the chat message, so Spices you haven't discovered yet stay "Unknown".
+    - Added the `spice_road:random_mix_preset` loot function (turns a `spice_road:spice_mix` stack into a random preset, up to a `max_tier`) and the `spice_road:feature_enabled` loot condition (checks a `feature`, like the toggles in the common config).
+    - Added the `#spice_road:spices/raw/<tier>` item tags, holding the raw items of the Spices of each tier.
+    - Added a Flavor Folio article about the Collapsed Wheelbarrow.
 - **Changes:**
-    - Spice maps no longer generate in desert pyramid and woodland mansion chests. They can now be found in pillager outposts, shipwreck map chests, cartographer houses and Collapsed Wheelbarrows.
     - Spice Mixes can now be used 4 times before the jar is empty, instead of once. Every use brings all the spices in the jar, in a crafting recipe or for one food in the Spice Grinder, and the mix comes back with one use fewer (the empty jar after the last). Partly used mixes show a bar and their uses left, and don't stack with fresh ones. Configurable with the server config option `spiceMix.uses`, which only affects newly made mixes. Mixes of the same contents are still one kind in the Spice Grinder, which counts and uses them per use and uses up partly used jars first. Mixes you already have count as fresh.
         - Spice Traders and wandering traders sell and buy mixes with all their uses left, for the same price as before.
         - The recipe remainder of a mix is now stack-sensitive on both loaders (NeoForge's `getCraftingRemainingItem`, Fabric's `getRecipeRemainder`), for mods that craft with the mix item.
+    - Spice maps no longer generate in desert pyramid and woodland mansion chests. They can now be found in pillager outposts, shipwreck map chests, cartographer houses and Collapsed Wheelbarrows.
     - The `flavor.mixOpposingFactor` server config option now also applies to the points a Spice Mix gives in the Spice Grinder, not only to the numbers on its tooltip.
     - Axes with a flavor value of exactly 0 are now shown in gray in flavor tooltips.
 - **Fixes:**
