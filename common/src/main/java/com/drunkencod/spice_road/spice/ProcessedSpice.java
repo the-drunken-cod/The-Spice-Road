@@ -16,15 +16,16 @@ import com.drunkencod.spice_road.registry.ModItems;
 /**
  * One member per Processed Spice: an item made from a {@link Spice} by a
  * {@link ProcessingMethod}, e.g. dried nutmeg. It's its own item with its own
- * ID and Spice Profile, not a variant of the raw item - a Spice may have
- * several Processed Spices or none, and their names don't have to follow the
- * raw item's.
+ * ID and Spice Profile. A Spice may have several Processed Spices or none, and
+ * their names don't have to follow the raw item's.
  * <p>
  * Each member gets an item registered under {@link #getId()}; its profile
  * comes from a {@code spice_profile} JSON like any other Spice Item's.
  */
 public enum ProcessedSpice {
+    DRIED_ALLSPICE("dried_allspice", Spice.ALLSPICE, ProcessingMethod.DRYING),
     DRIED_CLOVE("dried_clove", Spice.CLOVE, ProcessingMethod.DRYING),
+    DRIED_FENUGREEK("dried_fenugreek", Spice.FENUGREEK, ProcessingMethod.DRYING),
     DRIED_LONG_PEPPER("dried_long_pepper", Spice.LONG_PEPPER, ProcessingMethod.DRYING),
     DRIED_MUSTARD("dried_mustard", Spice.MUSTARD, ProcessingMethod.DRYING),
     DRIED_NUTMEG("dried_nutmeg", Spice.NUTMEG, ProcessingMethod.DRYING),
