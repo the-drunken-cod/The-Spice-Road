@@ -87,7 +87,7 @@ For an extensive in-game guide book, also install the mod [Patchouli.](https://m
   - Recipe compatibility for the toaster and oven (ingredient spice profiles get correctly combined for the output, even if the GUI doesn't show it).
   - Spices on a nearby Spice Rack are included in the Spice Grinder's nearby ingredient search.
 - [Serene Seasons](https://modrinth.com/mod/serene-seasons):
-  - Spices have realistic season data attached to them, with different sets of plants growing throughout the year.
+  - Spices have realistic season data attached to them, with different sets of plants growing during different times of the year.
 - [AppleSkin](https://modrinth.com/mod/appleskin):
     - Saturation boost correctly shows up in the tooltip (but not in the hunger bar above the hotbar until consumed).
 - [Create](https://modrinth.com/mod/create):
