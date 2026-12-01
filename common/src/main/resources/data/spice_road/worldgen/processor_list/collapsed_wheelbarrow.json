@@ -37,7 +37,7 @@
           "input_predicate": {
             "predicate_type": "minecraft:random_block_match",
             "block": "minecraft:gravel",
-            "probability": 0.25
+            "probability": 0.33
           },
           "location_predicate": {
             "predicate_type": "minecraft:always_true"
