@@ -1,0 +1,13 @@
+{
+  "items": "minecraft:sugar",
+  "profile": {
+    "heat_cooling": 0.0,
+    "sweet_bitter": 0.5,
+    "sour_mellow": 0.0,
+    "earthy_floral": 0.0,
+    "woody_green": 0.0,
+    "pungent_soft": 0.0,
+    "resinous_clean": -0.3,
+    "savory_delicate": 0.0
+  }
+}
