@@ -67,11 +67,6 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:ominous_banner",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
           "name": "minecraft:carved_pumpkin",
           "weight": 1
         },
