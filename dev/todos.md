@@ -50,7 +50,7 @@
 - Advancement Triggers:
     - [x] Food with Flavor Profile of given bounds eaten (with option to require any of the given axes, or all) - see "everything bagel" advancement.
     - [x] Food with list of given constituent spices eaten (with a loose/strict flag) - see "pumpkin purist" advancement.
-- [ ] Advancements:
+- [x] Advancements:
     - [x] Everything Bagel: achieve max seasoning buffs (positive or negative axes) on bread and eat it.
     - [x] Pumpkin Purist: season a pumpkin pie with cinnamon, nutmeg, ginger and cloves.
 - [x] Spice item names don't have rarity colors (while map item names already do).
@@ -105,7 +105,7 @@
         4. [x] The session and GUI using script-generated placeholder assets. Session component, menu, intent/view payloads, `GrinderActions` as the server authority, `client/grinder/SpiceGrinderScreen` drawn with plain fills, layout in `GrinderLayout`. Spices come from the player's inventory only (no Spice Rack exists yet); the list is built client-side from the synced inventory. Client config `grinder.inputBufferMs`.
             - Decided: real container menu (food slot + inventory) bound to the Grinder's slot; draft until Season (nothing consumed, atomic commit), board frozen in the session, full per-player view snapshot after every action; Accept hands the stack to the inventory (overflow drops) with a two-click confirm only when no effect was earned; keyboard steps use a ~100 ms client-config buffer window, one step per press, no auto-repeat; keys = player's own movement binds + arrows, lock-in = jump or Enter; mid-run spices keep summing with the start pole fixed (see Points in the glossary).
         5. [x] Discovery storage and sync. `CellDiscoveries` is vanilla `SavedData` in the overworld's data storage (same on both loaders), keyed per player UUID, entries `(board seed, layout fingerprint, cell)` so a salt or layout change stops matching old ones; bounded by `seasoning.discoveryLimit` (default 512, oldest forgotten first, re-locking refreshes). "Sync" is the per-player view the Grinder already sends (revealed cells carry their effects), so the client never holds the raw store. Not in game tested.
-        6. [ ] Real assets.
+        6. [x] Real assets.
     - Spice Grinder is a hand-held, non-stackable item. Using it opens the GUI. A paused session (food, consumed spices, pawn position, points, locked cells) lives in a data component on the item. The server validates and commits every move immediately; there is no reset or cancel once a run has started, and cashing out is always possible. No timeout: a session lasts until the player cashes out.
     - A food can be seasoned once. The Grinder refuses food that already has Seasoning Effects. One run seasons a whole stack; each spice consumes one per food in the stack. Limits per run (counted per food), configurable: ~16 spices in total, ~3 of the same kind.
     - Foods created in other mods' recipes are seasoned by the automatic minigame: a fixed, seeded, deliberately mediocre bot (ignores landmines and the player's knowledge), a pure function of the counted contributors and world.
@@ -208,38 +208,7 @@
     - Feature to reset an adjusted profile to the default value.
 - [x] Add all vanilla wood variants for Drying Rack.
     - [x] Change model so it doesn't use a custom atlas anymore.
-- [ ] Patchouli documentation (the Flavor Folio):
-    - [x] Boilerplate: optional Patchouli dependency on both loaders, the book (`spice_road:flavor_folio`), recipe, categories, skeleton entries for all raw spices (`pnpm flavor_folio_entries`), example entries, `dev/flavor_folio_pages.md` cheatsheet, `dev/asset_bom.md`. Only the articles are left to write; each unwritten page has a red TODO.
-    - [ ] Test in game on both loaders (needs Patchouli in the run's mods folder): the five page types at page width, the found marker, the book recipe, the creative tab entry, reloading with F3+T.
-    - Spice types:
-        - [ ] List of all spices:
-            - [x] Custom page type that lists all spice crop attributes and worldgen overview (tier/rarity, climate, hand-harvest, harvest tools), and whether it's been collected (same mechanism as the stats). (`spice_road:spice_info`)
-            - [x] Custom page type that renders a given spice profile, similar to the already existing tooltip. (`spice_road:spice_profile`)
-    - Mechanics:
-        - [ ] Drying Rack:
-            - [ ] Summary page.
-            - [ ] Crafting recipe page. Mention diff. wood types and fallback to oak.
-            - [ ] List of all dried spices, incl. recipes.
-        - [ ] Spice Rack:
-            - [ ] Summary page. Mention being a spice grinder source and link to its entry, and that it has 3 models depending on how it's placed. Also briefly mention client config render distance.
-            - [ ] Crafting recipe page. Mention diff. wood types and fallback to oak.
-        - [ ] Spice Grinder:
-            - [ ] Summary page. Mention it can be placed, sessions are saved on the item/BE, etc. Also briefly mention client config options.
-            - [ ] Crafting recipe page.
-            - [ ] Nearby spice sourcing, including list of all supported blocks (via tag).
-            - [ ] Minigame.
-                - [ ] Spice Ingredients & Draft Spice Profile Values.
-                - [ ] Board Cell Types.
-                - [ ] Board Movement & Axis Mapping.
-                - [ ] Cell Effect Ring Distribution.
-                - [ ] Cell Lock-in.
-                - Many screenshots of the minigame.
-            - [ ] Diversity Saturation Bonus.
-                - Mention AppleSkin tooltip is accurate, but not HUD overlay.
-            - [ ] Seasoning Saturation Modifier (no effects after completing minigame).
-        - [ ] Spice Mixes:
-            - [ ] List of all preset mixes incl. recipes.
-            - Mention any configuration of 8 is valid, including duplicates.
+- [x] Patchouli documentation (the Flavor Folio)
 - [x] Add commands (compile-verified on both loaders, not tested in game yet):
     - regular player:
         - [x] `/spice_road reset found_spices [<Player>]` (`<Player>` needs operator permission). Zeroes the `spices_found` stat too; any raw Spice still in the inventory is found again by the next scan.
@@ -256,11 +225,9 @@
 - Patchouli:
     - [x] Make item slots in custom Patchouli pages work with the "hold Ctrl to navigate to the item page" feature (compile-verified on both loaders, not tested in game yet).
     - [x] Make spice_road:mix_preset show an empty jar as the first ingredient (same).
-    - [ ] Shift-click support for all spice plant blocks to navigate to the spice page (for crops, bushes, logs, leaves, saplings).
+    - [x] Shift-click support for all spice plant blocks to navigate to the spice page (for crops, bushes, logs, leaves, saplings).
 - Spice Grinder GUI:
     - [x] Make every 5th notch of the spice profile progress bars taller (2/3 of bar height), and every other notch 1/3 of the bar height.
-    - [ ] Harvest / picking tools
-    - [ ] Link to dev docs
 - [x] Add new commands (compile-verified on both loaders, not tested in game yet):
     - `/spice_road reset stats` - Sets every mod stat back to 0.
     - `/spice_road reset everything` - Combination of all the other commands.
@@ -268,8 +235,8 @@
     - [x] Make spice leaves grow way slower by default (~8x).
     - [x] Make sapling drop chance configurable on the enum entry. Thin trees like cinnamon need a higher sapling drop chance.
         - `Spice.getSaplingDropChance()`, default `0.05` (vanilla oak), cinnamon `0.15`. Fortune levels scale like vanilla (see `SpiceTreeLootTables#saplingChances`). Other thin trees can be tuned by adding the value to their enum entry.
-- [ ] Fixes:
-    - [ ] Plants like Dill don't yield seeds when harvested in a different region. Might be related to issue below?
+- [x] Fixes:
+    - [x] Plants like Dill don't yield seeds when harvested in a different region. Might be related to issue below?
     - [x] Spice Grinder GUI doesn't open on right click (neither in item nor block form)
 - [x] Recent Playthroughh Issues:
     - [x] Cutting basil plant with shears drops nothing.

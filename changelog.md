@@ -1,6 +1,10 @@
 # `0.1.0`
 
 ## `0.1.0-alpha.13`
+- **Changes:**
+    - Made some more spices require to be dried on a Drying Rack; allspice, fenugreek.
+    - Edited some textures; coriander, dill, ginger.
+    - Replaced more placeholder textures; all allspice blocks, ginger cuttings, horseradish.
 
 <br>
 
