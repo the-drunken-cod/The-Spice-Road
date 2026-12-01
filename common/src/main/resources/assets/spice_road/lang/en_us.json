@@ -742,7 +742,7 @@
     "spice_road.message.soil_analyzer.collected": "Collected %1$s/%2$s soil samples",
     "spice_road.message.soil_analyzer.disabled": "The Soil Analyzer is disabled.",
     "spice_road.message.soil_analyzer.no_samples": "There are no soil samples to clear.",
-    "spice_road.message.soil_analyzer.not_dirt": "Only dirt can be sampled.",
+    "spice_road.message.soil_analyzer.not_dirt": "Only soil-like blocks can be sampled.",
     "spice_road.message.soil_analyzer.other_dimension": "The soil samples are from another dimension. Sneak-click the air to clear them.",
     "spice_road.message.soil_analyzer.progress": "[%1$s] Analyzing (%2$s%%)",
     "spice_road.message.soil_analyzer.protected": "You can't dig here.",

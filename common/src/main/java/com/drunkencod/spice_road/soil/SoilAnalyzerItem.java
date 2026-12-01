@@ -172,7 +172,7 @@ public class SoilAnalyzerItem extends Item {
         BlockPos target = TARGETS.get(player.getUUID());
         BlockHitResult hit = lookedAtBlock(player);
         if (target == null || hit == null || !hit.getBlockPos().equals(target)
-                || !level.getBlockState(target).is(BlockTags.DIRT)) {
+                || !level.getBlockState(target).is(SOIL_ANALYZER_USABLE_ON)) {
             player.releaseUsingItem();
             return;
         }
@@ -220,7 +220,7 @@ public class SoilAnalyzerItem extends Item {
     public static SoilSampleCheck check(Level level, Player player, ItemStack stack, BlockPos pos) {
         if (!Services.CONFIG.isSoilAnalyzerEnabled())
             return SoilSampleCheck.DISABLED;
-        if (!level.getBlockState(pos).is(BlockTags.DIRT))
+        if (!level.getBlockState(pos).is(SOIL_ANALYZER_USABLE_ON))
             return SoilSampleCheck.NOT_DIRT;
 
         BlockPos abovePos = pos.above();
