@@ -13,11 +13,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
@@ -30,6 +33,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
@@ -70,6 +74,9 @@ public class SoilAnalyzerItem extends Item {
 
     /** The block each player is currently taking a sample of, server side. */
     private static final Map<UUID, BlockPos> TARGETS = new ConcurrentHashMap<>();
+
+    public static final TagKey<Block> SOIL_ANALYZER_USABLE_ON = TagKey.create(Registries.BLOCK,
+            ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "soil_analyzer_usable_on"));
 
     /** Creates the item, one per stack. */
     public SoilAnalyzerItem() {
@@ -126,7 +133,7 @@ public class SoilAnalyzerItem extends Item {
         BlockPos pos = context.getClickedPos();
         ItemStack stack = context.getItemInHand();
 
-        if (player.isSecondaryUseActive() && !level.getBlockState(pos).is(BlockTags.DIRT)) {
+        if (player.isSecondaryUseActive() && !level.getBlockState(pos).is(SOIL_ANALYZER_USABLE_ON)) {
             clearSamples(player, stack);
             return InteractionResult.sidedSuccess(level.isClientSide());
         }
@@ -230,7 +237,8 @@ public class SoilAnalyzerItem extends Item {
             return SoilSampleCheck.of(spacing);
 
         if (!player.isCreative() && player instanceof ServerPlayer serverPlayer
-                && (isProtected(level, serverPlayer, pos) || (breaksAbove && isProtected(level, serverPlayer, abovePos))))
+                && (isProtected(level, serverPlayer, pos)
+                        || (breaksAbove && isProtected(level, serverPlayer, abovePos))))
             return SoilSampleCheck.PROTECTED;
         return SoilSampleCheck.OK;
     }

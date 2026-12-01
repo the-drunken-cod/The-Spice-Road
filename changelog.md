@@ -1,6 +1,8 @@
 # `0.1.0`
 
 ## `0.1.0-alpha.11`
+- **Changes:**
+    - Soil Analyzer can now sample many more types of surface blocks, like all kinds of sand, gravel, nylium, soul sand and clay. These can be modified via the `spice_road:soil_analyzer_usable_on` block tag.
 
 <br>
 

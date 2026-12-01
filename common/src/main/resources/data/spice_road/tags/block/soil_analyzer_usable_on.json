@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "#c:gravels",
+    "#minecraft:dirt",
+    "#minecraft:nylium",
+    "#minecraft:sand",
+    "minecraft:clay",
+    "minecraft:soul_sand",
+    "minecraft:soul_soil"
+  ]
+}
