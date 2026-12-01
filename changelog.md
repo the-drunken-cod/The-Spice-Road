@@ -2,6 +2,10 @@
 
 ## `0.1.0-alpha.11`
 
+<br>
+
+## `0.1.0-alpha.11`
+
 - **Features:**
     - Added the Collapsed Wheelbarrow, a small structure about as rare as villages that generates in many different biomes, and keeps its distance from villages. It holds a barrel of leftover goods (spice mixes, common and uncommon spices, empty jars, clutter and sometimes a spice map) and patches of suspicious gravel.
         - Configurable in the common config (`collapsedWheelbarrow`), where it can be turned off (restart required).
