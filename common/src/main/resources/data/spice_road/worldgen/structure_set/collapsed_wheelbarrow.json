@@ -23,11 +23,15 @@
   },
   "structures": [
     {
-      "structure": "spice_road:collapsed_wheelbarrow_plains",
+      "structure": "spice_road:collapsed_wheelbarrow_grass",
       "weight": 1
     },
     {
-      "structure": "spice_road:collapsed_wheelbarrow_desert",
+      "structure": "spice_road:collapsed_wheelbarrow_sand",
+      "weight": 1
+    },
+    {
+      "structure": "spice_road:collapsed_wheelbarrow_other",
       "weight": 1
     }
   ]

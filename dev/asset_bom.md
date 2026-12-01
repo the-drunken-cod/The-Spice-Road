@@ -16,7 +16,6 @@ Placeholders come from the script in `tools/create_placeholder_texture/`.
 | :-- | :-- | :-- | :-- |
 | `assets/spice_road/textures/item/spice_pottery_sherd.png` | 16x16 | Placeholder | The Spice Pottery Sherd item. |
 | `assets/spice_road/textures/entity/decorated_pot/spice_pottery_pattern.png` | 16x16 | Placeholder | The pattern on a Decorated Pot made with the sherd. |
-| `data/spice_road/structure/collapsed_wheelbarrow/plains.nbt` | - | Needs re-save | Re-save without tall grass (a vanilla processor can't decay both halves consistently). |
 
 ## Flavor Folio
 

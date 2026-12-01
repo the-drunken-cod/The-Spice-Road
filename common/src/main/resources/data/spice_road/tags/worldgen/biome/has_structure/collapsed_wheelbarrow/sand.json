@@ -5,6 +5,10 @@
     {
       "id": "#c:is_desert",
       "required": false
+    },
+    {
+      "id": "natures_spirit:drylands",
+      "required": false
     }
   ]
 }

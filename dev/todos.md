@@ -374,12 +374,6 @@
 - [x] Add Xaero's minimap support; when soil analyzer is done sampling, create a waypoint automatically.
     - [x] Client config can toggle the feature, set the name pattern ("spice:%s" by default) and whether it's enabled on creation (false by default).
     - [x] Also supports FTB Chunks. One toggle per map mod, and one per outcome (named / unknown / none; none is off by default). Always created, even next to an earlier one.
-- [ ] Add WTHIT / Jade support for blockentities:
-    - [ ] Drying Rack (e.g. `Unheated, 01:35 left.`):
-        - Drying time remaining.
-        - Heated status.
-    - [ ] Spice Grinder (e.g. `Currently Seasoning: 1x Bread`):
-        - Seasoning status.
 - [x] When spices are added by datapacks, make the tooltip state "Spice ingredient" instead of "Seasoned"
     - Anything with a Spice Profile now counts as a spice for the shift hint, not only items in `#spice_road:spices`.
 - [x] Turn spice profile axis color gray when value is 0.
@@ -429,9 +423,15 @@
             - 25% flavor folio
             - rest% minecraft:empty
     - [x] Remove spice map from all pools except village cartographer, pillager outpost and shipwreck map chest.
-- [ ] when psychrometer is too sheltered, the progress bar still shows up and can be completed to 100%, but no reading is produced.
+- [x] when psychrometer is too sheltered, the progress bar still shows up and can be completed to 100%, but no reading is produced.
 
 ### Down the line
+- [ ] Add WTHIT / Jade support for blockentities:
+    - [ ] Drying Rack (e.g. `Unheated, 01:35 left.`):
+        - Drying time remaining.
+        - Heated status.
+    - [ ] Spice Grinder (e.g. `Currently Seasoning: 1x Bread`):
+        - Seasoning status.
 - [ ] Custom Sounds
     - [ ] Add sound effect when finishing spice run.
         - Progressive sound effects for saturation modifier, regular run and flawless run.

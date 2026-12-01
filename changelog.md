@@ -3,7 +3,7 @@
 ## `0.1.0-alpha.11`
 
 - **Features:**
-    - Added the Collapsed Wheelbarrow, a small structure about as rare as villages that generates in plains, forests and deserts (`#c:is_plains`, `#c:is_forest`, `#c:is_desert`). It holds a barrel of leftover goods (spice mixes, common and uncommon spices, empty jars, clutter and sometimes a spice map) and patches of suspicious gravel.
+    - Added the Collapsed Wheelbarrow, a small structure about as rare as villages that generates in many different biomes, and keeps its distance from villages. It holds a barrel of leftover goods (spice mixes, common and uncommon spices, empty jars, clutter and sometimes a spice map) and patches of suspicious gravel.
         - Configurable in the common config (`collapsedWheelbarrow`), where it can be turned off (restart required).
         - The loot is in the `spice_road:collapsed_wheelbarrow` loot table, and the suspicious gravel loot in `spice_road:collapsed_wheelbarrow/suspicious_gravel`. The foliage and gravel are handled by the `spice_road:collapsed_wheelbarrow` processor list. Datapacks can change the biomes via the `#spice_road:has_structure/collapsed_wheelbarrow/plains` and `.../desert` biome tags.
     - Added the Spice Pottery Sherd, which can be brushed out of the Collapsed Wheelbarrow's suspicious gravel. Four of them make a Decorated Pot with a spice on its side.
