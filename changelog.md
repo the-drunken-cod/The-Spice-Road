@@ -3,7 +3,8 @@
 ## `0.1.0-alpha.13`
 - **Features:**
     - Added a spice profile to some vanilla items; Dried Kelp, Sugar.
-    - Added more spice mix presets: Berbere, Khmeli Suneli, Poultry, Spicy Furikake.
+        - Added tags to extend Dried Kelp and Sugar ingredient with more alternative items; `spice_road:spice/dried_kelp` and `spice_road:spice/sugar`.
+    - Added more spice mix presets: Berbere, Khmeli Suneli, Poultry, Spicy Furikake, for 16 total.
 - **Changes:**
     - Made some more spices require to be dried on a Drying Rack; allspice, fenugreek.
     - Edited some textures; coriander, dill, ginger.

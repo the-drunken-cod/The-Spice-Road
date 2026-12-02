@@ -68,7 +68,7 @@ public enum DefaultMixPreset {
             tag("spice/peppercorn"),
             spice(Spice.DILL)),
     POULTRY("poultry", 16, spice(Spice.SAGE), spice(Spice.THYME), spice(Spice.ROSEMARY), tag("spice/peppercorn")),
-    SPICY_FURIKAKE("spicy_furikake", 15, tag("spice/pepper"), spice(Spice.SESAME), tag("spice/seaweed"),
+    SPICY_FURIKAKE("spicy_furikake", 15, tag("spice/pepper"), spice(Spice.SESAME), tag("spice/dried_kelp"),
             tag("spice/sugar"), spice(Spice.PARSLEY));
 
     /**
