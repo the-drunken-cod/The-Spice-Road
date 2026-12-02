@@ -689,6 +689,21 @@
       "hand_pick": false
     },
     {
+      "item": "spice_road:dried_allspice",
+      "spice": "allspice",
+      "processing": "drying",
+      "tier": "uncommon",
+      "harvest_difficulty": 2,
+      "climate": "tropical",
+      "seasons": [
+        "summer"
+      ],
+      "source_type": "tree",
+      "harvest_action": "pick",
+      "aquatic": false,
+      "hand_pick": false
+    },
+    {
       "item": "spice_road:dried_clove",
       "spice": "clove",
       "processing": "drying",
@@ -703,6 +718,22 @@
       "harvest_action": "pick",
       "aquatic": false,
       "hand_pick": true
+    },
+    {
+      "item": "spice_road:dried_fenugreek",
+      "spice": "fenugreek",
+      "processing": "drying",
+      "tier": "uncommon",
+      "harvest_difficulty": 2,
+      "climate": "arid",
+      "seasons": [
+        "spring",
+        "autumn"
+      ],
+      "source_type": "crop",
+      "harvest_action": "break",
+      "aquatic": false,
+      "hand_pick": false
     },
     {
       "item": "spice_road:dried_long_pepper",
