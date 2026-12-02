@@ -1,12 +1,12 @@
 {
-    "name": "Fresh Long Pepper",
-    "icon": "spice_road:long_pepper",
+    "name": "Long Pepper",
+    "icon": "spice_road:dried_long_pepper",
     "category": "spice_road:spices_rare",
     "pages": [
         {
             "type": "patchouli:text",
-            "title": "Fresh Long Pepper",
-            "text": "TODO: write the article for Fresh Long Pepper."
+            "title": "Long Pepper",
+            "text": "TODO: write the article for Long Pepper."
         },
         {
             "type": "spice_road:spice_info",

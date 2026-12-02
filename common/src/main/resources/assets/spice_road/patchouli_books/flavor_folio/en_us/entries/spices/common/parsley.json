@@ -1,12 +1,12 @@
 {
-    "name": "Fresh Parsley",
+    "name": "Parsley",
     "icon": "spice_road:parsley",
     "category": "spice_road:spices_common",
     "pages": [
         {
             "type": "patchouli:text",
-            "title": "Fresh Parsley",
-            "text": "TODO: write the article for Fresh Parsley."
+            "title": "Parsley",
+            "text": "TODO: write the article for Parsley."
         },
         {
             "type": "spice_road:spice_info",

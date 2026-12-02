@@ -1,12 +1,12 @@
 {
-    "name": "Fresh Sage",
+    "name": "Sage",
     "icon": "spice_road:sage",
     "category": "spice_road:spices_common",
     "pages": [
         {
             "type": "patchouli:text",
-            "title": "Fresh Sage",
-            "text": "TODO: write the article for Fresh Sage."
+            "title": "Sage",
+            "text": "TODO: write the article for Sage."
         },
         {
             "type": "spice_road:spice_info",

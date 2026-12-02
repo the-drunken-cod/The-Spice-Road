@@ -2,6 +2,6 @@
     "parent": "spice_road:spices",
     "name": "Common",
     "description": "Easy to find and easy to grow.",
-    "icon": "spice_road:mustard",
+    "icon": "spice_road:dried_mustard",
     "sortnum": 0
 }

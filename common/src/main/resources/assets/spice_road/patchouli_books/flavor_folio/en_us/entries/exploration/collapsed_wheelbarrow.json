@@ -7,12 +7,14 @@
         {
             "type": "patchouli:text",
             "title": "Collapsed Wheelbarrow",
-            "text": "Traders traveling the old treacherous roads would sometimes arrive at the next village empty-handed, or never arrive at all...$(br)In some biomes like plains, forests and deserts you may still find their collapsed wheelbarrows, about as rare as villages, with a barrel containing their leftover goods."
+            "text": "As $(l:exploration/spice_trader)Spice Traders$() traveled the old treacherous roads, they would sometimes arrive at the next village empty-handed, or be reported to never arrive at all...$(br)In some biomes like plains, forests and deserts you may still find their collapsed wheelbarrows, about as rare as villages, with a barrel containing their leftover goods."
         },
         {
-            "type": "patchouli:text",
-            "title": "Suspicious Gravel",
-            "text": "Part of the cargo found its way onto the floor, where it will need to be carefully brushed up. Maybe you'll find a clue as to what happened to the unfortunate owners of the wheelbarrow, or maybe just another treasure that needs to be uncovered."
+            "type": "patchouli:spotlight",
+            "item": "spice_road:spice_pottery_sherd",
+            "title": "Pottery Sherd",
+            "link_recipe": true,
+            "text": "Traces of the first thing that would shatter as the traders' wheelbarrow collapsed can still be found at their wrecks. Part of the cargo can still be carefully brushed up. Maybe you'll find clues as to what happened to the unfortunate owners, or maybe it's just another treasure that needs to be uncovered."
         }
     ]
 }

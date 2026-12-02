@@ -1,12 +1,12 @@
 {
-    "name": "Tonka Fruit",
+    "name": "Tonka",
     "icon": "spice_road:tonka",
     "category": "spice_road:spices_rare",
     "pages": [
         {
             "type": "patchouli:text",
-            "title": "Tonka Fruit",
-            "text": "TODO: write the article for Tonka Fruit."
+            "title": "Tonka",
+            "text": "TODO: write the article for Tonka."
         },
         {
             "type": "spice_road:spice_info",

@@ -1,12 +1,12 @@
 {
-    "name": "Fresh Mustard",
-    "icon": "spice_road:mustard",
+    "name": "Mustard",
+    "icon": "spice_road:dried_mustard",
     "category": "spice_road:spices_common",
     "pages": [
         {
             "type": "patchouli:text",
-            "title": "Fresh Mustard",
-            "text": "TODO: write the article for Fresh Mustard."
+            "title": "Mustard",
+            "text": "TODO: write the article for Mustard."
         },
         {
             "type": "spice_road:spice_info",

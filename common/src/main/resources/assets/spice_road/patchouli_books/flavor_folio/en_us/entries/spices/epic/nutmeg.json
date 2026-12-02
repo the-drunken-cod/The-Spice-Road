@@ -1,12 +1,12 @@
 {
-    "name": "Raw Nutmeg",
-    "icon": "spice_road:nutmeg",
+    "name": "Nutmeg",
+    "icon": "spice_road:dried_nutmeg",
     "category": "spice_road:spices_epic",
     "pages": [
         {
             "type": "patchouli:text",
-            "title": "Raw Nutmeg",
-            "text": "TODO: write the article for Raw Nutmeg."
+            "title": "Nutmeg",
+            "text": "TODO: write the article for Nutmeg."
         },
         {
             "type": "spice_road:spice_info",

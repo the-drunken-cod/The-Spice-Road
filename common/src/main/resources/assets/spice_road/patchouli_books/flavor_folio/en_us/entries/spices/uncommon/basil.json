@@ -1,12 +1,12 @@
 {
-    "name": "Fresh Basil",
+    "name": "Basil",
     "icon": "spice_road:basil",
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
             "type": "patchouli:text",
-            "title": "Fresh Basil",
-            "text": "TODO: write the article for Fresh Basil."
+            "title": "Basil",
+            "text": "TODO: write the article for Basil."
         },
         {
             "type": "spice_road:spice_info",
