@@ -7,8 +7,9 @@
     - Added more spice mix presets: Berbere, Khmeli Suneli, Poultry, Spicy Furikake, for 16 total.
 - **Changes:**
     - Made some more spices require to be dried on a Drying Rack; allspice, fenugreek.
-    - Edited some textures; coriander, dill, ginger.
+    - Edited some textures; coriander, dill, ginger, saffron.
     - Replaced more placeholder textures; all allspice blocks, ginger cuttings, horseradish.
+    - Flavor Folio and recipe viewer pages now draw better looking arrow, heated status and item slot sprites.
 - **Fixes:**
     - Fixed Soil Analyzer not properly checking for the `spice_road:soil_analyzer_usable_on` tag.
 

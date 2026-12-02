@@ -50,17 +50,17 @@ public final class DryingLayout {
     // #region Heated drying time
 
     /** Top edge of the heated drying time's text. */
-    public static final int HEATED_Y = TIME_Y + 14;
+    public static final int HEATED_Y = TIME_Y + 15;
     /** Left edge of the flame sprite. */
     public static final int FLAME_X = 2;
     /** Top edge of the flame sprite, and of the heated line's tooltip area. */
-    public static final int FLAME_Y = HEATED_Y - 3;
+    public static final int FLAME_Y = HEATED_Y - 4;
     /** Width of the flame sprite. */
     public static final int FLAME_WIDTH = 14;
     /** Height of the flame sprite, and of the heated line's tooltip area. */
     public static final int FLAME_HEIGHT = 14;
     /** Left edge of the heated drying time's text. */
-    public static final int HEATED_TEXT_X = 19;
+    public static final int HEATED_TEXT_X = 20;
 
     private DryingLayout() {
         // noop

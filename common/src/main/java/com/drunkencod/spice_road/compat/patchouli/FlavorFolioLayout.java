@@ -1,5 +1,9 @@
 package com.drunkencod.spice_road.compat.patchouli;
 
+import net.minecraft.resources.ResourceLocation;
+
+import com.drunkencod.spice_road.Constants;
+import com.drunkencod.spice_road.compat.viewer.ViewerLayout;
 import com.drunkencod.spice_road.compat.viewer.layout.DryingLayout;
 import com.drunkencod.spice_road.compat.viewer.layout.SpiceOriginLayout;
 import com.drunkencod.spice_road.compat.viewer.layout.SpiceProfileLayout;
@@ -28,10 +32,12 @@ final class FlavorFolioLayout {
     static final int GAP = 6;
     /** Extra space between the last entry and the footer lines. */
     static final int FOOTER_GAP = 2;
-    /** Color of an item slot's frame, as {@code 0xAARRGGBB}. */
-    static final int SLOT_FRAME_COLOR = 0x66000000;
-    /** Color of an item slot's fill, as {@code 0xAARRGGBB}. */
-    static final int SLOT_FILL_COLOR = 0x22000000;
+    /**
+     * Item slot texture shared by the Flavor Folio's viewer entry pages. Same
+     * size as {@link ViewerLayout#SLOT_SIZE}.
+     */
+    static final ResourceLocation SLOT = ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
+            "textures/gui/flavor_folio/sprites/slot.png");
     /** Color of the footer lines, as {@code 0xRRGGBB}. */
     static final int FOOTER_COLOR = 0x404040;
     /** Color of the message shown where a page's subject can't be found. */

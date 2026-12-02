@@ -183,10 +183,8 @@ public abstract class ViewerEntryPage extends PageWithText {
 
         for (ViewerLayout.Slot slot : layout.slots()) {
             int slotY = entry.y() + slot.y();
-            graphics.fill(slot.x(), slotY, slot.x() + ViewerLayout.SLOT_SIZE, slotY + ViewerLayout.SLOT_SIZE,
-                    FlavorFolioLayout.SLOT_FILL_COLOR);
-            graphics.renderOutline(slot.x(), slotY, ViewerLayout.SLOT_SIZE, ViewerLayout.SLOT_SIZE,
-                    FlavorFolioLayout.SLOT_FRAME_COLOR);
+            graphics.blit(FlavorFolioLayout.SLOT, slot.x(), slotY, 0, 0, ViewerLayout.SLOT_SIZE,
+                    ViewerLayout.SLOT_SIZE, ViewerLayout.SLOT_SIZE, ViewerLayout.SLOT_SIZE);
             ItemStack stack = slot.stacks().get((parent.ticksInBook / 20) % slot.stacks().size());
             int itemX = slot.x() + ViewerLayout.SLOT_ITEM_INSET;
             int itemY = slotY + ViewerLayout.SLOT_ITEM_INSET;
