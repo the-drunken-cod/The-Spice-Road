@@ -62,6 +62,22 @@
         {
             "type": "spice_road:mix_preset",
             "preset": "spice_road:zaatar"
+        },
+        {
+            "type": "spice_road:mix_preset",
+            "preset": "spice_road:berbere"
+        },
+        {
+            "type": "spice_road:mix_preset",
+            "preset": "spice_road:khmeli_suneli"
+        },
+        {
+            "type": "spice_road:mix_preset",
+            "preset": "spice_road:poultry"
+        },
+        {
+            "type": "spice_road:mix_preset",
+            "preset": "spice_road:spicy_furikake"
         }
     ]
 }
