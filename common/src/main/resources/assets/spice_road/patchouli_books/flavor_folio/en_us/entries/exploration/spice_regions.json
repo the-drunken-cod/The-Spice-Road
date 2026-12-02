@@ -22,7 +22,7 @@
         {
             "type": "patchouli:text",
             "title": "Dimensions",
-            "text": "Although The Spice Road only ships with spices in the overworld, the Nether and End are already set up for generating spice regions. Refer to the $(l:technical/developer_guide)developer guide() on how to modify the spice regions in different dimensions."
+            "text": "Although The Spice Road only ships with spices in the overworld, the Nether and End are already set up for generating spice regions. Refer to the $(l:technical/developer_guide)developer guide$() on how to modify the spice regions in different dimensions."
         }
     ]
 }
