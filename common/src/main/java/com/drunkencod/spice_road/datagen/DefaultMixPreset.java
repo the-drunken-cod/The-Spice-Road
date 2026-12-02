@@ -34,7 +34,7 @@ public enum DefaultMixPreset {
             spice(Spice.CORIANDER, 2), spice(Spice.CARDAMOM), spice(Spice.FENNEL), spice(Spice.CARAWAY),
             spice(ProcessedSpice.DRIED_CLOVE)),
     CAJUN("cajun", 3,
-            spice(Spice.HABANERO), spice(Spice.GARLIC), tag("spice/peppercorn"), spice(Spice.THYME)),
+            tag("spice/pepper"), spice(Spice.GARLIC), tag("spice/peppercorn"), spice(Spice.THYME)),
     CURRY("curry", 4,
             spice(Spice.CURRY), spice(Spice.CUMIN), spice(Spice.CORIANDER), spice(Spice.TURMERIC),
             spice(Spice.FENNEL), spice(Spice.FENUGREEK)),
@@ -45,7 +45,7 @@ public enum DefaultMixPreset {
             spice(Spice.THYME), spice(Spice.OREGANO), spice(Spice.ROSEMARY), spice(Spice.PARSLEY),
             spice(Spice.BASIL)),
     MEXICAN("mexican", 7,
-            spice(Spice.OREGANO), spice(Spice.HABANERO), spice(Spice.CUMIN), spice(Spice.CORIANDER)),
+            spice(Spice.OREGANO), tag("spice/pepper"), spice(Spice.CUMIN), spice(Spice.CORIANDER)),
     PERSIAN("persian", 8,
             spice(Spice.SAFFRON), spice(Spice.TURMERIC), tag("spice/cinnamon"), tag("spice/peppercorn"),
             spice(Spice.CARDAMOM)),
@@ -58,7 +58,14 @@ public enum DefaultMixPreset {
     SALAD("salad", 11, spice(Spice.TURMERIC), spice(Spice.PARSLEY), spice(Spice.DILL), spice(Spice.GARLIC)),
     ZAATAR("zaatar", 12,
             spice(Spice.THYME), spice(Spice.SUMAC), spice(Spice.OREGANO), spice(Spice.SESAME),
-            spice(ProcessedSpice.DRIED_CLOVE));
+            spice(ProcessedSpice.DRIED_CLOVE)),
+    BERBERE("berbere", 13, tag("spice/pepper"), tag("spice/peppercorn"), spice(Spice.FENUGREEK), spice(Spice.GINGER),
+            spice(Spice.CARDAMOM), spice(Spice.CORIANDER), spice(Spice.CINNAMON), spice(Spice.CLOVE)),
+    KHMELI_SUNELI("khmeli_suneli", 14, spice(Spice.FENUGREEK), spice(Spice.CORIANDER), tag("spice/peppercorn"),
+            spice(Spice.DILL)),
+    POULTRY("poultry", 16, spice(Spice.SAGE), spice(Spice.THYME), spice(Spice.ROSEMARY), tag("spice/peppercorn")),
+    SPICY_FURIKAKE("spicy_furikake", 15, tag("spice/pepper"), spice(Spice.SESAME), tag("spice/seaweed"),
+            tag("spice/sugar"), spice(Spice.PARSLEY));
 
     /**
      * One proportion of a default preset. Exactly one of {@code spice},
