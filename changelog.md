@@ -17,6 +17,7 @@
 - **Fixes:**
     - Fixed Soil Analyzer not properly checking for the `spice_road:soil_analyzer_usable_on` tag.
     - Fixed Spice Profile widget entries for Allspice and Fenugreek not using the dried variant.
+    - Fixed persisting white outline when clicking the "Restock" button in Spice Racks.
 
 <br>
 

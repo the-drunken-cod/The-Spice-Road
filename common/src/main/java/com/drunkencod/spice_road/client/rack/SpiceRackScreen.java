@@ -103,9 +103,7 @@ public class SpiceRackScreen extends AbstractContainerScreen<SpiceRackMenu> {
     // #region Restock button
 
     /**
-     * A small button that behaves like a vanilla one, with an icon on top: it
-     * gets the white outline when hovered or focused, and is tinted while held
-     * down.
+     * A small button that behaves like a vanilla one, with an icon on top.
      */
     private static final class RestockButton extends Button {
 
@@ -122,6 +120,15 @@ public class SpiceRackScreen extends AbstractContainerScreen<SpiceRackMenu> {
         public void onClick(double mouseX, double mouseY) {
             pressed = true;
             super.onClick(mouseX, mouseY);
+        }
+
+        /**
+         * Only takes focus (and so the white outline) when navigating by keyboard, so
+         * clicking the button with the mouse doesn't leave it outlined.
+         */
+        @Override
+        public void setFocused(boolean focused) {
+            super.setFocused(focused && Minecraft.getInstance().getLastInputType().isKeyboard());
         }
 
         @Override
