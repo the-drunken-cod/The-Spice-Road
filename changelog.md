@@ -13,6 +13,7 @@
     - Flavor Folio and recipe viewer pages now draw better looking arrow, heated status and item slot sprites.
     - Soil Analyzer samples can no longer be cleared by sneak + right-clicking. Put the Soil Analyzer in a crafting grid on its own instead.
         - Added the `spice_road:crafting_clear_soil_samples` recipe type, which works like a shapeless recipe but only matches a Soil Analyzer holding samples, and returns it without them.
+    - Rebalanced Spice Mix trades: Spice Traders' mix offers now lock after at most 5 uses (was up to 16) and the wandering trader's after 3 (was 4), since Spice Mixes now have 4 uses each. Only affects offers rolled from now on, and can be changed via the `uses` of the trade entries.
 - **Fixes:**
     - Fixed Soil Analyzer not properly checking for the `spice_road:soil_analyzer_usable_on` tag.
     - Fixed Spice Profile widget entries for Allspice and Fenugreek not using the dried variant.

@@ -59,6 +59,12 @@ public class SpiceTraderProvider implements DataProvider {
     /** Uses before one of the wandering trader's Spice offers locks. */
     private static final int WANDERING_USES = 4;
 
+    /** Most uses a Spice Mix offer of a Spice Trader has before it locks. */
+    private static final int MIX_USES = 5;
+
+    /** Most uses a Spice Mix offer of the wandering trader has before it locks. */
+    private static final int WANDERING_MIX_USES = 3;
+
     /** Villager XP each of the wandering trader's Spice offers gives. */
     private static final int WANDERING_XP = 1;
 
@@ -174,7 +180,9 @@ public class SpiceTraderProvider implements DataProvider {
     }
 
     private static SpiceTradeEntry wanderingEntry(SpiceTradeSource source) {
-        return new SpiceTradeEntry(1, source, WANDERING_USES, WANDERING_XP);
+        int uses = source instanceof SpiceTradeSource.Presets ? Math.min(WANDERING_USES, WANDERING_MIX_USES)
+                : WANDERING_USES;
+        return new SpiceTradeEntry(1, source, uses, WANDERING_XP);
     }
 
     /** @return A tag file adding the Spice Trader's workstation to a vanilla tag. */
@@ -188,7 +196,9 @@ public class SpiceTraderProvider implements DataProvider {
     }
 
     private static SpiceTradeEntry entry(int slot, int weight, SpiceTradeSource source) {
-        return new SpiceTradeEntry(weight, source, USES_BY_LEVEL[slot], XP_BY_LEVEL[slot]);
+        int uses = source instanceof SpiceTradeSource.Presets ? Math.min(USES_BY_LEVEL[slot], MIX_USES)
+                : USES_BY_LEVEL[slot];
+        return new SpiceTradeEntry(weight, source, uses, XP_BY_LEVEL[slot]);
     }
 
     /**
