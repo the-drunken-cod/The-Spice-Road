@@ -4,19 +4,19 @@
 ⚠️ The client config values for the automatic Soil Analyzer measurement waypoints will be reset to their defaults.  
   
 - **Features:**
-    - Added a spice profile to some vanilla items; Dried Kelp, Sugar.
-        - Added tags to extend Dried Kelp and Sugar ingredient with more alternative items; `spice_road:spice/dried_kelp` and `spice_road:spice/sugar`.
     - Added more spice mix presets: Berbere, Khmeli Suneli, Poultry, Spicy Furikake, for 16 total.
     - Added Wood and Stripped Wood (the six-sided bark variants) for every spice tree. They're crafted from 4 logs like in vanilla, can be crafted into planks and stripped with an axe, dropping the spice just like the logs do.
+    - Added a spice profile to some vanilla items; Dried Kelp, Sugar.
+        - Added tags to extend Dried Kelp and Sugar ingredients with more alternative items; `spice_road:spice/dried_kelp` and `spice_road:spice/sugar`.
 - **Changes:**
     - Made some more spices require to be dried on a Drying Rack; allspice, fenugreek.
     - Edited some textures; coriander, dill, ginger, saffron.
     - Replaced more placeholder textures; all allspice blocks, ginger cuttings, horseradish.
-    - Flavor Folio and recipe viewer pages now draw better looking arrow, heated status and item slot sprites.
-    - Soil Analyzer samples can no longer be cleared by sneak + right-clicking. Put the Soil Analyzer in a crafting grid on its own instead.
-        - Added the `spice_road:crafting_clear_soil_samples` recipe type, which works like a shapeless recipe but only matches a Soil Analyzer holding samples, and returns it without them.
     - Rebalanced Spice Mix trades: Spice Traders' mix offers now lock after at most 5 uses (was up to 16) and the wandering trader's after 3 (was 4), since Spice Mixes now have 4 uses each. Only affects offers rolled from now on, and can be changed via the `uses` of the trade entries.
     - Reworked the Soil Analyzer waypoint settings in the client config (`analysisWaypoints`): FTB Chunks and Xaero's Minimap now each have their own subsection (`ftbChunks`, `xaerosMinimap`) with `createDiscovered`, `createUnknown`, `createNone`, `namePattern` and `enabledOnCreation`, plus one toggle for each map mod (`ftbChunksEnabled`, `xaerosMinimapEnabled`) next to them, so the waypoint name, which results get one and whether it starts visible can differ per map mod. The old shared options and map toggles are gone, so these settings are reset to their defaults.
+    - Soil Analyzer samples can no longer be cleared by sneak + right-clicking. Put the Soil Analyzer in a crafting grid on its own instead.
+        - Added the `spice_road:crafting_clear_soil_samples` recipe type, which works like a shapeless recipe but only matches a Soil Analyzer holding samples, and returns it without them.
+    - Flavor Folio and recipe viewer pages now draw better looking arrow, heated status and item slot sprites.
 - **Fixes:**
     - Fixed Soil Analyzer not properly checking for the `spice_road:soil_analyzer_usable_on` tag.
     - Fixed Spice Profile widget entries for Allspice and Fenugreek not using the dried variant.
