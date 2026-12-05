@@ -66,8 +66,8 @@ public enum DefaultMixPreset {
             spice(ProcessedSpice.DRIED_CLOVE)),
     KHMELI_SUNELI("khmeli_suneli", 14, spice(ProcessedSpice.DRIED_FENUGREEK), spice(Spice.CORIANDER),
             tag("spice/peppercorn"), spice(Spice.DILL)),
-    POULTRY("poultry", 16, spice(Spice.SAGE), spice(Spice.THYME), spice(Spice.ROSEMARY), tag("spice/peppercorn")),
-    SPICY_FURIKAKE("spicy_furikake", 15, tag("spice/pepper"), spice(Spice.SESAME), tag("spice/dried_kelp"),
+    POULTRY("poultry", 15, spice(Spice.SAGE), spice(Spice.THYME), spice(Spice.ROSEMARY), tag("spice/peppercorn")),
+    SPICY_FURIKAKE("spicy_furikake", 16, tag("spice/pepper"), spice(Spice.SESAME), tag("spice/dried_kelp"),
             tag("spice/sugar"), spice(Spice.PARSLEY));
 
     /**
