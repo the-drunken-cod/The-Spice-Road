@@ -14,7 +14,7 @@ The following datapack taglists are created and managed by The Spice Road and ma
 | `spice_road:cutting_tools` | Any item that can cut a ripe spice crop without destroying it when right-clicked on it, at the cost of one durability point. Hand-pick spices (the epic tier) can't be cut, only picked. No harvest requires one. Contains shears, swords and modded knives by default. |
 | `spice_road:spice_plant_seeds` | Contains all spice crop seed items. |
 | `spice_road:spice_tree_leaves` | Contains all spice tree leaves block items. |
-| `spice_road:spice_tree_logs` | Contains all spice tree log block items. |
+| `spice_road:spice_tree_logs` | Contains all spice tree log, stripped log, wood and stripped wood block items. |
 | `spice_road:spice_tree_saplings` | Contains all spice tree sapling block items. |
 | `spice_road:water_containers` | Items that can soak a Dry Psychrometer in the crafting grid, leaving their crafting remainder behind (e.g. the empty bucket). Contains the water bucket and potions by default; potions only count while they are plain water bottles. |
 
@@ -28,7 +28,7 @@ The following datapack taglists are created and managed by The Spice Road and ma
 | `spice_road:pond_shore_replaceable` | Ground a spice pond's shore may paint over, unless the pond sets its own `replaceable` tag. |
 | `spice_road:spice_crops` | Contains all spice crop blocks, both the farmland-grown ones and their worldgen-only wild counterparts. |
 | `spice_road:spice_tree_leaves` | Contains all spice tree leaves blocks. |
-| `spice_road:spice_tree_logs` | Contains all spice tree log blocks. |
+| `spice_road:spice_tree_logs` | Contains all spice tree log, stripped log, wood and stripped wood blocks. |
 | `spice_road:spice_tree_saplings` | Contains all spice tree sapling blocks. |
 | `spice_road:spice_vines` | Contains all spice vine blocks. Added to `minecraft:climbable`, so they can be climbed like vanilla vines. |
 

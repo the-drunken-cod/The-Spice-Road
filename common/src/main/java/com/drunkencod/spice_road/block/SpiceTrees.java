@@ -33,7 +33,7 @@ public final class SpiceTrees {
     }
 
     /**
-     * Makes logs and leaves burn like vanilla ones. Must be called after block
+     * Makes logs, wood and leaves burn like vanilla ones. Must be called after block
      * registration has completed (see {@code SpiceRoad#commonSetup()}).
      */
     public static void registerFlammability() {
@@ -41,6 +41,8 @@ public final class SpiceTrees {
         REGISTERED.values().forEach(tree -> {
             fire.setFlammable(tree.getLog().get(), 5, 5);
             fire.setFlammable(tree.getStrippedLog().get(), 5, 5);
+            fire.setFlammable(tree.getWood().get(), 5, 5);
+            fire.setFlammable(tree.getStrippedWood().get(), 5, 5);
             fire.setFlammable(tree.getLeaves().get(), 30, 60);
         });
     }

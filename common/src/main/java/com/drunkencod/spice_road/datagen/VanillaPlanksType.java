@@ -5,7 +5,7 @@ import net.minecraft.world.item.Items;
 
 /**
  * Every vanilla planks {@link Item}, for Spice Tree logs to datagen a
- * conversion recipe into (see {@link SpiceTreePlanksRecipeProvider}).
+ * conversion recipe into (see {@link SpiceTreeWoodRecipeProvider}).
  */
 public enum VanillaPlanksType {
     OAK(Items.OAK_PLANKS),

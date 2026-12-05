@@ -37,6 +37,8 @@ public class FabricSpiceLootProvider extends FabricBlockLootTableProvider {
         SpiceTrees.getRegistered().values().forEach(tree -> {
             dropSelf(tree.getLog().get());
             dropSelf(tree.getStrippedLog().get());
+            dropSelf(tree.getWood().get());
+            dropSelf(tree.getStrippedWood().get());
             dropSelf(tree.getSapling().get());
             add(tree.getLeaves().get(), SpiceTreeLootTables.withRipeLeavesHarvest(tree,
                     createLeavesDrops(tree.getLeaves().get(), tree.getSapling().get(),

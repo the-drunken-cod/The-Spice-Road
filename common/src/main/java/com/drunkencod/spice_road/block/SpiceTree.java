@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 
 import com.drunkencod.spice_road.Constants;
@@ -32,7 +33,8 @@ import com.drunkencod.spice_road.spice.Spice;
 
 /**
  * One {@link SourceType#TREE} Spice's full set of registered blocks and items:
- * log, stripped log, leaves, sapling, and the raw Spice product.
+ * log, stripped log, wood, stripped wood, leaves, sapling, and the raw Spice
+ * product.
  * <p>
  * Trees are harvested in one of two ways, see {@link HarvestPart}. Either way,
  * the leaves drop saplings via their (datagenned) loot table.
@@ -65,10 +67,14 @@ public final class SpiceTree {
     private final Supplier<Item> productItem;
     private final Supplier<RotatedPillarBlock> log;
     private final Supplier<RotatedPillarBlock> strippedLog;
+    private final Supplier<RotatedPillarBlock> wood;
+    private final Supplier<RotatedPillarBlock> strippedWood;
     private final Supplier<LeavesBlock> leaves;
     private final Supplier<SpiceSaplingBlock> sapling;
     private final Supplier<Item> logItem;
     private final Supplier<Item> strippedLogItem;
+    private final Supplier<Item> woodItem;
+    private final Supplier<Item> strippedWoodItem;
     private final Supplier<Item> leavesItem;
     private final Supplier<Item> saplingItem;
 
@@ -92,6 +98,10 @@ public final class SpiceTree {
                 () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LOG)));
         this.strippedLog = Services.REGISTRY.<RotatedPillarBlock>registerBlock(getStrippedLogId(),
                 () -> new StrippedSpiceLogBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_JUNGLE_LOG), this));
+        this.wood = Services.REGISTRY.registerBlock(getWoodId(),
+                () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_WOOD)));
+        this.strippedWood = Services.REGISTRY.<RotatedPillarBlock>registerBlock(getStrippedWoodId(),
+                () -> new StrippedSpiceLogBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_JUNGLE_WOOD), this));
         this.leaves = Services.REGISTRY.<LeavesBlock>registerBlock(getLeavesId(), () -> getHarvestPart() == HarvestPart.LEAVES
                 ? new FruitingSpiceLeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES), this)
                 : new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.JUNGLE_LEAVES)));
@@ -100,6 +110,8 @@ public final class SpiceTree {
 
         this.logItem = registerBlockItem(getLogId(), log);
         this.strippedLogItem = registerBlockItem(getStrippedLogId(), strippedLog);
+        this.woodItem = registerBlockItem(getWoodId(), wood);
+        this.strippedWoodItem = registerBlockItem(getStrippedWoodId(), strippedWood);
         this.leavesItem = registerBlockItem(getLeavesId(), leaves);
         this.saplingItem = Services.REGISTRY.registerItem(getSaplingId(),
                 () -> new SpiceSaplingItem(sapling.get(), SpiceSaplingItem.defaultProperties(spice)));
@@ -167,6 +179,28 @@ public final class SpiceTree {
     }
 
     /**
+     * @return The wood block: the log with its bark on all six sides, crafted
+     *         from four logs.
+     */
+    public Supplier<RotatedPillarBlock> getWood() {
+        return wood;
+    }
+
+    /** @return The stripped wood block, see {@link StrippedSpiceLogBlock}. */
+    public Supplier<RotatedPillarBlock> getStrippedWood() {
+        return strippedWood;
+    }
+
+    /**
+     * @param state A block state.
+     * @return Whether {@code state} is this tree's log or wood, i.e. the blocks
+     *         that strip into their stripped counterpart.
+     */
+    public boolean isUnstripped(BlockState state) {
+        return state.is(log.get()) || state.is(wood.get());
+    }
+
+    /**
      * @return The leaves block - a {@link FruitingSpiceLeavesBlock} when
      *         {@link #getHarvestPart()} is {@link HarvestPart#LEAVES}, a plain
      *         {@link LeavesBlock} otherwise.
@@ -192,12 +226,13 @@ public final class SpiceTree {
 
     /** @return Every block of this tree, e.g. for loot table datagen. */
     public List<Block> getBlocks() {
-        return List.of(log.get(), strippedLog.get(), leaves.get(), sapling.get());
+        return List.of(log.get(), strippedLog.get(), wood.get(), strippedWood.get(), leaves.get(), sapling.get());
     }
 
     /** @return This tree's block items, in creative tab order. */
     public List<Item> getBlockItems() {
-        return List.of(saplingItem.get(), logItem.get(), strippedLogItem.get(), leavesItem.get());
+        return List.of(saplingItem.get(), logItem.get(), strippedLogItem.get(), woodItem.get(),
+                strippedWoodItem.get(), leavesItem.get());
     }
 
     /** @return The log's registry path, e.g. {@code cinnamon_log}. */
@@ -208,6 +243,16 @@ public final class SpiceTree {
     /** @return The stripped log's registry path, e.g. {@code stripped_cinnamon_log}. */
     public String getStrippedLogId() {
         return "stripped_" + spice.getId() + "_log";
+    }
+
+    /** @return The wood's registry path, e.g. {@code cinnamon_wood}. */
+    public String getWoodId() {
+        return spice.getId() + "_wood";
+    }
+
+    /** @return The stripped wood's registry path, e.g. {@code stripped_cinnamon_wood}. */
+    public String getStrippedWoodId() {
+        return "stripped_" + spice.getId() + "_wood";
     }
 
     /** @return The leaves' registry path, e.g. {@code cinnamon_leaves}. */

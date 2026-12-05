@@ -391,7 +391,7 @@
             - rest% minecraft:empty
     - [x] Remove spice map from all pools except village cartographer, pillager outpost and shipwreck map chest.
 - [x] when psychrometer is too sheltered, the progress bar still shows up and can be completed to 100%, but no reading is produced.
-- [ ] add 6-sided wood variants (regular & stripped) for each spice wood type.
+- [x] add 6-sided wood variants (regular & stripped) for each spice wood type.
 - [ ] remove "sneak to clear readings" functionality in soil analyzer and psychrometer.
 - [ ] spice mix trade stock should max out at 5 for villagers and 3 for wandering traders.
 - [ ] "transfer spices" button's white outline doesn't disappear after clicking.

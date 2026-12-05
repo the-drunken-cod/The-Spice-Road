@@ -28,7 +28,8 @@ import com.drunkencod.spice_road.spice.Spice;
  * registered Spice Plants, Trees and Vines:
  * <ul>
  * <li>The {@link SpiceBlockTags} Spice crop, tree, vine and rack tags, Drying Racks included.</li>
- * <li>{@code c:stripped_logs} and {@code minecraft:overworld_natural_logs}.</li>
+ * <li>{@code c:stripped_logs}, {@code c:stripped_woods} and
+ * {@code minecraft:overworld_natural_logs}.</li>
  * <li>{@code minecraft:flowers}: Spice crops, vines and fruiting leaves, so
  * bees pollinate them.</li>
  * <li>Serene Seasons' {@code <season>_crops}, from each Spice's
@@ -53,7 +54,8 @@ public class SpiceBlockTagProvider extends RawTagProvider<Block> {
         // #region spice_road
         futures.add(save(cachedOutput, SpiceBlockTags.SPICE_CROPS, entries(SpicePlants.getAllBlocks().stream())));
         futures.add(save(cachedOutput, SpiceBlockTags.SPICE_TREE_LOGS, entries(trees.stream()
-                .flatMap(tree -> Stream.of(tree.getLog().get(), tree.getStrippedLog().get())))));
+                .flatMap(tree -> Stream.of(tree.getLog().get(), tree.getStrippedLog().get(), tree.getWood().get(),
+                        tree.getStrippedWood().get())))));
         futures.add(save(cachedOutput, SpiceBlockTags.SPICE_TREE_LEAVES,
                 entries(trees.stream().map(tree -> tree.getLeaves().get()))));
         futures.add(save(cachedOutput, SpiceBlockTags.SPICE_TREE_SAPLINGS,
@@ -68,6 +70,8 @@ public class SpiceBlockTagProvider extends RawTagProvider<Block> {
         // #region vanilla and conventional
         futures.add(save(cachedOutput, ResourceLocation.fromNamespaceAndPath("c", "stripped_logs"),
                 entries(trees.stream().map(tree -> tree.getStrippedLog().get()))));
+        futures.add(save(cachedOutput, ResourceLocation.fromNamespaceAndPath("c", "stripped_woods"),
+                entries(trees.stream().map(tree -> tree.getStrippedWood().get()))));
         futures.add(save(cachedOutput, BlockTags.OVERWORLD_NATURAL_LOGS,
                 entries(trees.stream().map(tree -> tree.getLog().get()))));
         List<TagValue> flowers = new ArrayList<>(List.of(

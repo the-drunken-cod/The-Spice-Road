@@ -18,8 +18,8 @@ import com.drunkencod.spice_road.item.SpiceCompostables;
 /**
  * Datagens NeoForge data maps:
  * <ul>
- * <li>{@code neoforge:strippables}, mapping every Spice Tree log to its
- * stripped variant, which is what axes (and anything else using NeoForge's
+ * <li>{@code neoforge:strippables}, mapping every Spice Tree log and wood to
+ * its stripped variant, which is what axes (and anything else using NeoForge's
  * {@code AXE_STRIP} item ability, e.g. Create's Deployer) use to strip it.
  * Fabric registers the same mapping in code via
  * {@code StrippableBlockRegistry}.</li>
@@ -36,10 +36,12 @@ public class NeoForgeSpiceDataMapProvider extends DataMapProvider {
     @Override
     protected void gather(HolderLookup.Provider provider) {
         Builder<Strippable, Block> strippables = builder(NeoForgeDataMaps.STRIPPABLES);
-        SpiceTrees.getRegistered().values().forEach(tree -> strippables.add(
-                BuiltInRegistries.BLOCK.getKey(tree.getLog().get()),
-                new Strippable(tree.getStrippedLog().get()),
-                false));
+        SpiceTrees.getRegistered().values().forEach(tree -> {
+            strippables.add(BuiltInRegistries.BLOCK.getKey(tree.getLog().get()),
+                    new Strippable(tree.getStrippedLog().get()), false);
+            strippables.add(BuiltInRegistries.BLOCK.getKey(tree.getWood().get()),
+                    new Strippable(tree.getStrippedWood().get()), false);
+        });
 
         Builder<Compostable, Item> compostables = builder(NeoForgeDataMaps.COMPOSTABLES);
         SpiceCompostables.getAll().forEach((item, chance) -> compostables.add(

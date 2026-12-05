@@ -5,6 +5,7 @@
     - Added a spice profile to some vanilla items; Dried Kelp, Sugar.
         - Added tags to extend Dried Kelp and Sugar ingredient with more alternative items; `spice_road:spice/dried_kelp` and `spice_road:spice/sugar`.
     - Added more spice mix presets: Berbere, Khmeli Suneli, Poultry, Spicy Furikake, for 16 total.
+    - Added Wood and Stripped Wood (the six-sided bark variants) for every spice tree. They're crafted from 4 logs like in vanilla, can be crafted into planks and stripped with an axe, dropping the spice just like the logs do.
 - **Changes:**
     - Made some more spices require to be dried on a Drying Rack; allspice, fenugreek.
     - Edited some textures; coriander, dill, ginger, saffron.

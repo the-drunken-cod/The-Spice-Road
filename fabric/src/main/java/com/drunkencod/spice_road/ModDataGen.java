@@ -27,7 +27,7 @@ import com.drunkencod.spice_road.datagen.SpiceBlockTagProvider;
 import com.drunkencod.spice_road.datagen.SpiceItemTagProvider;
 import com.drunkencod.spice_road.datagen.SpiceRoadAdvancements;
 import com.drunkencod.spice_road.datagen.SpiceTreeCompatRecipeProvider;
-import com.drunkencod.spice_road.datagen.SpiceTreePlanksRecipeProvider;
+import com.drunkencod.spice_road.datagen.SpiceTreeWoodRecipeProvider;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -51,7 +51,7 @@ public class ModDataGen implements DataGeneratorEntrypoint {
         pack.addProvider((FabricDataOutput output) -> new SpiceTreeCompatRecipeProvider(output));
         pack.addProvider((FabricDataOutput output) -> new BotanyPotsRecipeProvider(output));
         pack.addProvider((FabricDataOutput output) -> new FlavorFolioRecipeProvider(output));
-        pack.addProvider((FabricDataOutput output) -> new SpiceTreePlanksRecipeProvider(output));
+        pack.addProvider((FabricDataOutput output) -> new SpiceTreeWoodRecipeProvider(output));
         pack.addProvider((FabricDataOutput output) -> new DryingRecipeProvider(output));
         pack.addProvider((FabricDataOutput output) -> new SpiceItemTagProvider(output));
         pack.addProvider((FabricDataOutput output) -> new SpiceBlockTagProvider(output));

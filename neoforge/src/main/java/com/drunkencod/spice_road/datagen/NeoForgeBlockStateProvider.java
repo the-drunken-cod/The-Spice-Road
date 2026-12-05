@@ -143,10 +143,12 @@ public class NeoForgeBlockStateProvider extends BlockStateProvider {
     /**
      * Log/stripped log: vanilla-style axis-rotated columns
      * ({@code block/<spice>/<id>} sides, {@code block/<spice>/<id>_top} ends).
+     * Wood/stripped wood: the same, bark on all sides, see
+     * {@link #spiceWoodBlock}.
      * Leaves: {@code minecraft:block/leaves} with {@code block/<spice>/<id>}
      * (no biome tint), one model per fruiting stage for
      * {@link FruitingSpiceLeavesBlock} ({@code block/<spice>/<id>_stage<n>}
-     * for stages above 0). Sapling: cross model. Log and leaves items use
+     * for stages above 0). Sapling: cross model. Log, wood and leaves items use
      * their block model; the sapling's flat item model is generated through
      * {@code ItemModelHelper}.
      */
@@ -154,6 +156,8 @@ public class NeoForgeBlockStateProvider extends BlockStateProvider {
         Spice spice = tree.getSpice();
         spiceLogBlock(spice, tree.getLog().get(), tree.getLogId());
         spiceLogBlock(spice, tree.getStrippedLog().get(), tree.getStrippedLogId());
+        spiceWoodBlock(spice, tree.getWood().get(), tree.getWoodId(), tree.getLogId());
+        spiceWoodBlock(spice, tree.getStrippedWood().get(), tree.getStrippedWoodId(), tree.getStrippedLogId());
 
         LeavesBlock leaves = tree.getLeaves().get();
         String leavesId = tree.getLeavesId();
@@ -175,7 +179,8 @@ public class NeoForgeBlockStateProvider extends BlockStateProvider {
         simpleBlock(tree.getSapling().get(), models().cross(sapling.toString(), sapling)
                 .renderType("minecraft:cutout"));
 
-        for (String itemId : new String[] { tree.getLogId(), tree.getStrippedLogId(), leavesId })
+        for (String itemId : new String[] { tree.getLogId(), tree.getStrippedLogId(), tree.getWoodId(),
+                tree.getStrippedWoodId(), leavesId })
             itemModels().withExistingParent(itemId, SpiceAssetPaths.block(spice, itemId));
     }
 
@@ -188,6 +193,19 @@ public class NeoForgeBlockStateProvider extends BlockStateProvider {
         ResourceLocation end = SpiceAssetPaths.block(spice, id + "_top");
         axisBlock(log, models().cubeColumn(side.toString(), side, end),
                 models().cubeColumnHorizontal(side + "_horizontal", side, end));
+    }
+
+    /**
+     * Wood/stripped wood: vanilla-style single {@code cube_column} model
+     * ({@code block/<spice>/<id>}) showing the matching log's side texture on
+     * all six faces, rotated per axis.
+     *
+     * @param logId The registry path of the log whose side texture is used.
+     */
+    private void spiceWoodBlock(Spice spice, RotatedPillarBlock wood, String id, String logId) {
+        ResourceLocation side = SpiceAssetPaths.block(spice, logId);
+        ModelFile model = models().cubeColumn(SpiceAssetPaths.block(spice, id).toString(), side, side);
+        axisBlock(wood, model, model);
     }
 
     private ModelFile leavesModel(ResourceLocation path) {

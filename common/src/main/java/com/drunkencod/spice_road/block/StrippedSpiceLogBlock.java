@@ -17,8 +17,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
- * Stripped log of a {@link SpiceTree}. For {@link SpiceTree.HarvestPart#BARK}
- * trees, it drops the tree's Spice whenever it replaces its unstripped log.
+ * Stripped log or stripped wood of a {@link SpiceTree}. For
+ * {@link SpiceTree.HarvestPart#BARK} trees, it drops the tree's Spice whenever
+ * it replaces the matching unstripped log or wood.
  */
 public class StrippedSpiceLogBlock extends RotatedPillarBlock {
 
@@ -28,7 +29,7 @@ public class StrippedSpiceLogBlock extends RotatedPillarBlock {
 
     /**
      * @param properties Block properties.
-     * @param tree       The tree this stripped log belongs to. Only stored, not
+     * @param tree       The tree this stripped log or wood belongs to. Only stored, not
      *                   read during construction.
      */
     public StrippedSpiceLogBlock(BlockBehaviour.Properties properties, SpiceTree tree) {
@@ -48,7 +49,7 @@ public class StrippedSpiceLogBlock extends RotatedPillarBlock {
     }
 
     /**
-     * Drops the tree's Spice when this block replaces its unstripped log,
+     * Drops the tree's Spice when this block replaces its unstripped log or wood,
      * unless a creative-mode player stripped it, or the Spice has a Hand-Pick
      * Requirement and no connected player did. The Spice pops out of the
      * clicked face if the strip came from an item use (axe, Create Deployer,
@@ -60,7 +61,7 @@ public class StrippedSpiceLogBlock extends RotatedPillarBlock {
         super.onPlace(state, level, pos, oldState, movedByPiston);
 
         if (level.isClientSide() || movedByPiston || tree.getHarvestPart() != SpiceTree.HarvestPart.BARK
-                || !oldState.is(tree.getLog().get()))
+                || !tree.isUnstripped(oldState))
             return;
 
         UseOnContext use = ITEM_USE.get();

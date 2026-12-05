@@ -35,7 +35,7 @@ import com.drunkencod.spice_road.datagen.SpiceBlockTagProvider;
 import com.drunkencod.spice_road.datagen.SpiceItemTagProvider;
 import com.drunkencod.spice_road.datagen.SpiceRoadAdvancements;
 import com.drunkencod.spice_road.datagen.SpiceTreeCompatRecipeProvider;
-import com.drunkencod.spice_road.datagen.SpiceTreePlanksRecipeProvider;
+import com.drunkencod.spice_road.datagen.SpiceTreeWoodRecipeProvider;
 import com.drunkencod.spice_road.loot.LootInjections;
 import com.drunkencod.spice_road.mix.MixPresetSync;
 import com.drunkencod.spice_road.platform.Services;
@@ -194,7 +194,7 @@ public class SpiceRoadMod {
                 new ImmersiveEngineeringClocheRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
                 event.includeServer(),
-                new SpiceTreePlanksRecipeProvider(event.getGenerator().getPackOutput()));
+                new SpiceTreeWoodRecipeProvider(event.getGenerator().getPackOutput()));
         event.getGenerator().addProvider(
                 event.includeServer(),
                 new DryingRecipeProvider(event.getGenerator().getPackOutput()));

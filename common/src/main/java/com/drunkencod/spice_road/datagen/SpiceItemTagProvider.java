@@ -39,7 +39,7 @@ import com.drunkencod.spice_road.spice.Tier;
  * and
  * its Processed Spices, which Mix Presets use to take either.</li>
  * <li>{@link SpiceItemTags#SPICE_PLANT_SEEDS} and the Spice Tree log, leaves
- * and sapling tags, plus {@code c:stripped_logs}.</li>
+ * and sapling tags, plus {@code c:stripped_logs} and {@code c:stripped_woods}.</li>
  * <li>{@code c:seeds}, {@code minecraft:chicken_food} and
  * {@code minecraft:parrot_food}, from the Spice Plants' seeds (not their
  * cuttings).</li>
@@ -105,7 +105,8 @@ public class SpiceItemTagProvider extends RawTagProvider<Item> {
                         .filter(plant -> plant.spice().getSourceType() == SourceType.FLOWER_PATCH)
                         .map(plant -> plant.productItem().get()))));
         futures.add(save(cachedOutput, SpiceItemTags.SPICE_TREE_LOGS, entries(SpiceTrees.getRegistered().values()
-                .stream().flatMap(tree -> Stream.of(tree.getLog().get(), tree.getStrippedLog().get()))
+                .stream().flatMap(tree -> Stream.of(tree.getLog().get(), tree.getStrippedLog().get(),
+                        tree.getWood().get(), tree.getStrippedWood().get()))
                 .map(Block::asItem))));
         futures.add(save(cachedOutput, SpiceItemTags.SPICE_TREE_LEAVES, entries(SpiceTrees.getRegistered().values()
                 .stream().map(tree -> tree.getLeaves().get().asItem()))));
@@ -114,6 +115,9 @@ public class SpiceItemTagProvider extends RawTagProvider<Item> {
         futures.add(save(cachedOutput, ResourceLocation.fromNamespaceAndPath("c", "stripped_logs"),
                 entries(SpiceTrees.getRegistered().values().stream()
                         .map(tree -> tree.getStrippedLog().get().asItem()))));
+        futures.add(save(cachedOutput, ResourceLocation.fromNamespaceAndPath("c", "stripped_woods"),
+                entries(SpiceTrees.getRegistered().values().stream()
+                        .map(tree -> tree.getStrippedWood().get().asItem()))));
 
         // #region racks
         futures.add(save(cachedOutput, SpiceItemTags.SPICE_RACKS,

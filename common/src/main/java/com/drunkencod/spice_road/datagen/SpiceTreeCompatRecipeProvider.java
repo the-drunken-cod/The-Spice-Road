@@ -13,6 +13,7 @@ import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.block.SpiceTree;
@@ -20,11 +21,11 @@ import com.drunkencod.spice_road.block.SpiceTrees;
 
 /**
  * Datagens optional mod-compat recipes that strip {@link SpiceTree.HarvestPart#BARK}
- * Spice Tree logs into their stripped log plus the tree's Spice, mirroring what
- * stripping the placed block in-world yields:
+ * Spice Tree logs and wood into their stripped variant plus the tree's Spice,
+ * mirroring what stripping the placed block in-world yields:
  * <ul>
  * <li>Create's Mechanical Saw ({@code create:cutting}). Written to the exact
- * ID of the plain log-to-stripped-log recipe Create generates at runtime for
+ * ID of the plain stripping recipe Create generates at runtime for
  * every {@code *_log}/{@code stripped_*_log} pair, so it replaces that recipe
  * instead of competing with it (Create's runtime pack has the lowest
  * priority).</li>
@@ -52,25 +53,40 @@ public class SpiceTreeCompatRecipeProvider implements DataProvider {
         SpiceTrees.getRegistered().values().stream()
                 .filter(tree -> tree.getHarvestPart() == SpiceTree.HarvestPart.BARK)
                 .forEach(tree -> {
-                    ResourceLocation log = BuiltInRegistries.BLOCK.getKey(tree.getLog().get());
-                    ResourceLocation strippedLog = BuiltInRegistries.BLOCK.getKey(tree.getStrippedLog().get());
                     Item product = tree.getProductItem().get();
-                    int count = 1;
-
-                    ResourceLocation createId = ResourceLocation.fromNamespaceAndPath("create",
-                            "cutting/runtime_generated/compat/" + log.getNamespace() + "/" + log.getPath() + "_to_"
-                                    + strippedLog.getPath());
-                    futures.add(DataProvider.saveStable(cachedOutput, createCuttingRecipe(log, strippedLog, product, count),
-                            recipePathProvider.json(createId)));
-
-                    ResourceLocation farmersDelightId = ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
-                            "compat/farmersdelight/cutting/" + log.getPath());
-                    futures.add(DataProvider.saveStable(cachedOutput,
-                            farmersDelightCuttingRecipe(log, strippedLog, product, count),
-                            recipePathProvider.json(farmersDelightId)));
+                    writeStripRecipes(cachedOutput, futures, tree.getLog().get(), tree.getStrippedLog().get(), product);
+                    writeStripRecipes(cachedOutput, futures, tree.getWood().get(), tree.getStrippedWood().get(),
+                            product);
                 });
 
         return CompletableFuture.allOf(futures.toArray(CompletableFuture[]::new));
+    }
+
+    /**
+     * Writes the Create and Farmer's Delight recipes stripping one unstripped
+     * block into its stripped counterpart plus the tree's Spice.
+     *
+     * @param unstripped The log or wood block.
+     * @param stripped   The stripped log or stripped wood block.
+     * @param product    The Spice dropped alongside.
+     */
+    private void writeStripRecipes(CachedOutput cachedOutput, List<CompletableFuture<?>> futures, Block unstripped,
+            Block stripped, Item product) {
+        ResourceLocation log = BuiltInRegistries.BLOCK.getKey(unstripped);
+        ResourceLocation strippedLog = BuiltInRegistries.BLOCK.getKey(stripped);
+        int count = 1;
+
+        ResourceLocation createId = ResourceLocation.fromNamespaceAndPath("create",
+                "cutting/runtime_generated/compat/" + log.getNamespace() + "/" + log.getPath() + "_to_"
+                        + strippedLog.getPath());
+        futures.add(DataProvider.saveStable(cachedOutput, createCuttingRecipe(log, strippedLog, product, count),
+                recipePathProvider.json(createId)));
+
+        ResourceLocation farmersDelightId = ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
+                "compat/farmersdelight/cutting/" + log.getPath());
+        futures.add(DataProvider.saveStable(cachedOutput,
+                farmersDelightCuttingRecipe(log, strippedLog, product, count),
+                recipePathProvider.json(farmersDelightId)));
     }
 
     private static JsonObject createCuttingRecipe(ResourceLocation log, ResourceLocation strippedLog, Item product,

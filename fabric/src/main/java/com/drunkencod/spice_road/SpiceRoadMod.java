@@ -96,9 +96,10 @@ public class SpiceRoadMod implements ModInitializer {
                 ServerTickEvents.END_SERVER_TICK.register(DiscoveredSpiceTracker::onServerTick);
 
                 // NeoForge gets this mapping from the datagenned neoforge:strippables data map.
-                SpiceTrees.getRegistered().values().forEach(
-                                tree -> StrippableBlockRegistry.register(tree.getLog().get(),
-                                                tree.getStrippedLog().get()));
+                SpiceTrees.getRegistered().values().forEach(tree -> {
+                        StrippableBlockRegistry.register(tree.getLog().get(), tree.getStrippedLog().get());
+                        StrippableBlockRegistry.register(tree.getWood().get(), tree.getStrippedWood().get());
+                });
 
                 // NeoForge gets these from the datagenned neoforge:compostables data map.
                 SpiceCompostables.getAll().forEach(CompostingChanceRegistry.INSTANCE::add);

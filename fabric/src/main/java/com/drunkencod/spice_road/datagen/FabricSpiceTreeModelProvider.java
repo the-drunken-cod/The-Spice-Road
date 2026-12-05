@@ -34,7 +34,7 @@ import com.drunkencod.spice_road.block.SpiceTrees;
 import com.drunkencod.spice_road.spice.Spice;
 
 /**
- * Datagens blockstates, block models, and log/leaves item models for every
+ * Datagens blockstates, block models, and log/wood/leaves item models for every
  * registered Spice Tree (see {@link SpiceTrees}), matching
  * {@code NeoForgeBlockStateProvider}'s output. Implemented as a standalone
  * {@link DataProvider} for the same reason as
@@ -63,6 +63,14 @@ public class FabricSpiceTreeModelProvider implements DataProvider {
                 saveBlockState(cachedOutput, futures, log, createLog(spice, log, modelOutput));
                 saveBlockItemModel(spice, log, modelOutput);
             }
+
+            Block wood = tree.getWood().get();
+            saveBlockState(cachedOutput, futures, wood, createWood(spice, wood, tree.getLogId(), modelOutput));
+            saveBlockItemModel(spice, wood, modelOutput);
+            Block strippedWood = tree.getStrippedWood().get();
+            saveBlockState(cachedOutput, futures, strippedWood,
+                    createWood(spice, strippedWood, tree.getStrippedLogId(), modelOutput));
+            saveBlockItemModel(spice, strippedWood, modelOutput);
 
             LeavesBlock leaves = tree.getLeaves().get();
             saveBlockState(cachedOutput, futures, leaves, createLeaves(spice, leaves, modelOutput));
@@ -94,6 +102,27 @@ public class FabricSpiceTreeModelProvider implements DataProvider {
                 .select(Direction.Axis.Z, Variant.variant().with(VariantProperties.MODEL, horizontal)
                         .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90))
                 .select(Direction.Axis.X, Variant.variant().with(VariantProperties.MODEL, horizontal)
+                        .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90)
+                        .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90)));
+    }
+
+    /**
+     * Mirrors vanilla's wood blockstate: one {@code cube_column} model showing
+     * the matching log's side texture on all six faces, rotated per axis.
+     *
+     * @param logId The registry path of the log whose side texture is used.
+     */
+    private static BlockStateGenerator createWood(Spice spice, Block wood, String logId,
+            BiConsumer<ResourceLocation, Supplier<JsonElement>> modelOutput) {
+        ResourceLocation side = SpiceAssetPaths.block(spice, logId);
+        ResourceLocation model = ModelTemplates.CUBE_COLUMN.create(SpiceAssetPaths.block(spice, idOf(wood)),
+                TextureMapping.column(side, side), modelOutput);
+
+        return MultiVariantGenerator.multiVariant(wood).with(PropertyDispatch.property(BlockStateProperties.AXIS)
+                .select(Direction.Axis.Y, Variant.variant().with(VariantProperties.MODEL, model))
+                .select(Direction.Axis.Z, Variant.variant().with(VariantProperties.MODEL, model)
+                        .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.Axis.X, Variant.variant().with(VariantProperties.MODEL, model)
                         .with(VariantProperties.X_ROT, VariantProperties.Rotation.R90)
                         .with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90)));
     }
