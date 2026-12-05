@@ -394,9 +394,9 @@
 - [x] add 6-sided wood variants (regular & stripped) for each spice wood type.
 - [x] remove "sneak to clear readings" functionality in soil analyzer and psychrometer.
 - [x] spice mix trade stock should max out at 5 for villagers and 3 for wandering traders.
-- [ ] "transfer spices" button's white outline doesn't disappear after clicking.
+- [x] "transfer spices" button's white outline doesn't disappear after clicking.
 - [ ] make animated soaked psychrometer texture; 5 duplicate frames droplet accumulating, 3 frames droplet falling, 25 duplicate frames pause.
-- [ ] separate soil analyzer waypoints config category into new sub-categories, rework toggles to allow per-map-mod toggling:
+- [x] separate soil analyzer waypoints config category into new sub-categories, rework toggles to allow per-map-mod toggling:
     - FTB Chunks Enabled
     - FTB Chunks Config:
         - Waypoint for Discovered Spices
@@ -406,7 +406,6 @@
         - Show New Waypoints
     - Xaero's Minimap Enabled
     - Xaero's Minimap Config:
-        - Enabled/Disabled
         - Waypoint for Discovered Spices
         - Waypoint for Unknown Spices
         - Waypoint for Spiceless Regions

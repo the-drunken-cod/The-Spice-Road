@@ -777,27 +777,30 @@ public interface IConfigHelper {
     /**
      * Client-side.
      *
+     * @param map     A supported map mod.
      * @param outcome What a finished Soil Analyzer analysis told the player.
-     * @return Whether that result leaves an Analysis Waypoint.
+     * @return Whether that result leaves an Analysis Waypoint in the map mod.
      */
-    boolean isAnalysisWaypointCreated(SoilAnalysis.Outcome outcome);
+    boolean isAnalysisWaypointCreated(MapMod map, SoilAnalysis.Outcome outcome);
 
     /**
      * Client-side.
      *
-     * @return The name pattern of Analysis Waypoints, where {@code %s} stands
-     *         for the Spice's name, "Unknown" or "None". May be blank if
-     *         hand-edited.
+     * @param map A supported map mod.
+     * @return The name pattern of Analysis Waypoints in the map mod, where
+     *         {@code %s} stands for the Spice's name, "Unknown" or "None". May be
+     *         blank if hand-edited.
      */
-    String getAnalysisWaypointNamePattern();
+    String getAnalysisWaypointNamePattern(MapMod map);
 
     /**
      * Client-side.
      *
+     * @param map A supported map mod.
      * @return Whether a new Analysis Waypoint is shown right away rather than
-     *         hidden.
+     *         hidden in the map mod.
      */
-    boolean isAnalysisWaypointEnabledOnCreation();
+    boolean isAnalysisWaypointEnabledOnCreation(MapMod map);
 
     /**
      * Client-side.

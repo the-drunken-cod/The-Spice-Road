@@ -22,7 +22,8 @@ import com.drunkencod.spice_road.spice.Spice;
 
 /**
  * Client-side: turns a finished Soil Analyzer analysis into an Analysis
- * Waypoint in every installed and enabled {@link MapMod}.
+ * Waypoint in every installed and enabled {@link MapMod}, as that map mod's
+ * config says.
  * <p>
  * The map mods have no stable API (Xaero's Minimap has none at all), so each
  * is reached through one {@link MapWaypointBackend} that is only loaded when
@@ -58,15 +59,16 @@ public final class AnalysisWaypoints {
         // A name this client can't show is as good as no name
         if (outcome == SoilAnalysis.Outcome.NAMED && item == null)
             outcome = SoilAnalysis.Outcome.UNKNOWN;
-        if (!Services.CONFIG.isAnalysisWaypointCreated(outcome))
-            return;
-
-        AnalysisWaypoint waypoint = AnalysisWaypoint.of(outcome, spice == null ? null : spice.getTier(),
-                payload.pos(), label(outcome, item), Services.CONFIG.getAnalysisWaypointNamePattern(),
-                Services.CONFIG.isAnalysisWaypointEnabledOnCreation());
+        String label = label(outcome, item);
         for (MapMod map : MapMod.values()) {
-            if (map.isEnabled() && map.isLoaded() && !FAILED.contains(map))
-                addTo(map, payload, waypoint);
+            if (!map.isEnabled() || !map.isLoaded() || FAILED.contains(map)
+                    || !Services.CONFIG.isAnalysisWaypointCreated(map, outcome))
+                continue;
+            // The name and visibility are per map mod, so each gets a waypoint of its own
+            AnalysisWaypoint waypoint = AnalysisWaypoint.of(outcome, spice == null ? null : spice.getTier(),
+                    payload.pos(), label, Services.CONFIG.getAnalysisWaypointNamePattern(map),
+                    Services.CONFIG.isAnalysisWaypointEnabledOnCreation(map));
+            addTo(map, payload, waypoint);
         }
     }
 

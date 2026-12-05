@@ -594,8 +594,8 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
-    public boolean isAnalysisWaypointCreated(SoilAnalysis.Outcome outcome) {
-        ClientConfigData.AnalysisWaypoints waypoints = client().analysisWaypoints;
+    public boolean isAnalysisWaypointCreated(MapMod map, SoilAnalysis.Outcome outcome) {
+        ClientConfigData.MapWaypoints waypoints = client().analysisWaypoints.of(map);
         return switch (outcome) {
             case NAMED -> waypoints.createDiscovered;
             case UNKNOWN -> waypoints.createUnknown;
@@ -604,22 +604,18 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
-    public String getAnalysisWaypointNamePattern() {
-        return client().analysisWaypoints.namePattern;
+    public String getAnalysisWaypointNamePattern(MapMod map) {
+        return client().analysisWaypoints.of(map).namePattern;
     }
 
     @Override
-    public boolean isAnalysisWaypointEnabledOnCreation() {
-        return client().analysisWaypoints.enabledOnCreation;
+    public boolean isAnalysisWaypointEnabledOnCreation(MapMod map) {
+        return client().analysisWaypoints.of(map).enabledOnCreation;
     }
 
     @Override
     public boolean isAnalysisWaypointMapEnabled(MapMod map) {
-        ClientConfigData.AnalysisWaypoints waypoints = client().analysisWaypoints;
-        return switch (map) {
-            case XAEROS_MINIMAP -> waypoints.xaerosMinimap;
-            case FTB_CHUNKS -> waypoints.ftbChunks;
-        };
+        return client().analysisWaypoints.isEnabled(map);
     }
 
     // #region Clamping
@@ -1104,24 +1100,70 @@ public class FabricConfigHelper implements IConfigHelper {
 
         /**
          * Which map mods get a waypoint from a finished Soil Analyzer analysis, and
-         * what it looks like.
+         * what it looks like, one subsection per map mod.
          */
         public static class AnalysisWaypoints {
             @ConfigEntry.Gui.Tooltip
-            public boolean createDiscovered = ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_NAMED.getDefault();
-            @ConfigEntry.Gui.Tooltip
-            public boolean createUnknown = ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_UNKNOWN.getDefault();
-            @ConfigEntry.Gui.Tooltip
-            public boolean createNone = ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_NONE.getDefault();
-            @ConfigEntry.Gui.Tooltip
-            public String namePattern = ConfigSchema.ANALYSIS_WAYPOINTS_NAME_PATTERN.getDefault();
-            @ConfigEntry.Gui.Tooltip
-            public boolean enabledOnCreation = ConfigSchema.ANALYSIS_WAYPOINTS_ENABLED_ON_CREATION.getDefault();
-            @ConfigEntry.Gui.Tooltip
-            public boolean xaerosMinimap = ConfigSchema.ANALYSIS_WAYPOINT_MAPS.get(MapMod.XAEROS_MINIMAP)
+            public boolean ftbChunksEnabled = ConfigSchema.ANALYSIS_WAYPOINT_OPTIONS.get(MapMod.FTB_CHUNKS).enabled()
                     .getDefault();
             @ConfigEntry.Gui.Tooltip
-            public boolean ftbChunks = ConfigSchema.ANALYSIS_WAYPOINT_MAPS.get(MapMod.FTB_CHUNKS).getDefault();
+            public boolean xaerosMinimapEnabled = ConfigSchema.ANALYSIS_WAYPOINT_OPTIONS.get(MapMod.XAEROS_MINIMAP)
+                    .enabled().getDefault();
+            @ConfigEntry.Gui.CollapsibleObject
+            public MapWaypoints ftbChunks = MapWaypoints.of(MapMod.FTB_CHUNKS);
+            @ConfigEntry.Gui.CollapsibleObject
+            public MapWaypoints xaerosMinimap = MapWaypoints.of(MapMod.XAEROS_MINIMAP);
+
+            /**
+             * @param map A supported map mod.
+             * @return That map mod's subsection.
+             */
+            MapWaypoints of(MapMod map) {
+                return switch (map) {
+                    case XAEROS_MINIMAP -> xaerosMinimap;
+                    case FTB_CHUNKS -> ftbChunks;
+                };
+            }
+
+            /**
+             * @param map A supported map mod.
+             * @return Whether waypoints are created in it.
+             */
+            boolean isEnabled(MapMod map) {
+                return switch (map) {
+                    case XAEROS_MINIMAP -> xaerosMinimapEnabled;
+                    case FTB_CHUNKS -> ftbChunksEnabled;
+                };
+            }
+        }
+
+        /** The Analysis Waypoint options of one map mod, apart from its toggle. */
+        public static class MapWaypoints {
+            @ConfigEntry.Gui.Tooltip
+            public boolean createDiscovered;
+            @ConfigEntry.Gui.Tooltip
+            public boolean createUnknown;
+            @ConfigEntry.Gui.Tooltip
+            public boolean createNone;
+            @ConfigEntry.Gui.Tooltip
+            public String namePattern;
+            @ConfigEntry.Gui.Tooltip
+            public boolean enabledOnCreation;
+
+            /**
+             * @param map A supported map mod.
+             * @return A value object holding that map mod's defaults.
+             */
+            static MapWaypoints of(MapMod map) {
+                ConfigSchema.AnalysisWaypointOptions options = ConfigSchema.ANALYSIS_WAYPOINT_OPTIONS.get(map);
+                MapWaypoints values = new MapWaypoints();
+                values.createDiscovered = options.createDiscovered().getDefault();
+                values.createUnknown = options.createUnknown().getDefault();
+                values.createNone = options.createNone().getDefault();
+                values.namePattern = options.namePattern().getDefault();
+                values.enabledOnCreation = options.enabledOnCreation().getDefault();
+                return values;
+            }
         }
 
         /** Drying Rack effects. */

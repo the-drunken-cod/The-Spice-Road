@@ -105,7 +105,7 @@ public final class ConfigSchema {
     public static final ConfigSection RECIPE_VIEWER = ConfigSection.root(ConfigFile.CLIENT, "recipeViewer");
     /**
      * Which map mods get a waypoint from a finished Soil Analyzer analysis, and
-     * what it looks like.
+     * what it looks like. Holds one subsection per map mod.
      */
     public static final ConfigSection ANALYSIS_WAYPOINTS = ConfigSection.root(ConfigFile.CLIENT,
             "analysisWaypoints");
@@ -667,37 +667,34 @@ public final class ConfigSchema {
 
     // #region Analysis Waypoints
 
-    /** Whether an analysis that names its Spice leaves a waypoint. */
-    public static final ConfigOption<Boolean> ANALYSIS_WAYPOINTS_CREATE_NAMED = add(
-            ConfigOption.ofBoolean(ANALYSIS_WAYPOINTS, "createDiscovered", true));
-
     /**
-     * Whether an analysis that finds a Spice the player can't identify leaves a
-     * waypoint.
+     * The options of one {@link MapMod}'s Analysis Waypoints. All but the toggle
+     * live in a section of their own named after the map mod's config key; the
+     * toggle sits one level up, next to the sections.
+     *
+     * @param section           The map mod's section.
+     * @param enabled           Whether waypoints are created in the map mod at
+     *                          all. Keyed by the map mod's config key followed by
+     *                          {@code Enabled}.
+     * @param createDiscovered  Whether an analysis that names its Spice leaves a
+     *                          waypoint.
+     * @param createUnknown     Whether an analysis that finds a Spice the player
+     *                          can't identify leaves a waypoint.
+     * @param createNone        Whether an analysis that finds no Spice leaves a
+     *                          waypoint.
+     * @param namePattern       The name of a waypoint, where {@code %s} stands for
+     *                          the Spice's name, "Unknown" or "None".
+     * @param enabledOnCreation Whether a new waypoint is shown right away rather
+     *                          than hidden.
      */
-    public static final ConfigOption<Boolean> ANALYSIS_WAYPOINTS_CREATE_UNKNOWN = add(
-            ConfigOption.ofBoolean(ANALYSIS_WAYPOINTS, "createUnknown", true));
+    public record AnalysisWaypointOptions(ConfigSection section, ConfigOption<Boolean> enabled,
+            ConfigOption<Boolean> createDiscovered, ConfigOption<Boolean> createUnknown,
+            ConfigOption<Boolean> createNone, ConfigOption<String> namePattern,
+            ConfigOption<Boolean> enabledOnCreation) {
+    }
 
-    /** Whether an analysis that finds no Spice leaves a waypoint. */
-    public static final ConfigOption<Boolean> ANALYSIS_WAYPOINTS_CREATE_NONE = add(
-            ConfigOption.ofBoolean(ANALYSIS_WAYPOINTS, "createNone", false));
-
-    /**
-     * The name of an Analysis Waypoint, where {@code %s} stands for the Spice's
-     * name, "Unknown" or "None".
-     */
-    public static final ConfigOption<String> ANALYSIS_WAYPOINTS_NAME_PATTERN = add(
-            ConfigOption.ofString(ANALYSIS_WAYPOINTS, "namePattern", AnalysisWaypoint.DEFAULT_NAME_PATTERN));
-
-    /** Whether a new Analysis Waypoint is shown right away rather than hidden. */
-    public static final ConfigOption<Boolean> ANALYSIS_WAYPOINTS_ENABLED_ON_CREATION = add(
-            ConfigOption.ofBoolean(ANALYSIS_WAYPOINTS, "enabledOnCreation", true));
-
-    /**
-     * Whether Analysis Waypoints are created in each {@link MapMod}, keyed by its
-     * config key.
-     */
-    public static final Map<MapMod, ConfigOption<Boolean>> ANALYSIS_WAYPOINT_MAPS = analysisWaypointMapToggles();
+    /** The Analysis Waypoint options of each {@link MapMod}. */
+    public static final Map<MapMod, AnalysisWaypointOptions> ANALYSIS_WAYPOINT_OPTIONS = analysisWaypointOptions();
 
     private ConfigSchema() {
     }
@@ -777,10 +774,24 @@ public final class ConfigSchema {
         return Collections.unmodifiableMap(byMod);
     }
 
-    private static Map<MapMod, ConfigOption<Boolean>> analysisWaypointMapToggles() {
-        Map<MapMod, ConfigOption<Boolean>> byMap = new EnumMap<>(MapMod.class);
-        for (MapMod map : MapMod.values())
-            byMap.put(map, add(ConfigOption.ofBoolean(ANALYSIS_WAYPOINTS, map.getConfigKey(), true)));
+    /**
+     * Declares a section of Analysis Waypoint options per {@link MapMod}, keyed by
+     * its config key.
+     *
+     * @return The declared options, by map mod.
+     */
+    private static Map<MapMod, AnalysisWaypointOptions> analysisWaypointOptions() {
+        Map<MapMod, AnalysisWaypointOptions> byMap = new EnumMap<>(MapMod.class);
+        for (MapMod map : MapMod.values()) {
+            ConfigSection section = ANALYSIS_WAYPOINTS.child(map.getConfigKey());
+            byMap.put(map, new AnalysisWaypointOptions(section,
+                    add(ConfigOption.ofBoolean(ANALYSIS_WAYPOINTS, map.getConfigKey() + "Enabled", true)),
+                    add(ConfigOption.ofBoolean(section, "createDiscovered", true)),
+                    add(ConfigOption.ofBoolean(section, "createUnknown", true)),
+                    add(ConfigOption.ofBoolean(section, "createNone", false)),
+                    add(ConfigOption.ofString(section, "namePattern", AnalysisWaypoint.DEFAULT_NAME_PATTERN)),
+                    add(ConfigOption.ofBoolean(section, "enabledOnCreation", true))));
+        }
         return Collections.unmodifiableMap(byMap);
     }
 

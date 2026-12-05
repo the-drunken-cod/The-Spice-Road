@@ -3,18 +3,18 @@ package com.drunkencod.spice_road.compat.map;
 import com.drunkencod.spice_road.platform.Services;
 
 /**
- * A map mod that Analysis Waypoints can be created in. Each can be switched off
- * in the client config.
+ * A map mod that Analysis Waypoints can be created in. Each has a section of
+ * its own in the client config, where it can be switched off and customized.
  * <p>
  * Safe to load without any map mod installed, since the config schema
  * references it.
  */
 public enum MapMod {
 
-    /** Xaero's Minimap. */
-    XAEROS_MINIMAP("xaerominimap", "xaerosMinimap"),
     /** FTB Chunks. */
-    FTB_CHUNKS("ftbchunks", "ftbChunks");
+    FTB_CHUNKS("ftbchunks", "ftbChunks"),
+    /** Xaero's Minimap. */
+    XAEROS_MINIMAP("xaerominimap", "xaerosMinimap");
 
     private final String modId;
     private final String configKey;
@@ -29,7 +29,7 @@ public enum MapMod {
         return modId;
     }
 
-    /** @return The key of the mod's config toggle within its section. */
+    /** @return The key of the mod's section within the waypoint config section. */
     public String getConfigKey() {
         return configKey;
     }

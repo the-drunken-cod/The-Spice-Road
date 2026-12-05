@@ -651,26 +651,27 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     }
 
     @Override
-    public boolean isAnalysisWaypointCreated(SoilAnalysis.Outcome outcome) {
+    public boolean isAnalysisWaypointCreated(MapMod map, SoilAnalysis.Outcome outcome) {
+        ConfigSchema.AnalysisWaypointOptions options = ConfigSchema.ANALYSIS_WAYPOINT_OPTIONS.get(map);
         return switch (outcome) {
-            case NAMED -> value(ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_NAMED);
-            case UNKNOWN -> value(ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_UNKNOWN);
-            case NONE -> value(ConfigSchema.ANALYSIS_WAYPOINTS_CREATE_NONE);
+            case NAMED -> value(options.createDiscovered());
+            case UNKNOWN -> value(options.createUnknown());
+            case NONE -> value(options.createNone());
         };
     }
 
     @Override
-    public String getAnalysisWaypointNamePattern() {
-        return value(ConfigSchema.ANALYSIS_WAYPOINTS_NAME_PATTERN);
+    public String getAnalysisWaypointNamePattern(MapMod map) {
+        return value(ConfigSchema.ANALYSIS_WAYPOINT_OPTIONS.get(map).namePattern());
     }
 
     @Override
-    public boolean isAnalysisWaypointEnabledOnCreation() {
-        return value(ConfigSchema.ANALYSIS_WAYPOINTS_ENABLED_ON_CREATION);
+    public boolean isAnalysisWaypointEnabledOnCreation(MapMod map) {
+        return value(ConfigSchema.ANALYSIS_WAYPOINT_OPTIONS.get(map).enabledOnCreation());
     }
 
     @Override
     public boolean isAnalysisWaypointMapEnabled(MapMod map) {
-        return value(ConfigSchema.ANALYSIS_WAYPOINT_MAPS.get(map));
+        return value(ConfigSchema.ANALYSIS_WAYPOINT_OPTIONS.get(map).enabled());
     }
 }
