@@ -391,6 +391,27 @@
             - rest% minecraft:empty
     - [x] Remove spice map from all pools except village cartographer, pillager outpost and shipwreck map chest.
 - [x] when psychrometer is too sheltered, the progress bar still shows up and can be completed to 100%, but no reading is produced.
+- [ ] add 6-sided wood variants (regular & stripped) for each spice wood type.
+- [ ] remove "sneak to clear readings" functionality in soil analyzer and psychrometer.
+- [ ] spice mix trade stock should max out at 5 for villagers and 3 for wandering traders.
+- [ ] "transfer spices" button's white outline doesn't disappear after clicking.
+- [ ] make animated soaked psychrometer texture; 5 duplicate frames droplet accumulating, 3 frames droplet falling, 25 duplicate frames pause.
+- [ ] separate soil analyzer waypoints config category into new sub-categories, rework toggles to allow per-map-mod toggling:
+    - FTB Chunks Enabled
+    - FTB Chunks Config:
+        - Waypoint for Discovered Spices
+        - Waypoint for Unknown Spices
+        - Waypoint for Spiceless Regions
+        - Waypoint Name
+        - Show New Waypoints
+    - Xaero's Minimap Enabled
+    - Xaero's Minimap Config:
+        - Enabled/Disabled
+        - Waypoint for Discovered Spices
+        - Waypoint for Unknown Spices
+        - Waypoint for Spiceless Regions
+        - Waypoint Name
+        - Show New Waypoints
 
 ### Down the line
 - [ ] Add WTHIT / Jade support for blockentities:
@@ -404,8 +425,6 @@
         - Progressive sound effects for saturation modifier, regular run and flawless run.
     - [ ] Board movement sounds
     - [ ] Cell lock-in sounds (mine, boon, bane)
-- [ ] Auto-scale spice profile axis scale to -1..1, then -10..10 depending on whether abs(largest_value) > 1.0, then -20..20 when >10, and so on.
-    - [ ] Show a centered header above the tooltip, something like `<gray>Spice Profile <lgray>(/<max_range>)<reset>`
 - [ ] Random Effects
     - [ ] Soap Coriander/Cilantro Gene
         - 15% chance (configurable) for a player to have it; UUID based so it is attached to the player account.
