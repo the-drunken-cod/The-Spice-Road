@@ -15,6 +15,7 @@
         - Added the `spice_road:crafting_clear_soil_samples` recipe type, which works like a shapeless recipe but only matches a Soil Analyzer holding samples, and returns it without them.
 - **Fixes:**
     - Fixed Soil Analyzer not properly checking for the `spice_road:soil_analyzer_usable_on` tag.
+    - Fixed Spice Profile widget entries for Allspice and Fenugreek not using the dried variant.
 
 <br>
 
