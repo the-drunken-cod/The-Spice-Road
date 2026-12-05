@@ -1,5 +1,9 @@
 # `0.1.0`
 
+## `0.1.0-alpha.14`
+
+<br>
+
 ## `0.1.0-alpha.13`
 ⚠️ The client config values for the automatic Soil Analyzer measurement waypoints will be reset to their defaults.  
   
