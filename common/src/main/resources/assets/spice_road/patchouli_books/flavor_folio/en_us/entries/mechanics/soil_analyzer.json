@@ -17,6 +17,12 @@
             "text": "Chemistry on a Stick."
         },
         {
+            "type": "patchouli:crafting",
+            "recipe": "spice_road:crafting/clear_soil_analyzer",
+            "title": "Clearing Samples",
+            "text": "Samples taken so far can be discarded by putting the Soil Analyzer into a crafting grid on its own."
+        },
+        {
             "type": "patchouli:text",
             "title": "Automatic Waypoints",
             "text": "Should $(l:https://modrinth.com/mod/xaeros-minimap)Xaero's Minimap$() or $(l:https://www.curseforge.com/minecraft/mc-mods/ftb-chunks-forge)FTB Chunks$() be installed, the Soil Analyzer will be able to automatically create waypoints for any discovered and undiscovered $(l:exploration/spice_regions)spice regions.$() To customize the exact behavior like the waypoint name format, you can edit your $(l:technical/mod_configuration)client configuration.$()"

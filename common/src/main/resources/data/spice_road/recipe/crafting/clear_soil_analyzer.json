@@ -1,0 +1,25 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "spice_road:feature_enabled",
+            "feature": "soil_analyzer"
+        }
+    ],
+    "fabric:load_conditions": [
+        {
+            "condition": "spice_road:feature_enabled",
+            "feature": "soil_analyzer"
+        }
+    ],
+    "type": "spice_road:crafting_clear_soil_samples",
+    "category": "misc",
+    "ingredients": [
+        {
+            "item": "spice_road:soil_analyzer"
+        }
+    ],
+    "result": {
+        "id": "spice_road:soil_analyzer",
+        "count": 1
+    }
+}

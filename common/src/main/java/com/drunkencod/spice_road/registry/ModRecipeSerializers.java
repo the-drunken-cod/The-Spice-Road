@@ -10,6 +10,7 @@ import com.drunkencod.spice_road.mix.SpiceMixRecipe;
 import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.psychrometer.PsychrometerSoakRecipe;
 import com.drunkencod.spice_road.rack.WoodRackRecipe;
+import com.drunkencod.spice_road.soil.SoilSamplesClearRecipe;
 
 /**
  * Custom {@link RecipeSerializer}s, via {@link Services#REGISTRY}.
@@ -45,6 +46,14 @@ public final class ModRecipeSerializers {
      */
     public static final Supplier<RecipeSerializer<PsychrometerSoakRecipe>> PSYCHROMETER_SOAK = Services.REGISTRY
             .registerRecipeSerializer("crafting_soak_psychrometer", PsychrometerSoakRecipe.Serializer::new);
+
+    /**
+     * Clearing the samples of a Soil Analyzer - see
+     * {@link SoilSamplesClearRecipe}. Serializer ID
+     * {@code spice_road:crafting_clear_soil_samples}.
+     */
+    public static final Supplier<RecipeSerializer<SoilSamplesClearRecipe>> SOIL_SAMPLES_CLEAR = Services.REGISTRY
+            .registerRecipeSerializer("crafting_clear_soil_samples", SoilSamplesClearRecipe.Serializer::new);
 
     private ModRecipeSerializers() {
     }

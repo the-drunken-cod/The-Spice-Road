@@ -21,9 +21,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
-import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -58,8 +56,8 @@ import com.drunkencod.spice_road.stats.ModStats;
  * <p>
  * The same {@link #check} runs on both sides so the client only starts the use
  * animation when the server will accept the sample; the server alone drives the
- * progress, the block removal and the messages. Sneak-clicking anything but a
- * dirt block clears the samples taken so far.
+ * progress, the block removal and the messages. The samples taken so far can
+ * only be cleared by crafting (see {@link SoilSamplesClearRecipe}).
  */
 public class SoilAnalyzerItem extends Item {
 
@@ -133,11 +131,6 @@ public class SoilAnalyzerItem extends Item {
         BlockPos pos = context.getClickedPos();
         ItemStack stack = context.getItemInHand();
 
-        if (player.isSecondaryUseActive() && !level.getBlockState(pos).is(SOIL_ANALYZER_USABLE_ON)) {
-            clearSamples(player, stack);
-            return InteractionResult.sidedSuccess(level.isClientSide());
-        }
-
         SoilSampleCheck check = check(level, player, stack, pos);
         if (check != SoilSampleCheck.OK) {
             tell(player, check.message());
@@ -152,15 +145,6 @@ public class SoilAnalyzerItem extends Item {
             TARGETS.put(player.getUUID(), pos.immutable());
         player.startUsingItem(context.getHand());
         return InteractionResult.CONSUME;
-    }
-
-    @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (!player.isSecondaryUseActive())
-            return InteractionResultHolder.pass(stack);
-        clearSamples(player, stack);
-        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }
 
     @Override
@@ -313,12 +297,6 @@ public class SoilAnalyzerItem extends Item {
     private static void triggerUseCooldown(Player player) {
         player.resetCurrentImpulseContext();
         player.getCooldowns().addCooldown(ModItems.SOIL_ANALYZER.get(), USE_COOLDOWN);
-    }
-
-    /** Forgets the samples taken so far, and tells the server-side player. */
-    private static void clearSamples(Player player, ItemStack stack) {
-        boolean had = stack.remove(ModDataComponents.SOIL_SAMPLES.get()) != null;
-        tell(player, Component.translatable(MESSAGE_PREFIX + (had ? "cleared" : "no_samples")));
     }
 
     // #region Helpers

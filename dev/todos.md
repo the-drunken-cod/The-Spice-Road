@@ -249,7 +249,7 @@
         - The block is removed as if the player broke it (protection mods can veto), drops nothing, and the click is refused up front (nothing consumed) if the block above would pop off (plants etc.).
         - While a block is being consumed, show a progress bar above the toolbar like "[████::::] Analyzing (50%)"
         - After a block is consumed, show a message above the toolbar like "Collected 1/3 soil samples"
-    - Sample set lives in a data component on the item (dimension + up to 3 positions, stored as resolved overworld coordinates so Sable sublevels work) until completed. Sneak + right-click on air or a non-dirt block clears it with a message.
+    - Sample set lives in a data component on the item (dimension + up to 3 positions, stored as resolved overworld coordinates so Sable sublevels work) until completed. Crafting the item on its own clears it (`spice_road:crafting_clear_soil_samples`).
         - Each new sample must be >= N blocks (configurable, default 8) from every earlier sample, and all samples must stay within M blocks (configurable, default 64) of the first. Violations (or a sample in another dimension) are refused with a message, consuming nothing.
     - After 3 samples (configurable), the analysis is the Spice resolved at the centroid X/Z of the samples with the local climate (biome from the surface there), not the Heart Spice.
     - Chat message by outcome:
@@ -392,7 +392,7 @@
     - [x] Remove spice map from all pools except village cartographer, pillager outpost and shipwreck map chest.
 - [x] when psychrometer is too sheltered, the progress bar still shows up and can be completed to 100%, but no reading is produced.
 - [x] add 6-sided wood variants (regular & stripped) for each spice wood type.
-- [ ] remove "sneak to clear readings" functionality in soil analyzer and psychrometer.
+- [x] remove "sneak to clear readings" functionality in soil analyzer and psychrometer.
 - [ ] spice mix trade stock should max out at 5 for villagers and 3 for wandering traders.
 - [ ] "transfer spices" button's white outline doesn't disappear after clicking.
 - [ ] make animated soaked psychrometer texture; 5 duplicate frames droplet accumulating, 3 frames droplet falling, 25 duplicate frames pause.

@@ -11,6 +11,8 @@
     - Edited some textures; coriander, dill, ginger, saffron.
     - Replaced more placeholder textures; all allspice blocks, ginger cuttings, horseradish.
     - Flavor Folio and recipe viewer pages now draw better looking arrow, heated status and item slot sprites.
+    - Soil Analyzer samples can no longer be cleared by sneak + right-clicking. Put the Soil Analyzer in a crafting grid on its own instead.
+        - Added the `spice_road:crafting_clear_soil_samples` recipe type, which works like a shapeless recipe but only matches a Soil Analyzer holding samples, and returns it without them.
 - **Fixes:**
     - Fixed Soil Analyzer not properly checking for the `spice_road:soil_analyzer_usable_on` tag.
 
