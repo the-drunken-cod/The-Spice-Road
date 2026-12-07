@@ -3,6 +3,7 @@
 ## `0.1.0-alpha.14`
 - **Changes:**
     - Tweaked max worldgen distance, spacing and shifting for spice heart satellites, collapsed wheelbarrows and spice region hearts, to be more forgiving and a tad more sprawled out.
+    - Made the holiday spice mix require sugar.
 - **Fixes:**
     - Fixed missing configured feature for Tonka Trees, leading their regions to generate zero trees.
 
