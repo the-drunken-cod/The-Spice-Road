@@ -3,6 +3,7 @@
 ## `0.1.0-alpha.14`
 - **Changes:**
     - Tweaked max worldgen distance, spacing and shifting for spice heart satellites, collapsed wheelbarrows and spice region hearts, to be more forgiving and a tad more sprawled out.
+    - Made it so beehives may generate on spice trees in tropical (0.002%) and temperate (0.02%) regions.
     - Made the holiday spice mix require sugar.
     - Adjusted textures for poultry spice mix, salad spice mix, spice pottery sherd.
 - **Fixes:**
