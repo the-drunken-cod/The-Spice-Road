@@ -17,6 +17,12 @@ Placeholders come from the script in `tools/create_placeholder_texture/`.
 | `assets/spice_road/textures/item/spice_pottery_sherd.png` | 16x16 | Placeholder | The Spice Pottery Sherd item. |
 | `assets/spice_road/textures/entity/decorated_pot/spice_pottery_pattern.png` | 16x16 | Placeholder | The pattern on a Decorated Pot made with the sherd. |
 
+## Biostimulant
+
+| Path | Size | Status | Used for |
+| :-- | :-- | :-- | :-- |
+| `assets/spice_road/textures/item/biostimulant.png` | 16x16 | Placeholder | The Biostimulant item. |
+
 ## Flavor Folio
 
 | Path (under `common/src/main/resources/assets/spice_road/`) | Size | Status | Used for |

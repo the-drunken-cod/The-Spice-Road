@@ -15,6 +15,8 @@ public enum ModFeature implements StringRepresentable {
 
     /** The Soil Analyzer item and its recipe. */
     SOIL_ANALYZER("soil_analyzer"),
+    /** The Biostimulant item and its recipe. */
+    BIOSTIMULANT("biostimulant"),
     /** The Psychrometer items and their recipes. */
     PSYCHROMETER("psychrometer"),
     /** The Collapsed Wheelbarrow structure. */
@@ -44,6 +46,7 @@ public enum ModFeature implements StringRepresentable {
     public boolean isEnabled() {
         return switch (this) {
             case SOIL_ANALYZER -> Services.CONFIG.isSoilAnalyzerEnabled();
+            case BIOSTIMULANT -> Services.CONFIG.isBiostimulantEnabled();
             case PSYCHROMETER -> Services.CONFIG.isPsychrometerEnabled();
             case COLLAPSED_WHEELBARROW -> Services.CONFIG.isCollapsedWheelbarrowEnabled();
         };

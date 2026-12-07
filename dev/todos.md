@@ -413,17 +413,17 @@
 - [ ] JEI, EMI and Patchouli info page/category.
     - replaces the spice description, applies to the raw and processed variant and the seed/sapling/vine.
     - datagenned automatically from prepared translation strings.
-- [ ] Biostimulant: chance to spawn a satellite from the region's selected spice where it was used. Has to be used on a `#spice_growable` block, can also be used if the block above is water, and the block above that is air, when used on an `#aquatic_spice_growable`.
+- [x] Biostimulant: chance to spawn a satellite from the region's selected spice where it was used. Has to be used on a `#spice_growable` block, can also be used if the block above is water, and the block above that is air, when used on an `#aquatic_spice_growable`.
     - Configurable chance per tier (c:100, u:85, r:65, e:50).
     - Configurable if enabled.
     - Configurable max tier (epic by default).
     - Sounds and particles for successfully growing, and failing to grow.
     - Distinct failure particles and sound, if above max tier or in spiceless region.
-    - Expensive crafting recipe (bone meal, ghast tear, magma cream, phantom membrane; for 2 - shapeless).
+    - Expensive crafting recipe (bone meal, dragon breath, ghast tear; for 3 - shapeless).
     - Patchouli page.
-    - [ ] "Abiogenesis" advancement for successfully spawning a spice plant satellite.
-- [ ] In soil analysis result, use whichever spice ingredient variant has the spice profile (e.g. dried allspice instead of allspice berry).
-- [ ] Many full age spices currently don't drop the spice when broken, only the seeds (like water pepper).
+    - [x] "Abiogenesis" advancement for successfully spawning a spice plant satellite.
+- [x] In soil analysis result, use whichever spice ingredient variant has the spice profile (e.g. dried allspice instead of allspice berry).
+- [x] Many full age spices currently don't drop the spice when broken, only the seeds (like water pepper).
     - Every spice crop planted on farmland or dirt needs to have a chance to drop seeds on every harvest. When broken, 1 seeds item should always drop, plus any other loot dropped if the block has reached its max age.
 
 ### Down the line

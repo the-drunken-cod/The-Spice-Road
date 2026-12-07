@@ -586,6 +586,21 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public int getBiostimulantMaxTier() {
+        return value(ConfigSchema.BIOSTIMULANT_MAX_TIER);
+    }
+
+    @Override
+    public double getBiostimulantSuccessChance(Tier tier) {
+        return value(ConfigSchema.BIOSTIMULANT_SUCCESS_CHANCE_BY_TIER.get(tier));
+    }
+
+    @Override
+    public boolean isBiostimulantEnabled() {
+        return value(ConfigSchema.BIOSTIMULANT_ENABLED);
+    }
+
+    @Override
     public double getPsychrometerSampleSeconds() {
         return value(ConfigSchema.PSYCHROMETER_SAMPLE_SECONDS);
     }

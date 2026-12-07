@@ -1,6 +1,9 @@
 # `0.1.0`
 
 ## `0.1.0-alpha.14`
+- **Features:**
+    - Added the Biostimulant: an expensive consumable that may spawn a small satellite patch of the Spice resolving where it is used. Works on spice-growable ground, or aquatic-growable ground under shallow water. Success chance and max Tier are configurable; Spiceless Regions and over-tier Spices fail distinctly. Crafted from bone meal, dragon breath and a ghast tear (yields 3).
+        - Added the "Abiogenesis" advancement for successfully spawning a spice plant satellite with a Biostimulant.
 - **Changes:**
     - Tweaked max worldgen distance, spacing and shifting for spice heart satellites, collapsed wheelbarrows and spice region hearts, to be more forgiving and a tad more sprawled out.
     - Made it so beehives may generate on spice trees in tropical (0.002%) and temperate (0.02%) regions.

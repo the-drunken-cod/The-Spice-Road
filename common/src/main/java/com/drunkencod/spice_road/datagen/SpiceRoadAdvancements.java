@@ -21,6 +21,7 @@ import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.advancement.AllSpicesDiscoveredTrigger;
 import com.drunkencod.spice_road.advancement.FoodEatenTrigger;
 import com.drunkencod.spice_road.advancement.ItemDriedTrigger;
+import com.drunkencod.spice_road.advancement.SatelliteSpawnedTrigger;
 import com.drunkencod.spice_road.advancement.SoilAnalyzedTrigger;
 import com.drunkencod.spice_road.advancement.SpiceDiscoveredTrigger;
 import com.drunkencod.spice_road.advancement.SpiceMixCraftedTrigger;
@@ -34,8 +35,8 @@ import com.drunkencod.spice_road.spice.Spice;
  * Datagens the {@code spice_road} advancement tab: a hidden, auto-granted
  * root (own tab, so future advancements don't crowd a vanilla one) plus
  * Everything Bagel, Hang Out to Dry, Pie Purist (a child of Hang Out to Dry),
- * Nice Rack, Mix-and-Match and Soil Science, a chain of milestones for the
- * number of Spices discovered, and a display-less
+ * Nice Rack, Mix-and-Match, Soil Science and Abiogenesis, a chain of
+ * milestones for the number of Spices discovered, and a display-less
  * {@code spice_road:discovered_spice/<spice>} advancement per Spice for
  * datapacks and other mods to build on. Plain vanilla
  * {@code AdvancementProvider}, so this runs unchanged on both loaders.
@@ -44,7 +45,9 @@ public class SpiceRoadAdvancements implements AdvancementSubProvider {
 
     private static final ResourceLocation ROOT_ID = ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "root");
 
-    /** Path prefix of the silent per-spice advancements, followed by the Spice's ID. */
+    /**
+     * Path prefix of the silent per-spice advancements, followed by the Spice's ID.
+     */
     private static final String DISCOVERED_SPICE_PATH = "discovered_spice/";
 
     /**
@@ -58,7 +61,10 @@ public class SpiceRoadAdvancements implements AdvancementSubProvider {
     private record DiscoveryMilestone(int count, Spice icon, AdvancementType type, int experience) {
     }
 
-    /** In order; the chain ends in "Gone Where the Pepper Grows", which needs every Spice. */
+    /**
+     * In order; the chain ends in "Gone Where the Pepper Grows", which needs every
+     * Spice.
+     */
     private static final List<DiscoveryMilestone> DISCOVERY_MILESTONES = List.of(
             new DiscoveryMilestone(1, Spice.PARSLEY, AdvancementType.TASK, 25),
             new DiscoveryMilestone(5, Spice.GARLIC, AdvancementType.TASK, 100),
@@ -129,7 +135,7 @@ public class SpiceRoadAdvancements implements AdvancementSubProvider {
 
         AdvancementHolder mixAndMatch = Advancement.Builder.advancement()
                 .parent(root)
-                .rewards(AdvancementRewards.Builder.experience(50))
+                .rewards(AdvancementRewards.Builder.experience(40))
                 .display(ModItems.SPICE_MIX.get(),
                         Component.translatable("advancements.spice_road.mix_and_match.title"),
                         Component.translatable("advancements.spice_road.mix_and_match.description"),
@@ -149,6 +155,18 @@ public class SpiceRoadAdvancements implements AdvancementSubProvider {
                 .addCriterion("soil_analyzed", SoilAnalyzedTrigger.TriggerInstance.soilAnalyzed())
                 .build(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "soil_science"));
         saver.accept(soilScience);
+
+        AdvancementHolder abiogenesis = Advancement.Builder.advancement()
+                .parent(root)
+                .rewards(AdvancementRewards.Builder.experience(40))
+                .display(ModItems.BIOSTIMULANT.get(),
+                        Component.translatable("advancements.spice_road.abiogenesis.title"),
+                        Component.translatable("advancements.spice_road.abiogenesis.description"),
+                        null, AdvancementType.TASK, true, true, false)
+                .addCriterion("satellite_spawned",
+                        SatelliteSpawnedTrigger.TriggerInstance.satelliteSpawned())
+                .build(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "abiogenesis"));
+        saver.accept(abiogenesis);
 
         AdvancementHolder pumpkinPurist = Advancement.Builder.advancement()
                 .parent(spiceGrinder)

@@ -1,0 +1,31 @@
+{
+    "neoforge:conditions": [
+        {
+            "type": "spice_road:feature_enabled",
+            "feature": "biostimulant"
+        }
+    ],
+    "fabric:load_conditions": [
+        {
+            "condition": "spice_road:feature_enabled",
+            "feature": "biostimulant"
+        }
+    ],
+    "type": "minecraft:crafting_shapeless",
+    "category": "misc",
+    "ingredients": [
+        {
+            "item": "minecraft:bone_meal"
+        },
+        {
+            "item": "minecraft:dragon_breath"
+        },
+        {
+            "item": "minecraft:ghast_tear"
+        }
+    ],
+    "result": {
+        "id": "spice_road:biostimulant",
+        "count": 3
+    }
+}

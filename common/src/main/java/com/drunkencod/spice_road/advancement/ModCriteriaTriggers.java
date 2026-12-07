@@ -29,6 +29,10 @@ public final class ModCriteriaTriggers {
     public static final Supplier<SoilAnalyzedTrigger> SOIL_ANALYZED = Services.REGISTRY
             .registerCriterionTrigger("soil_analyzed", SoilAnalyzedTrigger::new);
 
+    /** {@code spice_road:satellite_spawned} - see {@link SatelliteSpawnedTrigger}. */
+    public static final Supplier<SatelliteSpawnedTrigger> SATELLITE_SPAWNED = Services.REGISTRY
+            .registerCriterionTrigger("satellite_spawned", SatelliteSpawnedTrigger::new);
+
     /** {@code spice_road:all_spices_discovered} - see {@link AllSpicesDiscoveredTrigger}. */
     public static final Supplier<AllSpicesDiscoveredTrigger> ALL_SPICES_DISCOVERED = Services.REGISTRY
             .registerCriterionTrigger("all_spices_discovered", AllSpicesDiscoveredTrigger::new);

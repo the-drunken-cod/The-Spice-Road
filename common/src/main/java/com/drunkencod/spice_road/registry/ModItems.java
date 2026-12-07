@@ -15,6 +15,7 @@ import com.drunkencod.spice_road.block.SpiceTrees;
 import com.drunkencod.spice_road.block.SpiceVines;
 import com.drunkencod.spice_road.datagen.ItemModelHelper;
 import com.drunkencod.spice_road.grinder.SpiceGrinderItem;
+import com.drunkencod.spice_road.item.BiostimulantItem;
 import com.drunkencod.spice_road.item.JarItem;
 import com.drunkencod.spice_road.mix.MixPresetRegistry;
 import com.drunkencod.spice_road.mix.SpiceMixItem;
@@ -40,6 +41,9 @@ public class ModItems {
 
     /** The Soil Analyzer, which tells what Spice grows in the soil around it. */
     public static Supplier<SoilAnalyzerItem> SOIL_ANALYZER;
+
+    /** The Biostimulant, which may spawn a satellite patch of the local Spice. */
+    public static Supplier<BiostimulantItem> BIOSTIMULANT;
 
     /** The Psychrometer before it is soaked in water, which can't measure yet. */
     public static Supplier<PsychrometerItem> DRY_PSYCHROMETER;
@@ -77,6 +81,16 @@ public class ModItems {
         SOIL_ANALYZER = Services.REGISTRY.registerItem("soil_analyzer", SoilAnalyzerItem::new);
         ItemModelHelper.addFlatItem("soil_analyzer", ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
                 "item/soil_analyzer"));
+    }
+
+    /**
+     * Registers the Biostimulant, with a flat item model. Must be called during
+     * mod initialization (see {@code SpiceRoad#init()}).
+     */
+    public static void registerBiostimulant() {
+        BIOSTIMULANT = Services.REGISTRY.registerItem("biostimulant", BiostimulantItem::new);
+        ItemModelHelper.addFlatItem("biostimulant", ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
+                "item/biostimulant"));
     }
 
     /**
@@ -132,6 +146,8 @@ public class ModItems {
         output.accept(SPICE_GRINDER.get().getDefaultInstance());
         // soil analyzer
         output.accept(SOIL_ANALYZER.get().getDefaultInstance());
+        // biostimulant
+        output.accept(BIOSTIMULANT.get().getDefaultInstance());
         // psychrometers
         output.accept(DRY_PSYCHROMETER.get().getDefaultInstance());
         output.accept(SOAKED_PSYCHROMETER.get().getDefaultInstance());

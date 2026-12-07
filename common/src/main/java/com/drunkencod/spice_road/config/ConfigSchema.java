@@ -122,6 +122,16 @@ public final class ConfigSchema {
      */
     public static final ConfigSection SOIL_ANALYZER_ITEM = ConfigSection.root(ConfigFile.COMMON,
             "soilAnalyzerItem");
+    /** How the Biostimulant rolls to spawn a satellite patch. */
+    public static final ConfigSection BIOSTIMULANT = ConfigSection.root(ConfigFile.SERVER, "biostimulant");
+    /** Per-tier success chance of the Biostimulant. */
+    public static final ConfigSection BIOSTIMULANT_SUCCESS_CHANCE = BIOSTIMULANT.child("successChance");
+    /**
+     * Whether the Biostimulant exists. Read when datapacks load, so it lives
+     * in the common file.
+     */
+    public static final ConfigSection BIOSTIMULANT_ITEM = ConfigSection.root(ConfigFile.COMMON,
+            "biostimulantItem");
     /** How the Psychrometer reads the local Climate. */
     public static final ConfigSection PSYCHROMETER = ConfigSection.root(ConfigFile.SERVER, "psychrometer");
     /**
@@ -607,6 +617,23 @@ public final class ConfigSchema {
     public static final ConfigOption<Integer> SOIL_ANALYZER_DURABILITY = add(
             ConfigOption.ofInt(SOIL_ANALYZER_ITEM, "durability", 65, 0, 4096)
                     .restart(ConfigOption.Restart.GAME));
+
+    // #region Biostimulant
+
+    /**
+     * Index of the highest {@link Tier} the Biostimulant can spawn, in ordinal
+     * order (0 common, 1 uncommon, 2 rare, 3 epic).
+     */
+    public static final ConfigOption<Integer> BIOSTIMULANT_MAX_TIER = add(
+            ConfigOption.ofInt(BIOSTIMULANT, "maxTier", Tier.EPIC.ordinal(), 0, Tier.EPIC.ordinal()));
+
+    /** Chance that a Biostimulant use succeeds, per Spice Tier. */
+    public static final Map<Tier, ConfigOption<Double>> BIOSTIMULANT_SUCCESS_CHANCE_BY_TIER = perTier(
+            BIOSTIMULANT_SUCCESS_CHANCE, 1.0, 0.85, 0.65, 0.50, 0.0, 1.0);
+
+    /** Whether the Biostimulant works and its recipe loads. */
+    public static final ConfigOption<Boolean> BIOSTIMULANT_ENABLED = add(
+            ConfigOption.ofBoolean(BIOSTIMULANT_ITEM, "enabled", true));
 
     // #region Psychrometer
 

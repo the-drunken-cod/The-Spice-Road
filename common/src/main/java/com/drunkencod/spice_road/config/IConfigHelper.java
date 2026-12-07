@@ -686,6 +686,27 @@ public interface IConfigHelper {
     int getSoilAnalyzerDurability();
 
     /**
+     * @return The ordinal of the highest Tier the Biostimulant can spawn;
+     *         Spices above it always fail distinctly.
+     */
+    int getBiostimulantMaxTier();
+
+    /**
+     * @param tier The Tier of the Spice resolving at the use site.
+     * @return Chance {@code 0.0}-{@code 1.0} that a Biostimulant use succeeds.
+     */
+    double getBiostimulantSuccessChance(Tier tier);
+
+    /**
+     * Part of the common config, so it's readable before any world exists, but
+     * only consulted when datapacks load (the recipe) and while the item is
+     * used.
+     *
+     * @return Whether the Biostimulant works and its recipe loads.
+     */
+    boolean isBiostimulantEnabled();
+
+    /**
      * @return Seconds a player holds a soaked Psychrometer up to take one
      *         reading.
      */

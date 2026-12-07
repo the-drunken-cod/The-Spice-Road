@@ -529,6 +529,22 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public int getBiostimulantMaxTier() {
+        return value(ConfigSchema.BIOSTIMULANT_MAX_TIER, server().biostimulant.maxTier);
+    }
+
+    @Override
+    public double getBiostimulantSuccessChance(Tier tier) {
+        return value(ConfigSchema.BIOSTIMULANT_SUCCESS_CHANCE_BY_TIER.get(tier),
+                server().biostimulant.successChance.of(tier));
+    }
+
+    @Override
+    public boolean isBiostimulantEnabled() {
+        return common().biostimulantItem.enabled;
+    }
+
+    @Override
     public double getPsychrometerSampleSeconds() {
         return value(ConfigSchema.PSYCHROMETER_SAMPLE_SECONDS, server().psychrometer.sampleSeconds);
     }
@@ -748,6 +764,8 @@ public class FabricConfigHelper implements IConfigHelper {
         public Commands commands = new Commands();
         @ConfigEntry.Gui.CollapsibleObject
         public SoilAnalyzer soilAnalyzer = new SoilAnalyzer();
+        @ConfigEntry.Gui.CollapsibleObject
+        public Biostimulant biostimulant = new Biostimulant();
         @ConfigEntry.Gui.CollapsibleObject
         public Psychrometer psychrometer = new Psychrometer();
         @ConfigEntry.Gui.CollapsibleObject
@@ -990,6 +1008,14 @@ public class FabricConfigHelper implements IConfigHelper {
             public int maxIdentifiableTier = ConfigSchema.SOIL_ANALYZER_MAX_IDENTIFIABLE_TIER.getDefault();
         }
 
+        /** How the Biostimulant rolls to spawn a satellite patch. */
+        public static class Biostimulant {
+            @ConfigEntry.Gui.Tooltip
+            public int maxTier = ConfigSchema.BIOSTIMULANT_MAX_TIER.getDefault();
+            @ConfigEntry.Gui.CollapsibleObject
+            public PerTier successChance = PerTier.of(ConfigSchema.BIOSTIMULANT_SUCCESS_CHANCE_BY_TIER);
+        }
+
         /** How the Psychrometer reads the local Climate. */
         public static class Psychrometer {
             @ConfigEntry.Gui.Tooltip
@@ -1018,6 +1044,8 @@ public class FabricConfigHelper implements IConfigHelper {
         @ConfigEntry.Gui.CollapsibleObject
         public SoilAnalyzerItem soilAnalyzerItem = new SoilAnalyzerItem();
         @ConfigEntry.Gui.CollapsibleObject
+        public BiostimulantItem biostimulantItem = new BiostimulantItem();
+        @ConfigEntry.Gui.CollapsibleObject
         public PsychrometerItem psychrometerItem = new PsychrometerItem();
         @ConfigEntry.Gui.CollapsibleObject
         public CollapsedWheelbarrow collapsedWheelbarrow = new CollapsedWheelbarrow();
@@ -1034,6 +1062,12 @@ public class FabricConfigHelper implements IConfigHelper {
             @ConfigEntry.Gui.Tooltip
             @ConfigEntry.Gui.RequiresRestart
             public int durability = ConfigSchema.SOIL_ANALYZER_DURABILITY.getDefault();
+        }
+
+        /** Whether the Biostimulant exists. */
+        public static class BiostimulantItem {
+            @ConfigEntry.Gui.Tooltip
+            public boolean enabled = ConfigSchema.BIOSTIMULANT_ENABLED.getDefault();
         }
 
         /** Whether the Psychrometer exists and how long a soaking lasts. */
