@@ -1,6 +1,8 @@
 # `0.1.0`
 
 ## `0.1.0-alpha.14`
+- **Fixes:**
+    - Fixed missing configured feature for Tonka Trees, leading their regions to generate zero trees. 
 
 <br>
 
