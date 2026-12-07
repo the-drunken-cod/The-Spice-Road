@@ -12,7 +12,6 @@ import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 import com.drunkencod.spice_road.loot.HarvestSeedChanceCondition;
 import com.drunkencod.spice_road.loot.HarvestYieldFunction;
-import com.drunkencod.spice_road.loot.SpiceRegionSupportedCondition;
 import com.drunkencod.spice_road.spice.Spice;
 /**
  * Shared loot table shape for every {@code BUSH}/{@code FLOWER_PATCH}/
@@ -31,9 +30,9 @@ public final class SpicePlantLootTables {
          * drops its seed item, so a break never leaves the player
          * empty-handed. Only Bad Luck can make it drop nothing (see
          * {@code HarvestLuck#seedChance}). The raw Spice product additionally
-         * drops at {@code maxAge} where the Spice Region supports it, unless the
-         * Spice has a Hand-Pick Requirement and can only be obtained by picking
-         * it.
+         * drops at {@code maxAge}, whatever Spice Region it stands in, unless
+         * the Spice has a Hand-Pick Requirement and can only be obtained by
+         * picking it.
          *
          * @param block        The Spice Plant block this loot table is for.
          * @param ageProperty  The block's growth-stage property (its
@@ -43,8 +42,8 @@ public final class SpicePlantLootTables {
          *                     {@link net.minecraft.world.level.block.CropBlock#getMaxAge()}).
          * @param seedItem     Seed item, dropped at every age.
          * @param productItem  Raw Spice item, dropped only at {@code maxAge}.
-         * @param spice        The Spice this plant grows, which decides how a
-         *                     break harvest is gated.
+         * @param spice        The Spice this plant grows, which decides whether
+         *                     a break harvest drops it at all.
          * @return The assembled loot table, ready to pass to a
          *         {@code BlockLootSubProvider}'s {@code add(Block, LootTable.Builder)}.
          */
@@ -70,16 +69,14 @@ public final class SpicePlantLootTables {
         }
 
         /**
-         * @return A pool dropping {@code item} from a {@code maxAge} plant where
-         *         the Spice Region supports it, in a count changed live by
-         *         Harvest Luck.
+         * @return A pool dropping {@code item} from a {@code maxAge} plant, in a
+         *         count changed live by Harvest Luck.
          */
         private static LootPool.Builder matureHarvestPool(LootItemBlockStatePropertyCondition.Builder isMature,
                         ItemLike item) {
                 return LootPool.lootPool()
                                 .setRolls(ConstantValue.exactly(1.0F))
                                 .when(isMature)
-                                .when(SpiceRegionSupportedCondition.spiceRegionSupported())
                                 .add(LootItem.lootTableItem(item)
                                                 .apply(HarvestYieldFunction.harvestYield()));
         }

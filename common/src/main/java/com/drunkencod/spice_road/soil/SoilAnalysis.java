@@ -62,16 +62,16 @@ public final class SoilAnalysis {
     }
 
     /**
-     * Picks the item whose tooltip to show for a Spice, so the tooltip has a
-     * Spice Profile. Some Spices only have one on their {@link ProcessedSpice}
-     * items, not on the raw item.
+     * Picks the item that stands for a Spice in an analysis result, by name and
+     * tooltip, so the tooltip has a Spice Profile. Some Spices only have one on
+     * their {@link ProcessedSpice} items, not on the raw item.
      *
      * @param spice The Spice to show.
      * @return The raw item if it has a Spice Profile, else the first Processed
      *         Spice item that does, else the raw item. {@code null} before
      *         registration.
      */
-    private static @Nullable Item tooltipItem(Spice spice) {
+    public static @Nullable Item tooltipItem(Spice spice) {
         Item raw = ModItems.byId(spice.getId());
         if (raw != null && SpiceProfileRegistry.getDefault(raw).isPresent())
             return raw;
@@ -139,11 +139,10 @@ public final class SoilAnalysis {
      */
     public static Component report(Result result) {
         if (result.outcome() == Outcome.NAMED && result.spice() != null) {
-            Item raw = ModItems.byId(result.spice().getId());
             Item tooltipItem = tooltipItem(result.spice());
-            if (raw != null && tooltipItem != null) {
-                // The raw item names the Spice, the variant with a profile fills the hover tooltip
-                MutableComponent name = new ItemStack(raw).getDisplayName().copy().withStyle(style -> style
+            if (tooltipItem != null) {
+                // The variant with a profile names the Spice and fills the hover tooltip
+                MutableComponent name = new ItemStack(tooltipItem).getDisplayName().copy().withStyle(style -> style
                         .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_ITEM,
                                 new HoverEvent.ItemStackInfo(new ItemStack(tooltipItem)))));
                 return Component.translatable(KEY_PREFIX + "found", name);

@@ -395,7 +395,6 @@
 - [x] remove "sneak to clear readings" functionality in soil analyzer and psychrometer.
 - [x] spice mix trade stock should max out at 5 for villagers and 3 for wandering traders.
 - [x] "transfer spices" button's white outline doesn't disappear after clicking.
-- [ ] make animated soaked psychrometer texture; 5 duplicate frames droplet accumulating, 3 frames droplet falling, 25 duplicate frames pause.
 - [x] separate soil analyzer waypoints config category into new sub-categories, rework toggles to allow per-map-mod toggling:
     - FTB Chunks Enabled
     - FTB Chunks Config:
@@ -411,8 +410,24 @@
         - Waypoint for Spiceless Regions
         - Waypoint Name
         - Show New Waypoints
+- [ ] JEI, EMI and Patchouli info page/category.
+    - replaces the spice description, applies to the raw and processed variant and the seed/sapling/vine.
+    - datagenned automatically from prepared translation strings.
+- [ ] Biostimulant: chance to spawn a satellite from the region's selected spice where it was used. Has to be used on a `#spice_growable` block, can also be used if the block above is water, and the block above that is air, when used on an `#aquatic_spice_growable`.
+    - Configurable chance per tier (c:100, u:85, r:65, e:50).
+    - Configurable if enabled.
+    - Configurable max tier (epic by default).
+    - Sounds and particles for successfully growing, and failing to grow.
+    - Distinct failure particles and sound, if above max tier or in spiceless region.
+    - Expensive crafting recipe (bone meal, ghast tear, magma cream, phantom membrane; for 2 - shapeless).
+    - Patchouli page.
+    - [ ] "Abiogenesis" advancement for successfully spawning a spice plant satellite.
+- [ ] In soil analysis result, use whichever spice ingredient variant has the spice profile (e.g. dried allspice instead of allspice berry).
+- [ ] Many full age spices currently don't drop the spice when broken, only the seeds (like water pepper).
+    - Every spice crop planted on farmland or dirt needs to have a chance to drop seeds on every harvest. When broken, 1 seeds item should always drop, plus any other loot dropped if the block has reached its max age.
 
 ### Down the line
+- [ ] make animated soaked psychrometer texture; 5 duplicate frames droplet accumulating, 3 frames droplet falling, 25 duplicate frames pause.
 - [ ] Add WTHIT / Jade support for blockentities:
     - [ ] Drying Rack (e.g. `Unheated, 01:35 left.`):
         - Drying time remaining.
@@ -438,12 +453,6 @@
         - [ ] Salt: 
         - [ ] Sugar: 
         - [ ] MSG: 
-- [ ] Ultra Fertilizer: chance to spawn the region's spice where it was used.
-    - Configurable chance per tier (c:100, u:75, r:50, e:25).
-    - Configurable max tier (rare by default).
-    - Sounds and particles for successfully growing, and failing to grow.
-    - Distinct failure particles and sound, if above max tier or in spiceless region.
-    - Expensive crafting recipe (bone meal, dragon's breath, blaze powder; for 2).
 - [ ] Optional resourcepack to make sapling ages show different, taller models, like in Vanilla Tweaks.
 - [ ] Reevaluate and rebalance spice seed/sapling drop chances.
 - [ ] Allow eating certain spices, raw or processed.

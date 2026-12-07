@@ -288,7 +288,6 @@ public abstract class SpicePlantBlock extends CropBlock {
     public boolean canGrow(ServerLevel level, BlockPos pos) {
         return true;
     }
-
     /**
      * Gates vanilla bonemeal the same way {@link #randomTick} gates natural
      * growth.
@@ -354,8 +353,7 @@ public abstract class SpicePlantBlock extends CropBlock {
      * table, so datapacks and loot modifiers apply) from the clicked face, then
      * resets the plant to age {@code 0} so it regrows instead of breaking. The
      * break loot table of a Hand-Pick Spice only drops the seed, so for those
-     * the Spice itself is added here, if the Spice Region supports it (see
-     * {@link Spice#canBeCultivatedAt}) and with the yield of the player's
+     * the Spice itself is added here, with the yield of the player's
      * {@link HarvestLuck}; this is the only way to obtain it. For every other
      * Spice, this is a shortcut that spares the plant.
      *
@@ -369,7 +367,7 @@ public abstract class SpicePlantBlock extends CropBlock {
         ModStats.award(player, ModStats.HAND_PICKED_HARVESTS);
         List<ItemStack> drops = new ArrayList<>(
                 Block.getDrops(state, serverLevel, pos, null, player, player.getMainHandItem()));
-        if (spice.requiresHandPick() && spice.canBeCultivatedAt(serverLevel, pos)) {
+        if (spice.requiresHandPick()) {
             int yield = HarvestLuck.rollYield(level.getRandom(), player);
             if (yield > 0)
                 drops.add(new ItemStack(ModItems.byId(spice.getId()), yield));

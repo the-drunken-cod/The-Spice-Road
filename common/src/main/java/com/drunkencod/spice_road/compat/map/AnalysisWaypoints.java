@@ -15,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.platform.Services;
-import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.soil.AnalysisWaypointPayload;
 import com.drunkencod.spice_road.soil.SoilAnalysis;
 import com.drunkencod.spice_road.spice.Spice;
@@ -55,7 +54,7 @@ public final class AnalysisWaypoints {
 
         SoilAnalysis.Outcome outcome = payload.outcome();
         Spice spice = outcome == SoilAnalysis.Outcome.NAMED ? Spice.byId(payload.spiceId()) : null;
-        Item item = spice == null ? null : ModItems.byId(spice.getId());
+        Item item = spice == null ? null : SoilAnalysis.tooltipItem(spice);
         // A name this client can't show is as good as no name
         if (outcome == SoilAnalysis.Outcome.NAMED && item == null)
             outcome = SoilAnalysis.Outcome.UNKNOWN;
@@ -74,7 +73,8 @@ public final class AnalysisWaypoints {
 
     /**
      * @param outcome What the analysis said.
-     * @param item    The raw item of the named Spice.
+     * @param item    The item that stands for the named Spice, see
+     *                {@link SoilAnalysis#tooltipItem}.
      * @return What stands in for {@code %s} in the name pattern, in the player's
      *         language.
      */
