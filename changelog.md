@@ -4,6 +4,7 @@
 - **Changes:**
     - Tweaked max worldgen distance, spacing and shifting for spice heart satellites, collapsed wheelbarrows and spice region hearts, to be more forgiving and a tad more sprawled out.
     - Made the holiday spice mix require sugar.
+    - Adjusted textures for poultry spice mix, salad spice mix, spice pottery sherd.
 - **Fixes:**
     - Fixed missing configured feature for Tonka Trees, leading their regions to generate zero trees.
 
