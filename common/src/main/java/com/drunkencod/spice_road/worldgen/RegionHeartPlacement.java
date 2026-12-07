@@ -56,7 +56,7 @@ public final class RegionHeartPlacement extends PlacementModifier {
      * Max possible radius of deviation when direct centered feature placement
      * attempts fail (for example due to other features like lakes being in the way)
      */
-    private static final int MAX_SHIFT = 32;
+    private static final int MAX_SHIFT = 42;
 
     /** Codec of this modifier's JSON fields. */
     public static final MapCodec<RegionHeartPlacement> CODEC = Codec.intRange(0, MAX_SHIFT)
