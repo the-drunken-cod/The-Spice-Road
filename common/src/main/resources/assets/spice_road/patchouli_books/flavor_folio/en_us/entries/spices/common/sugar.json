@@ -8,11 +8,6 @@
             "spice": "minecraft:sugar"
         },
         {
-            "type": "patchouli:text",
-            "title": "Sugar",
-            "text": "TODO: write the article for Sugar."
-        },
-        {
             "type": "spice_road:spice_profile",
             "item": "minecraft:sugar"
         }

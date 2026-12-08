@@ -1,11 +1,14 @@
 package com.drunkencod.spice_road.compat.viewer;
 
 import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -17,31 +20,57 @@ import com.drunkencod.spice_road.compat.viewer.layout.SpiceDescriptionLayout;
 import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.spice.ProcessedSpice;
 import com.drunkencod.spice_road.spice.Spice;
+import com.drunkencod.spice_road.spice.SpiceProfileRegistry;
 import com.drunkencod.spice_road.tooltip.SpiceFlavorTooltips;
 
 /**
- * An entry of {@link ViewerCategory#SPICE_DESCRIPTION}: a Spice's related
- * items and its prose description from a translation string.
- *
- * @param spice The Spice.
+ * An entry of {@link ViewerCategory#SPICE_DESCRIPTION}: related items and the
+ * prose from {@code spice_road.viewer.spice_description.<id>}.
  */
-public record SpiceDescriptionEntry(Spice spice) implements ViewerEntry {
+public sealed interface SpiceDescriptionEntry extends ViewerEntry {
 
     /**
-     * @return One entry per Spice that has a raw item, in enum order.
+     * @return One entry per Spice that has a raw item, then one per Spice Item
+     *         that isn't already shown under a Spice (e.g. sugar), in ID order.
      */
-    public static List<SpiceDescriptionEntry> all() {
-        return Arrays.stream(Spice.values())
-                .filter(spice -> ModItems.byId(spice.getId()) != null)
-                .map(SpiceDescriptionEntry::new)
-                .toList();
+    static List<SpiceDescriptionEntry> all() {
+        List<SpiceDescriptionEntry> entries = new ArrayList<>();
+        for (Spice spice : Spice.values()) {
+            if (ModItems.byId(spice.getId()) != null)
+                entries.add(new OfSpice(spice));
+        }
+        SpiceProfileRegistry.getAll().keySet().stream()
+                .filter(item -> !isSpiceOwned(item))
+                .sorted(Comparator.comparing(item -> BuiltInRegistries.ITEM.getKey(item).toString()))
+                .forEach(item -> entries.add(new OfItem(item)));
+        return entries;
+    }
+
+    /**
+     * Resolves a Flavor Folio {@code spice} field: a Spice id ({@code cinnamon}),
+     * an item id ({@code minecraft:sugar}), or a bare path that matches a Spice
+     * Item ({@code sugar}).
+     *
+     * @param id The field value.
+     * @return The matching entry, or {@code null} if nothing resolves.
+     */
+    static @Nullable SpiceDescriptionEntry resolve(@Nullable String id) {
+        if (id == null || id.isBlank())
+            return null;
+        Spice spice = Spice.byId(id);
+        if (spice != null && ModItems.byId(spice.getId()) != null)
+            return new OfSpice(spice);
+        Item item = resolveItem(id);
+        if (item != null && SpiceProfileRegistry.getDefault(item).isPresent())
+            return new OfItem(item);
+        return null;
     }
 
     /**
      * @param spice The Spice.
      * @return Its planting item, raw item and Processed Spices, in that order.
      */
-    public static List<ItemStack> relatedStacks(Spice spice) {
+    static List<ItemStack> relatedStacks(Spice spice) {
         List<ItemStack> stacks = new ArrayList<>();
         Item planting = SpiceOriginEntry.plantingItem(spice);
         if (planting != null)
@@ -60,9 +89,20 @@ public record SpiceDescriptionEntry(Spice spice) implements ViewerEntry {
     /**
      * @param item An item.
      * @return Whether a Spice Description / Origin Folio entry owns Patchouli
-     *         lookup for {@code item} (planting, raw or processed of a Spice).
+     *         lookup for {@code item} (planting, raw or processed of a Spice,
+     *         or a standalone Spice Item such as sugar).
      */
-    public static boolean ownsLookup(Item item) {
+    static boolean ownsLookup(Item item) {
+        if (isSpiceOwned(item))
+            return true;
+        return SpiceProfileRegistry.getDefault(item).isPresent();
+    }
+
+    /**
+     * @param item An item.
+     * @return Whether {@code item} is planting, raw or processed of any Spice.
+     */
+    static boolean isSpiceOwned(Item item) {
         for (Spice spice : Spice.values()) {
             for (ItemStack stack : relatedStacks(spice)) {
                 if (stack.is(item))
@@ -72,25 +112,24 @@ public record SpiceDescriptionEntry(Spice spice) implements ViewerEntry {
         return false;
     }
 
-    /** @return The translation key of this Spice's description. */
-    public String descriptionKey() {
-        return ViewerText.KEY + "spice_description." + spice.getId();
-    }
+    /** @return The related items shown above the description. */
+    List<ItemStack> relatedStacks();
+
+    /** @return The translation key of this entry's description. */
+    String descriptionKey();
+
+    /** @return The title drawn on a Flavor Folio page when none is set. */
+    Component title();
 
     @Override
-    public ViewerCategory category() {
+    default ViewerCategory category() {
         return ViewerCategory.SPICE_DESCRIPTION;
     }
 
     @Override
-    public ResourceLocation id() {
-        return ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "/spice_description/" + spice.getId());
-    }
-
-    @Override
-    public ViewerLayout layout(HolderLookup.Provider registries, int width) {
+    default ViewerLayout layout(HolderLookup.Provider registries, int width) {
         ViewerLayout.Builder layout = ViewerLayout.builder();
-        List<ItemStack> stacks = relatedStacks(spice);
+        List<ItemStack> stacks = relatedStacks();
         for (int i = 0; i < stacks.size(); i++)
             layout.slot(ViewerLayout.Role.BOTH, SpiceDescriptionLayout.slotX(i), SpiceDescriptionLayout.HEADER_Y,
                     List.of(stacks.get(i)), List.of());
@@ -163,5 +202,83 @@ public record SpiceDescriptionEntry(Spice spice) implements ViewerEntry {
         if (!line.isEmpty() && lines.size() < SpiceDescriptionLayout.MAX_LINES)
             lines.add(Component.literal(line.toString()));
         return lines;
+    }
+
+    /**
+     * @param id A Spice id, item id, or bare item path.
+     * @return The matching item, or {@code null}.
+     */
+    private static @Nullable Item resolveItem(String id) {
+        ResourceLocation parsed = ResourceLocation.tryParse(id);
+        if (parsed != null)
+            return BuiltInRegistries.ITEM.getOptional(parsed).orElse(null);
+        Item mod = BuiltInRegistries.ITEM
+                .getOptional(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, id)).orElse(null);
+        if (mod != null && SpiceProfileRegistry.getDefault(mod).isPresent())
+            return mod;
+        Item vanilla = BuiltInRegistries.ITEM
+                .getOptional(ResourceLocation.fromNamespaceAndPath("minecraft", id)).orElse(null);
+        if (vanilla != null && SpiceProfileRegistry.getDefault(vanilla).isPresent())
+            return vanilla;
+        return mod != null ? mod : vanilla;
+    }
+
+    /**
+     * A planted Spice and its processed forms.
+     *
+     * @param spice The Spice.
+     */
+    record OfSpice(Spice spice) implements SpiceDescriptionEntry {
+
+        @Override
+        public ResourceLocation id() {
+            return ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, "/spice_description/" + spice.getId());
+        }
+
+        @Override
+        public List<ItemStack> relatedStacks() {
+            return SpiceDescriptionEntry.relatedStacks(spice);
+        }
+
+        @Override
+        public String descriptionKey() {
+            return ViewerText.KEY + "spice_description." + spice.getId();
+        }
+
+        @Override
+        public Component title() {
+            Item raw = ModItems.byId(spice.getId());
+            return raw == null ? Component.empty() : raw.getDefaultInstance().getHoverName();
+        }
+    }
+
+    /**
+     * A Spice Item that isn't one of this mod's Spices (e.g. sugar).
+     *
+     * @param item The Spice Item.
+     */
+    record OfItem(Item item) implements SpiceDescriptionEntry {
+
+        @Override
+        public ResourceLocation id() {
+            ResourceLocation itemId = BuiltInRegistries.ITEM.getKey(item);
+            return ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID,
+                    "/spice_description/item/" + itemId.getNamespace() + "/" + itemId.getPath());
+        }
+
+        @Override
+        public List<ItemStack> relatedStacks() {
+            return List.of(item.getDefaultInstance());
+        }
+
+        @Override
+        public String descriptionKey() {
+            return ViewerText.KEY + "spice_description." + BuiltInRegistries.ITEM.getKey(item).getPath();
+        }
+
+        @Override
+        public Component title() {
+            return item.getDefaultInstance().getHoverName();
+        }
     }
 }

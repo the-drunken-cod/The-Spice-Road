@@ -15,6 +15,7 @@
     - Fixed fully grown spice plants only dropping their seeds when broken or hand-picked outside the region of their spice, or, for Aquatic Spices, out of water. The Spice Region and water now only affect growth; a mature plant always drops its spice.
         - Removed the `spice_road:spice_region_supported` loot condition, which the plant loot tables no longer use.
     - Fixed missing configured feature for Tonka Trees, leading their regions to generate zero trees.
+    - Fixed Flavor Folio `spice_description` pages failing for Spice Items not owned by The Spice Road, such as sugar and dried kelp. The page type now accepts an item id or bare path, not only a Spice id, and JEI/EMI now list them correctly too.
     - Fixed the Soil Analyzer result and its map waypoint naming the raw item of a Spice instead of the variant that has the spice profile (e.g. Allspice Berry instead of Dried Allspice).
 
 <br>

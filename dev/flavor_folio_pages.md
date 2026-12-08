@@ -40,7 +40,7 @@ All take the optional fields `title` (replaces the default title; `""` hides it)
 
 | Type | Fields | Shows |
 |---|---|---|
-| `spice_road:spice_description` | `spice` (e.g. `"cinnamon"`) | Planting item, raw item, Processed Spices, and the prose from `spice_road.viewer.spice_description.<id>` (`\n` starts a new line) |
+| `spice_road:spice_description` | `spice` (e.g. `"cinnamon"`, or `"minecraft:sugar"` / `"sugar"` for standalone Spice Items) | Related items and the prose from `spice_road.viewer.spice_description.<id>` (`\n` starts a new line). Spices show planting / raw / processed; standalone Spice Items (sugar, dried kelp, datapack-added ones) show just the item and use its path as `<id>` |
 | `spice_road:spice_info` | `spice` (e.g. `"cinnamon"`) | Planting item, raw item, tier, climate, growth, plant, harvest, seasons, plus a colored `Discovered: yes/no` line for the reader |
 | `spice_road:spice_profile` | `item` (e.g. `"spice_road:cinnamon"`) | The Effective Profile as bars per Flavor Axis. Any item with a Default Profile works, including datapack-added ones |
 | `spice_road:drying_recipe` | `recipe`, optional `recipe2` (e.g. `"spice_road:drying/dried_clove"`) | Input, results with chances, and drying time with and without heat. Two fit one page |
