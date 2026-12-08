@@ -9,12 +9,12 @@
             "item": "spice_road:biostimulant",
             "title": "Biostimulant",
             "link_recipe": true,
-            "text": "An expensive concoction that may coax a small patch of the local $(l:basics/what_is_a_spice)Spice$() out of the ground.$(br)Use it on blocks tagged $(code)#spice_road:spice_growable$(), or on $(code)#spice_road:aquatic_spice_growable$() under one block of water with air above that. The success chance drops with rarer Spices, and Spiceless Regions or Spices above the configured max Tier always fail."
+            "text": "An expensive concoction that may coax a small patch of the local $(l:basics/what_is_a_spice)Spice$() out of the ground.$(br)Use it on blocks tagged $(code)#spice_road:spice_growable$(), or $(code)#spice_road:aquatic_spice_growable$() in shallow water. The success chance drops with rarity, and Spiceless Regions or those above the configured max tier always fail."
         },
         {
             "type": "patchouli:crafting",
             "recipe": "spice_road:crafting/biostimulant",
-            "text": "Bone meal, dragon breath and a ghast tear yield three doses."
+            "text": "Bone meal, dragon breath and a ghast tear yield a couple doses."
         }
     ]
 }
