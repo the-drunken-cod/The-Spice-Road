@@ -57,6 +57,21 @@ public record SpiceDescriptionEntry(Spice spice) implements ViewerEntry {
         return stacks;
     }
 
+    /**
+     * @param item An item.
+     * @return Whether a Spice Description / Origin Folio entry owns Patchouli
+     *         lookup for {@code item} (planting, raw or processed of a Spice).
+     */
+    public static boolean ownsLookup(Item item) {
+        for (Spice spice : Spice.values()) {
+            for (ItemStack stack : relatedStacks(spice)) {
+                if (stack.is(item))
+                    return true;
+            }
+        }
+        return false;
+    }
+
     /** @return The translation key of this Spice's description. */
     public String descriptionKey() {
         return ViewerText.KEY + "spice_description." + spice.getId();

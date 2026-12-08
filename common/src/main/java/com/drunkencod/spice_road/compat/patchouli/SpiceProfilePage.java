@@ -9,6 +9,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import com.drunkencod.spice_road.compat.viewer.SpiceDescriptionEntry;
 import com.drunkencod.spice_road.compat.viewer.SpiceProfileEntry;
 import com.drunkencod.spice_road.compat.viewer.ViewerLayout;
 import com.drunkencod.spice_road.spice.SpiceProfile;
@@ -41,8 +42,12 @@ public class SpiceProfilePage extends ViewerEntryPage {
     protected List<ItemStack> relevantStacks(Level level) {
         ResourceLocation id = item == null ? null : ResourceLocation.tryParse(item);
         Item resolved = id == null ? null : BuiltInRegistries.ITEM.get(id);
-        return resolved == null || SpiceProfileRegistry.getAll().get(resolved) == null ? List.of()
-                : List.of(resolved.getDefaultInstance());
+        // Spice entries already claim planting/raw/processed on their description
+        // and origin pages; claiming here would steal Ctrl-lookup onto this page
+        if (resolved == null || SpiceProfileRegistry.getAll().get(resolved) == null
+                || SpiceDescriptionEntry.ownsLookup(resolved))
+            return List.of();
+        return List.of(resolved.getDefaultInstance());
     }
 
     @Override

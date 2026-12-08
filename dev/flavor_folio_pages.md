@@ -49,7 +49,7 @@ All take the optional fields `title` (replaces the default title; `""` hides it)
 
 A page whose id doesn't resolve shows a red "Unknown ..." line instead of failing.
 
-Item slots behave like those of Patchouli's own pages: the tooltip shows the "(Shift for recipe)" hint if another page of the book is the one for that item, and Shift-click goes there. `spice_description` (planting, raw and processed), `spice_info` (the raw item) and `spice_profile` (its `item`) register lookup items; Patchouli keeps one page per item, so later pages in the same entry overwrite earlier ones for a shared item. Prefer writing spice prose in lang keys rather than inline `patchouli:text` pages.
+Item slots behave like those of Patchouli's own pages: the tooltip shows the "(Shift for recipe)" hint if another page of the book is the one for that item, and Shift-click goes there. `spice_description` claims planting, raw and processed; `spice_info` then claims the raw item (so Ctrl-lookup on a raw spice opens the origin page). `spice_profile` only claims items that are not already owned by a Spice entry (e.g. sugar, dried kelp), so it does not steal lookup onto the third page. Prefer writing spice prose in lang keys rather than inline `patchouli:text` pages.
 
 ```json
 { "type": "spice_road:spice_description", "spice": "cinnamon" }
