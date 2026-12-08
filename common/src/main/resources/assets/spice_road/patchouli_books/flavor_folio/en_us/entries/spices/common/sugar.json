@@ -5,7 +5,7 @@
     "pages": [
         {
             "type": "spice_road:spice_description",
-            "spice": "sugar"
+            "spice": "minecraft:sugar"
         },
         {
             "type": "patchouli:text",

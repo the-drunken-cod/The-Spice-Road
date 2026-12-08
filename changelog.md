@@ -7,6 +7,7 @@
     - Added Spice Description pages in JEI, EMI and the Flavor Folio, fed by `spice_road.viewer.spice_description.<id>` lang keys (`\n` for line breaks). Shown for each spice's planting item, raw item and processed variants; togglable in the client Recipe Viewers config.
 - **Changes:**
     - Tweaked max worldgen distance, spacing and shifting for spice heart satellites, collapsed wheelbarrows and spice region hearts, to be more forgiving and a tad more sprawled out.
+    - Flavor Folio spice info pages now show discovery as a `Discovered: yes/not yet` row in the facts table instead of a separate line below it.
     - Made it so beehives may generate on spice trees in tropical (0.002%) and temperate (0.02%) regions.
     - Made the holiday spice mix require sugar.
     - Adjusted textures for poultry spice mix, salad spice mix, spice pottery sherd.

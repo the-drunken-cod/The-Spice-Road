@@ -41,7 +41,7 @@ All take the optional fields `title` (replaces the default title; `""` hides it)
 | Type | Fields | Shows |
 |---|---|---|
 | `spice_road:spice_description` | `spice` (e.g. `"cinnamon"`) | Planting item, raw item, Processed Spices, and the prose from `spice_road.viewer.spice_description.<id>` (`\n` starts a new line) |
-| `spice_road:spice_info` | `spice` (e.g. `"cinnamon"`) | Planting item, raw item, tier, climate, growth, yield, plant, harvest, seasons, plus "Found" / "Not found yet" for the reader |
+| `spice_road:spice_info` | `spice` (e.g. `"cinnamon"`) | Planting item, raw item, tier, climate, growth, plant, harvest, seasons, plus a colored `Discovered: yes/no` line for the reader |
 | `spice_road:spice_profile` | `item` (e.g. `"spice_road:cinnamon"`) | The Effective Profile as bars per Flavor Axis. Any item with a Default Profile works, including datapack-added ones |
 | `spice_road:drying_recipe` | `recipe`, optional `recipe2` (e.g. `"spice_road:drying/dried_clove"`) | Input, results with chances, and drying time with and without heat. Two fit one page |
 | `spice_road:mix_preset` | `preset` (e.g. `"spice_road:pumpkin_spice"`) | An empty jar, the preset's spices in proportion, the jar they make and its Effective Profile |

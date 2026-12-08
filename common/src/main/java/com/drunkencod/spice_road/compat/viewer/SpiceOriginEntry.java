@@ -12,6 +12,7 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 
@@ -25,6 +26,7 @@ import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.spice.Season;
 import com.drunkencod.spice_road.spice.Spice;
+import com.drunkencod.spice_road.stats.ClientDiscoveredSpices;
 import com.drunkencod.spice_road.tooltip.SpiceFlavorTooltips;
 import com.drunkencod.spice_road.tooltip.SpiceProfileTooltips;
 
@@ -34,9 +36,26 @@ import com.drunkencod.spice_road.tooltip.SpiceProfileTooltips;
  * its plant is grown and harvested. Everything that depends on the config is
  * read when laid out.
  *
- * @param spice The Spice.
+ * @param spice         The Spice.
+ * @param showDiscovery Whether to append a {@code Discovered: yes/no} line for
+ *                      the reader; used by the Flavor Folio, not by recipe
+ *                      viewers.
  */
-public record SpiceOriginEntry(Spice spice) implements ViewerEntry {
+public record SpiceOriginEntry(Spice spice, boolean showDiscovery) implements ViewerEntry {
+
+    /** Color of {@code yes} on the discovery line. */
+    private static final int DISCOVERED_YES_COLOR = 0x80FF60;
+    /** Color of {@code no} on the discovery line. */
+    private static final int DISCOVERED_NO_COLOR = 0xFF5C47;
+
+    /**
+     * An entry without the discovery line, as the Recipe Viewers show it.
+     *
+     * @param spice The Spice.
+     */
+    public SpiceOriginEntry(Spice spice) {
+        this(spice, false);
+    }
 
     /**
      * @return One entry per Spice that has a raw item, in enum order.
@@ -78,6 +97,8 @@ public record SpiceOriginEntry(Spice spice) implements ViewerEntry {
         lines.add(plantLine());
         lines.add(harvestLine());
         lines.add(seasonsLine());
+        if (showDiscovery)
+            lines.add(discoveredLine());
 
         int x = SpiceOriginLayout.PANEL_X;
         int y = SpiceOriginLayout.PANEL_Y;
@@ -163,6 +184,15 @@ public record SpiceOriginEntry(Spice spice) implements ViewerEntry {
         }
         return new Line(ViewerText.labeled("spice_origin.seasons", seasons),
                 List.of(ViewerText.translatable("spice_origin.seasons.tooltip")));
+    }
+
+    private Line discoveredLine() {
+        boolean discovered = ClientDiscoveredSpices.isDiscovered(spice);
+        MutableComponent value = ViewerText.translatable(
+                discovered ? "spice_origin.discovered.yes" : "spice_origin.discovered.no")
+                .withStyle(Style.EMPTY.withColor(discovered ? DISCOVERED_YES_COLOR : DISCOVERED_NO_COLOR));
+        return new Line(ViewerText.labeled("spice_origin.discovered", value),
+                List.of(ViewerText.translatable("spice_origin.discovered.tooltip")));
     }
 
     /**

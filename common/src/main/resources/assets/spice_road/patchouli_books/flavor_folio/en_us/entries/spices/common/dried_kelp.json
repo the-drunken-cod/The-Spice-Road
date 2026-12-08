@@ -5,7 +5,7 @@
     "pages": [
         {
             "type": "spice_road:spice_description",
-            "spice": "dried_kelp"
+            "spice": "minecraft:dried_kelp"
         },
         {
             "type": "patchouli:text",
