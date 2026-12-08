@@ -98,7 +98,7 @@ final class EmiViewerRecipe implements EmiRecipe {
             SlotWidget emiSlot = widgets.addSlot(ingredient(slot.stacks()), slot.x(), slot.y());
             for (Component line : slot.tooltip())
                 emiSlot.appendTooltip(line);
-            if (slot.role() == ViewerLayout.Role.OUTPUT)
+            if (slot.role().isOutput())
                 emiSlot.recipeContext(this);
         }
     }

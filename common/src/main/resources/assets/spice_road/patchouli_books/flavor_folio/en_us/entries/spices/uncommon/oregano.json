@@ -4,9 +4,8 @@
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Oregano",
-            "text": "TODO: write the article for Oregano."
+            "type": "spice_road:spice_description",
+            "spice": "oregano"
         },
         {
             "type": "spice_road:spice_info",

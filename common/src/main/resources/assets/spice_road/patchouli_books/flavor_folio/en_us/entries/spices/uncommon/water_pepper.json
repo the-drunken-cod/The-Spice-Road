@@ -4,9 +4,8 @@
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Water Pepper",
-            "text": "TODO: write the article for Water Pepper."
+            "type": "spice_road:spice_description",
+            "spice": "water_pepper"
         },
         {
             "type": "spice_road:spice_info",

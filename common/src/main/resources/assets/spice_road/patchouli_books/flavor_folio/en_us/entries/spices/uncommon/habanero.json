@@ -4,9 +4,8 @@
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Habanero",
-            "text": "TODO: write the article for Habanero."
+            "type": "spice_road:spice_description",
+            "spice": "habanero"
         },
         {
             "type": "spice_road:spice_info",

@@ -76,16 +76,16 @@ final class JeiViewerCategory<T extends ViewerEntry> implements IRecipeCategory<
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, T entry, IFocusGroup focuses) {
         for (ViewerLayout.Slot slot : entry.layout(ViewerDrawing.registries()).slots()) {
-            RecipeIngredientRole role = slot.role() == ViewerLayout.Role.INPUT ? RecipeIngredientRole.INPUT
-                    : RecipeIngredientRole.OUTPUT;
-            // JEI positions the item, not the slot border around it
-            IRecipeSlotBuilder jeiSlot = builder
-                    .addSlot(role, slot.x() + ViewerLayout.SLOT_ITEM_INSET, slot.y() + ViewerLayout.SLOT_ITEM_INSET)
-                    .setStandardSlotBackground()
-                    .addItemStacks(slot.stacks());
-            List<Component> lines = slot.tooltip();
-            if (!lines.isEmpty())
-                jeiSlot.addRichTooltipCallback((view, tooltip) -> tooltip.addAll(lines));
+            int x = slot.x() + ViewerLayout.SLOT_ITEM_INSET;
+            int y = slot.y() + ViewerLayout.SLOT_ITEM_INSET;
+            // BOTH needs one JEI slot per lookup side; only the first draws a background
+            boolean drawn = false;
+            if (slot.role().isInput()) {
+                addJeiSlot(builder, RecipeIngredientRole.INPUT, x, y, slot, !drawn);
+                drawn = true;
+            }
+            if (slot.role().isOutput())
+                addJeiSlot(builder, RecipeIngredientRole.OUTPUT, x, y, slot, !drawn);
         }
     }
 
@@ -97,6 +97,25 @@ final class JeiViewerCategory<T extends ViewerEntry> implements IRecipeCategory<
     @Override
     public @Nullable ResourceLocation getRegistryName(T entry) {
         return entry.id();
+    }
+
+    /**
+     * @param builder     The recipe layout builder.
+     * @param role        JEI's ingredient role.
+     * @param x           Left edge of the item, not the slot border.
+     * @param y           Top edge of the item, not the slot border.
+     * @param slot        The layout slot being registered.
+     * @param background  Whether to draw JEI's standard slot background.
+     */
+    private static void addJeiSlot(IRecipeLayoutBuilder builder, RecipeIngredientRole role, int x, int y,
+            ViewerLayout.Slot slot, boolean background) {
+        // JEI positions the item, not the slot border around it
+        IRecipeSlotBuilder jeiSlot = builder.addSlot(role, x, y).addItemStacks(slot.stacks());
+        if (background)
+            jeiSlot.setStandardSlotBackground();
+        List<Component> lines = slot.tooltip();
+        if (!lines.isEmpty())
+            jeiSlot.addRichTooltipCallback((view, tooltip) -> tooltip.addAll(lines));
     }
 
     /**

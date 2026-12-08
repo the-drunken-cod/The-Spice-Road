@@ -4,9 +4,8 @@
     "category": "spice_road:spices_common",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Thyme",
-            "text": "TODO: write the article for Thyme."
+            "type": "spice_road:spice_description",
+            "spice": "thyme"
         },
         {
             "type": "spice_road:spice_info",

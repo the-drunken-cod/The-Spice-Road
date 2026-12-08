@@ -4,9 +4,8 @@
     "category": "spice_road:spices_common",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Parsley",
-            "text": "TODO: write the article for Parsley."
+            "type": "spice_road:spice_description",
+            "spice": "parsley"
         },
         {
             "type": "spice_road:spice_info",

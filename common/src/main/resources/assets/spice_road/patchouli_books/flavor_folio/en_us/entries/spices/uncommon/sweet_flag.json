@@ -4,9 +4,8 @@
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Sweet Flag",
-            "text": "TODO: write the article for Sweet Flag."
+            "type": "spice_road:spice_description",
+            "spice": "sweet_flag"
         },
         {
             "type": "spice_road:spice_info",

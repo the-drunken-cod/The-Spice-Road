@@ -4,9 +4,8 @@
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Garlic",
-            "text": "TODO: write the article for Garlic."
+            "type": "spice_road:spice_description",
+            "spice": "garlic"
         },
         {
             "type": "spice_road:spice_info",

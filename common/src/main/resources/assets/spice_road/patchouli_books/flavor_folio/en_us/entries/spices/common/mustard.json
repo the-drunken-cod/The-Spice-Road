@@ -4,9 +4,8 @@
     "category": "spice_road:spices_common",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Mustard",
-            "text": "TODO: write the article for Mustard."
+            "type": "spice_road:spice_description",
+            "spice": "mustard"
         },
         {
             "type": "spice_road:spice_info",

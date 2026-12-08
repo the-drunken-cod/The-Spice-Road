@@ -2,7 +2,8 @@
 
 ## `0.1.0-alpha.14`
 - **Features:**
-    - Added the Biostimulant: an expensive consumable that may spawn a small satellite patch of the Spice resolving where it is used. Works on spice-growable ground, or aquatic-growable ground under shallow water. Success chance and max Tier are configurable; Spiceless Regions and over-tier Spices fail distinctly. Crafted from bone meal, dragon breath and a ghast tear (yields 3).
+    - Added Spice Description pages in JEI, EMI and the Flavor Folio, fed by `spice_road.viewer.spice_description.<id>` lang keys (`\n` for line breaks). Shown for each spice's planting item, raw item and processed variants; togglable in the client Recipe Viewers config.
+    - Added the Biostimulant: an expensive consumable that may spawn a small satellite patch of the Spice resolving where it is used. Works on spice-growable ground, or aquatic-growable ground under shallow water. Success chance and max Tier are configurable; Spiceless Regions and over-tier Spices fail distinctly. Crafted from bone meal, dragon's breath and a ghast tear (yields 3).
         - Added the "Abiogenesis" advancement for successfully spawning a spice plant satellite with a Biostimulant.
 - **Changes:**
     - Tweaked max worldgen distance, spacing and shifting for spice heart satellites, collapsed wheelbarrows and spice region hearts, to be more forgiving and a tad more sprawled out.

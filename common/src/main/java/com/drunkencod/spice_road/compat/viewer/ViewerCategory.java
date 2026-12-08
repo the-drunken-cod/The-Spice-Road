@@ -6,9 +6,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.compat.viewer.layout.DryingLayout;
+import com.drunkencod.spice_road.compat.viewer.layout.SpiceDescriptionLayout;
 import com.drunkencod.spice_road.compat.viewer.layout.SpiceOriginLayout;
 import com.drunkencod.spice_road.compat.viewer.layout.SpiceProfileLayout;
 import com.drunkencod.spice_road.platform.Services;
@@ -30,6 +32,9 @@ public enum ViewerCategory {
     SPICE_PROFILE("spice_profile", "spiceProfile", SpiceProfileLayout.WIDTH, SpiceProfileLayout.HEIGHT),
     /** A Spice's growth and rarity facts. */
     SPICE_ORIGIN("spice_origin", "spiceOrigin", SpiceOriginLayout.WIDTH, SpiceOriginLayout.HEIGHT),
+    /** A Spice's prose description from its translation string. */
+    SPICE_DESCRIPTION("spice_description", "spiceDescription", SpiceDescriptionLayout.WIDTH,
+            SpiceDescriptionLayout.HEIGHT),
     /** A drying recipe of the Drying Rack. */
     DRYING("drying", "drying", DryingLayout.WIDTH, DryingLayout.HEIGHT);
 
@@ -92,6 +97,7 @@ public enum ViewerCategory {
                 Item planting = SpiceOriginEntry.plantingItem(Spice.CINNAMON);
                 yield planting != null ? planting.getDefaultInstance() : ItemStack.EMPTY;
             }
+            case SPICE_DESCRIPTION -> Items.BOOK.getDefaultInstance();
             case DRYING -> ModBlocks.DRYING_RACK_ITEMS.get(SpiceRackWood.OAK).get().getDefaultInstance();
         };
     }
@@ -104,7 +110,7 @@ public enum ViewerCategory {
     public List<ItemStack> getCatalysts() {
         return switch (this) {
             case SPICE_PROFILE -> List.of(ModItems.SPICE_GRINDER.get().getDefaultInstance());
-            case SPICE_ORIGIN -> List.of();
+            case SPICE_ORIGIN, SPICE_DESCRIPTION -> List.of();
             case DRYING -> ModBlocks.DRYING_RACK_ITEMS.values().stream()
                     .map(rack -> rack.get().getDefaultInstance()).toList();
         };

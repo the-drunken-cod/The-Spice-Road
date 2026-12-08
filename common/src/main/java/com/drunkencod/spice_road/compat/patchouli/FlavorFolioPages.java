@@ -19,6 +19,7 @@ final class FlavorFolioPages {
 
     /** Registers every page type under {@code spice_road:<name>}. */
     static void register() {
+        add("spice_description", SpiceDescriptionPage.class);
         add("spice_info", SpiceInfoPage.class);
         add("spice_profile", SpiceProfilePage.class);
         add("drying_recipe", DryingRecipePage.class);

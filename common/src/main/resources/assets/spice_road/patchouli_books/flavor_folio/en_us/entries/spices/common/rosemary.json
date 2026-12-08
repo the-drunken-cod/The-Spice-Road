@@ -4,9 +4,8 @@
     "category": "spice_road:spices_common",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Rosemary",
-            "text": "TODO: write the article for Rosemary."
+            "type": "spice_road:spice_description",
+            "spice": "rosemary"
         },
         {
             "type": "spice_road:spice_info",

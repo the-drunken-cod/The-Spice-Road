@@ -19,6 +19,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.compat.viewer.DryingEntry;
+import com.drunkencod.spice_road.compat.viewer.SpiceDescriptionEntry;
 import com.drunkencod.spice_road.compat.viewer.SpiceOriginEntry;
 import com.drunkencod.spice_road.compat.viewer.SpiceProfileEntry;
 import com.drunkencod.spice_road.compat.viewer.ViewerCategory;
@@ -58,6 +59,8 @@ public final class SpiceRoadEmiPlugin implements EmiPlugin {
             addAll(registry, ViewerCategory.SPICE_PROFILE, SpiceProfileEntry.all(TRACKER.begin()));
         if (ViewerCategory.SPICE_ORIGIN.isEnabled())
             addAll(registry, ViewerCategory.SPICE_ORIGIN, SpiceOriginEntry.all());
+        if (ViewerCategory.SPICE_DESCRIPTION.isEnabled())
+            addAll(registry, ViewerCategory.SPICE_DESCRIPTION, SpiceDescriptionEntry.all());
         if (ViewerCategory.DRYING.isEnabled())
             addAll(registry, ViewerCategory.DRYING, DryingEntry.all(registry.getRecipeManager()));
     }

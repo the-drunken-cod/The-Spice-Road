@@ -469,6 +469,7 @@ public class FabricConfigHelper implements IConfigHelper {
         return switch (category) {
             case SPICE_PROFILE -> viewer.spiceProfile;
             case SPICE_ORIGIN -> viewer.spiceOrigin;
+            case SPICE_DESCRIPTION -> viewer.spiceDescription;
             case DRYING -> viewer.drying;
         };
     }
@@ -1224,6 +1225,9 @@ public class FabricConfigHelper implements IConfigHelper {
             @ConfigEntry.Gui.Tooltip
             public boolean spiceOrigin = ConfigSchema.RECIPE_VIEWER_CATEGORIES.get(ViewerCategory.SPICE_ORIGIN)
                     .getDefault();
+            @ConfigEntry.Gui.Tooltip
+            public boolean spiceDescription = ConfigSchema.RECIPE_VIEWER_CATEGORIES
+                    .get(ViewerCategory.SPICE_DESCRIPTION).getDefault();
             @ConfigEntry.Gui.Tooltip
             public boolean drying = ConfigSchema.RECIPE_VIEWER_CATEGORIES.get(ViewerCategory.DRYING).getDefault();
         }

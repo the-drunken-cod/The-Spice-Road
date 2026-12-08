@@ -4,9 +4,8 @@
     "category": "spice_road:spices_epic",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Vanilla",
-            "text": "TODO: write the article for Vanilla."
+            "type": "spice_road:spice_description",
+            "spice": "vanilla"
         },
         {
             "type": "spice_road:spice_info",

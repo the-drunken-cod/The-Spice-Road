@@ -4,6 +4,10 @@
     "category": "spice_road:spices_common",
     "pages": [
         {
+            "type": "spice_road:spice_description",
+            "spice": "dried_kelp"
+        },
+        {
             "type": "patchouli:text",
             "title": "Dried Kelp",
             "text": "TODO: write the article for Dried Kelp."

@@ -4,9 +4,8 @@
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Safflower",
-            "text": "TODO: write the article for Safflower."
+            "type": "spice_road:spice_description",
+            "spice": "safflower"
         },
         {
             "type": "spice_road:spice_info",

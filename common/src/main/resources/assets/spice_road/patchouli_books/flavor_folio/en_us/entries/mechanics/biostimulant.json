@@ -14,7 +14,7 @@
         {
             "type": "patchouli:crafting",
             "recipe": "spice_road:crafting/biostimulant",
-            "text": "Bone meal, dragon breath and a ghast tear yield a couple doses."
+            "text": "Bone meal, dragon's breath and a ghast tear yield a couple doses."
         }
     ]
 }

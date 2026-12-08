@@ -4,9 +4,8 @@
     "category": "spice_road:spices_common",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Dill",
-            "text": "TODO: write the article for Dill."
+            "type": "spice_road:spice_description",
+            "spice": "dill"
         },
         {
             "type": "spice_road:spice_info",

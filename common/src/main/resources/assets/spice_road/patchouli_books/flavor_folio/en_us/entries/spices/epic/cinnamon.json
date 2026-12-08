@@ -4,9 +4,8 @@
     "category": "spice_road:spices_epic",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Cinnamon",
-            "text": "TODO: write the article for Cinnamon."
+            "type": "spice_road:spice_description",
+            "spice": "cinnamon"
         },
         {
             "type": "spice_road:spice_info",

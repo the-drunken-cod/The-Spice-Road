@@ -410,8 +410,9 @@
         - Waypoint for Spiceless Regions
         - Waypoint Name
         - Show New Waypoints
-- [ ] JEI, EMI and Patchouli info page/category.
-    - replaces the spice description, applies to the raw and processed variant and the seed/sapling/vine.
+- [x] JEI, EMI and Patchouli info page/category.
+    - replaces the spice description page in patchouli.
+    - applies to the raw and processed variant and the seed/sapling/vine.
     - datagenned automatically from prepared translation strings.
 - [x] Biostimulant: chance to spawn a satellite from the region's selected spice where it was used. Has to be used on a `#spice_growable` block, can also be used if the block above is water, and the block above that is air, when used on an `#aquatic_spice_growable`.
     - Configurable chance per tier (c:100, u:85, r:65, e:50).
@@ -425,6 +426,7 @@
 - [x] In soil analysis result, use whichever spice ingredient variant has the spice profile (e.g. dried allspice instead of allspice berry).
 - [x] Many full age spices currently don't drop the spice when broken, only the seeds (like water pepper).
     - Every spice crop planted on farmland or dirt needs to have a chance to drop seeds on every harvest. When broken, 1 seeds item should always drop, plus any other loot dropped if the block has reached its max age.
+- [ ] When clicking at or through a block of water with a Dry Psychrometer, turn it into a Soaked Psychrometer. When clicking a water cauldron, also drain one level.
 
 ### Down the line
 - [ ] make animated soaked psychrometer texture; 5 duplicate frames droplet accumulating, 3 frames droplet falling, 25 duplicate frames pause.

@@ -4,9 +4,8 @@
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Caper",
-            "text": "TODO: write the article for Caper."
+            "type": "spice_road:spice_description",
+            "spice": "caper"
         },
         {
             "type": "spice_road:spice_info",

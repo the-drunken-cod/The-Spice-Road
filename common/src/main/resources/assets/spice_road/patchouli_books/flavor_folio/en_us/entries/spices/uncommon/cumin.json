@@ -4,9 +4,8 @@
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Cumin",
-            "text": "TODO: write the article for Cumin."
+            "type": "spice_road:spice_description",
+            "spice": "cumin"
         },
         {
             "type": "spice_road:spice_info",

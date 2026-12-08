@@ -41,7 +41,19 @@ public record ViewerLayout(List<Slot> slots, List<Panel> panels, List<Sprite> sp
         /** Shown when looking up the uses of its stacks. */
         INPUT,
         /** Shown when looking up how to obtain its stacks. */
-        OUTPUT
+        OUTPUT,
+        /** Shown for both recipe and usage lookups of its stacks. */
+        BOTH;
+
+        /** @return Whether this role participates in usage ({@code U}) lookups. */
+        public boolean isInput() {
+            return this == INPUT || this == BOTH;
+        }
+
+        /** @return Whether this role participates in recipe ({@code R}) lookups. */
+        public boolean isOutput() {
+            return this == OUTPUT || this == BOTH;
+        }
     }
 
     /**
@@ -159,9 +171,19 @@ public record ViewerLayout(List<Slot> slots, List<Panel> panels, List<Sprite> sp
     /**
      * @param role The role to filter by.
      * @return The stacks of every slot with {@code role}, one list per slot.
+     *         {@link Role#BOTH} slots are included for both {@link Role#INPUT}
+     *         and {@link Role#OUTPUT}.
      */
     public List<List<ItemStack>> stacksOf(Role role) {
-        return slots.stream().filter(slot -> slot.role() == role).map(Slot::stacks).toList();
+        return slots.stream().filter(slot -> matches(slot.role(), role)).map(Slot::stacks).toList();
+    }
+
+    private static boolean matches(Role slotRole, Role query) {
+        return switch (query) {
+            case INPUT -> slotRole.isInput();
+            case OUTPUT -> slotRole.isOutput();
+            case BOTH -> slotRole == Role.BOTH;
+        };
     }
 
     /** Collects the parts of a {@link ViewerLayout}. */

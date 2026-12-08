@@ -4,9 +4,8 @@
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Horseradish",
-            "text": "TODO: write the article for Horseradish."
+            "type": "spice_road:spice_description",
+            "spice": "horseradish"
         },
         {
             "type": "spice_road:spice_info",

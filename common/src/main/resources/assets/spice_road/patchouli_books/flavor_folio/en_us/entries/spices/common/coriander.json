@@ -4,9 +4,8 @@
     "category": "spice_road:spices_common",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Coriander",
-            "text": "TODO: write the article for Coriander."
+            "type": "spice_road:spice_description",
+            "spice": "coriander"
         },
         {
             "type": "spice_road:spice_info",

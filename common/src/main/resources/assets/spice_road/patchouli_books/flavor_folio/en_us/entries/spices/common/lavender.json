@@ -4,9 +4,8 @@
     "category": "spice_road:spices_common",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Lavender",
-            "text": "TODO: write the article for Lavender."
+            "type": "spice_road:spice_description",
+            "spice": "lavender"
         },
         {
             "type": "spice_road:spice_info",

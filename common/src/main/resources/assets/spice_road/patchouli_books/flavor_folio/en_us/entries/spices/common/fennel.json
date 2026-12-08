@@ -4,9 +4,8 @@
     "category": "spice_road:spices_common",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Fennel",
-            "text": "TODO: write the article for Fennel."
+            "type": "spice_road:spice_description",
+            "spice": "fennel"
         },
         {
             "type": "spice_road:spice_info",

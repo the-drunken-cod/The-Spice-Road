@@ -8,6 +8,10 @@ import { parseArgs } from "node:util";
  * sorted into the category of its Tier. Existing entries are never touched, so hand-written articles are safe
  * and the tool can be re-run whenever a Spice is added.
  *
+ * Skeletons start with a `spice_road:spice_description` page (prose from
+ * `spice_road.viewer.spice_description.<id>`), then origin and profile pages.
+ * `--check` also reports missing description lang keys.
+ *
  * The Spice Profile pages of a skeleton point to the Spice's Processed Spices (read from `ProcessedSpice.java`), as
  * only those carry a profile; Spices without any use the raw item.
  *
@@ -91,7 +95,7 @@ function skeleton(spice: RawSpice, name: string, processed: string[]): string {
     icon: `spice_road:${spice.id}`,
     category: `spice_road:spices_${spice.tier}`,
     pages: [
-      { type: "patchouli:text", title: name, text: `TODO: write the article for ${name}.` },
+      { type: "spice_road:spice_description", spice: spice.id },
       { type: "spice_road:spice_info", spice: spice.id },
       ...profileItems.map(item => ({ type: "spice_road:spice_profile", item: `spice_road:${item}` })),
     ],
@@ -155,6 +159,11 @@ function main() {
   for (const entry of existing) {
     if (!spices.some(spice => spice.id === entry.id))
       problems.push(`${entry.tier}/${entry.id} is not a Spice in spice_meta.json`);
+  }
+  for (const spice of spices) {
+    const key = `spice_road.viewer.spice_description.${spice.id}`;
+    if (!(key in lang))
+      problems.push(`${key} is missing from en_us.json`);
   }
 
   for (const problem of problems)

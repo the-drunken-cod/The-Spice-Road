@@ -4,9 +4,8 @@
     "category": "spice_road:spices_rare",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Star Anise",
-            "text": "TODO: write the article for Star Anise."
+            "type": "spice_road:spice_description",
+            "spice": "star_anise"
         },
         {
             "type": "spice_road:spice_info",

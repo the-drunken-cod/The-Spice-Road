@@ -4,9 +4,8 @@
     "category": "spice_road:spices_epic",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Clove",
-            "text": "TODO: write the article for Clove."
+            "type": "spice_road:spice_description",
+            "spice": "clove"
         },
         {
             "type": "spice_road:spice_info",

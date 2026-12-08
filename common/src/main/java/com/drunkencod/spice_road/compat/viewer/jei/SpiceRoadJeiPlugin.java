@@ -31,6 +31,7 @@ import net.minecraft.world.item.crafting.ShapedRecipePattern;
 
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.compat.viewer.DryingEntry;
+import com.drunkencod.spice_road.compat.viewer.SpiceDescriptionEntry;
 import com.drunkencod.spice_road.compat.viewer.SpiceOriginEntry;
 import com.drunkencod.spice_road.compat.viewer.SpiceProfileEntry;
 import com.drunkencod.spice_road.compat.viewer.ViewerCategory;
@@ -53,6 +54,8 @@ public final class SpiceRoadJeiPlugin implements IModPlugin {
             SpiceProfileEntry.class);
     private static final RecipeType<SpiceOriginEntry> SPICE_ORIGIN = type(ViewerCategory.SPICE_ORIGIN,
             SpiceOriginEntry.class);
+    private static final RecipeType<SpiceDescriptionEntry> SPICE_DESCRIPTION = type(ViewerCategory.SPICE_DESCRIPTION,
+            SpiceDescriptionEntry.class);
     private static final RecipeType<DryingEntry> DRYING = type(ViewerCategory.DRYING, DryingEntry.class);
 
     private static final ViewerRefresh.Tracker TRACKER = ViewerRefresh.register("JEI",
@@ -98,6 +101,9 @@ public final class SpiceRoadJeiPlugin implements IModPlugin {
         if (ViewerCategory.SPICE_ORIGIN.isEnabled())
             registration.addRecipeCategories(new JeiViewerCategory<>(ViewerCategory.SPICE_ORIGIN, SPICE_ORIGIN,
                     gui.createDrawableItemStack(ViewerCategory.SPICE_ORIGIN.getIcon())));
+        if (ViewerCategory.SPICE_DESCRIPTION.isEnabled())
+            registration.addRecipeCategories(new JeiViewerCategory<>(ViewerCategory.SPICE_DESCRIPTION,
+                    SPICE_DESCRIPTION, gui.createDrawableItemStack(ViewerCategory.SPICE_DESCRIPTION.getIcon())));
         if (ViewerCategory.DRYING.isEnabled())
             registration.addRecipeCategories(new JeiViewerCategory<>(ViewerCategory.DRYING, DRYING,
                     gui.createDrawableItemStack(ViewerCategory.DRYING.getIcon())));
@@ -111,6 +117,8 @@ public final class SpiceRoadJeiPlugin implements IModPlugin {
         }
         if (ViewerCategory.SPICE_ORIGIN.isEnabled())
             registration.addRecipes(SPICE_ORIGIN, SpiceOriginEntry.all());
+        if (ViewerCategory.SPICE_DESCRIPTION.isEnabled())
+            registration.addRecipes(SPICE_DESCRIPTION, SpiceDescriptionEntry.all());
         var level = Minecraft.getInstance().level;
         if (level != null)
             addWoodRackVariants(registration, level.getRecipeManager());
@@ -143,6 +151,7 @@ public final class SpiceRoadJeiPlugin implements IModPlugin {
     public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
         addCatalysts(registration, ViewerCategory.SPICE_PROFILE, SPICE_PROFILE);
         addCatalysts(registration, ViewerCategory.SPICE_ORIGIN, SPICE_ORIGIN);
+        addCatalysts(registration, ViewerCategory.SPICE_DESCRIPTION, SPICE_DESCRIPTION);
         addCatalysts(registration, ViewerCategory.DRYING, DRYING);
     }
 

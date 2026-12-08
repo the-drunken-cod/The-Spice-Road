@@ -4,9 +4,8 @@
     "category": "spice_road:spices_rare",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Cardamom",
-            "text": "TODO: write the article for Cardamom."
+            "type": "spice_road:spice_description",
+            "spice": "cardamom"
         },
         {
             "type": "spice_road:spice_info",

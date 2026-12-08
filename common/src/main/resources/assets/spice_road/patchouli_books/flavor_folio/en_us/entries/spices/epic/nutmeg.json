@@ -4,9 +4,8 @@
     "category": "spice_road:spices_epic",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Nutmeg",
-            "text": "TODO: write the article for Nutmeg."
+            "type": "spice_road:spice_description",
+            "spice": "nutmeg"
         },
         {
             "type": "spice_road:spice_info",

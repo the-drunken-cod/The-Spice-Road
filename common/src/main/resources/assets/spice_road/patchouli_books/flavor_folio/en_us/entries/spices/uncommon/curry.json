@@ -4,9 +4,8 @@
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Curry Leaf",
-            "text": "TODO: write the article for Curry Leaf."
+            "type": "spice_road:spice_description",
+            "spice": "curry"
         },
         {
             "type": "spice_road:spice_info",

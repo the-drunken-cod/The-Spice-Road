@@ -4,9 +4,8 @@
     "category": "spice_road:spices_uncommon",
     "pages": [
         {
-            "type": "patchouli:text",
-            "title": "Licorice",
-            "text": "TODO: write the article for Licorice."
+            "type": "spice_road:spice_description",
+            "spice": "licorice"
         },
         {
             "type": "spice_road:spice_info",
