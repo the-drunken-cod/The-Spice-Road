@@ -2,18 +2,18 @@
 
 ## `0.1.0-alpha.14`
 - **Features:**
-    - Added Spice Description pages in JEI, EMI and the Flavor Folio, fed by `spice_road.viewer.spice_description.<id>` lang keys (`\n` for line breaks). Shown for each spice's planting item, raw item and processed variants; togglable in the client Recipe Viewers config.
-    - Added the Biostimulant: an expensive consumable that may spawn a small satellite patch of the Spice resolving where it is used. Works on spice-growable ground, or aquatic-growable ground under shallow water. Success chance and max Tier are configurable; Spiceless Regions and over-tier Spices fail distinctly. Crafted from bone meal, dragon's breath and a ghast tear (yields 3).
+    - Added the Biostimulant: an expensive consumable that may spawn a small satellite patch of the Spice resolving where it is used. Works on spice-growable ground, or aquatic-growable ground under shallow water. Success chance and max tier are configurable; Spiceless Regions and over-tier Spices fail distinctly. Crafted from bone meal, dragon's breath and a ghast tear (yields 3).
         - Added the "Abiogenesis" advancement for successfully spawning a spice plant satellite with a Biostimulant.
+    - Added Spice Description pages in JEI, EMI and the Flavor Folio, fed by `spice_road.viewer.spice_description.<id>` lang keys (`\n` for line breaks). Shown for each spice's planting item, raw item and processed variants; togglable in the client Recipe Viewers config.
 - **Changes:**
     - Tweaked max worldgen distance, spacing and shifting for spice heart satellites, collapsed wheelbarrows and spice region hearts, to be more forgiving and a tad more sprawled out.
     - Made it so beehives may generate on spice trees in tropical (0.002%) and temperate (0.02%) regions.
     - Made the holiday spice mix require sugar.
     - Adjusted textures for poultry spice mix, salad spice mix, spice pottery sherd.
 - **Fixes:**
-    - Fixed missing configured feature for Tonka Trees, leading their regions to generate zero trees.
     - Fixed fully grown spice plants only dropping their seeds when broken or hand-picked outside the region of their spice, or, for Aquatic Spices, out of water. The Spice Region and water now only affect growth; a mature plant always drops its spice.
         - Removed the `spice_road:spice_region_supported` loot condition, which the plant loot tables no longer use.
+    - Fixed missing configured feature for Tonka Trees, leading their regions to generate zero trees.
     - Fixed the Soil Analyzer result and its map waypoint naming the raw item of a Spice instead of the variant that has the spice profile (e.g. Allspice Berry instead of Dried Allspice).
 
 <br>
