@@ -15,7 +15,7 @@ public final class SpiceDescriptionLayout {
 
     /** Width of the viewer category. */
     public static final int WIDTH = 160;
-    /** Height of the viewer category, sized for {@link #MAX_LINES}. */
+    /** Height of the viewer category, sized for {@link #PANEL_HEIGHT}. */
     public static final int HEIGHT = 140;
 
     // #region Header row
@@ -33,10 +33,15 @@ public final class SpiceDescriptionLayout {
     public static final int PANEL_GAP = 2;
     /** Top edge of the panel's content. */
     public static final int PANEL_Y = HEADER_Y + ViewerLayout.SLOT_SIZE + PANEL_GAP + ViewerDrawing.PANEL_BORDER;
-    /** Most description lines drawn in the panel. */
-    public static final int MAX_LINES = 10;
     /** Height of the panel's content area. */
-    public static final int PANEL_HEIGHT = MAX_LINES * ViewerText.LINE_HEIGHT - 1;
+    public static final int PANEL_HEIGHT = 10 * ViewerText.LINE_HEIGHT - 1;
+    /**
+     * Largest scale description prose is drawn at. Below 1 so short blurbs
+     * aren't oversized in the panel.
+     */
+    public static final float PREFERRED_SCALE = 0.8F;
+    /** Smallest scale used before truncating a long description. */
+    public static final float MIN_SCALE = 0.35F;
 
     private SpiceDescriptionLayout() {
     }
@@ -47,5 +52,13 @@ public final class SpiceDescriptionLayout {
      */
     public static int slotX(int index) {
         return index * (ViewerLayout.SLOT_SIZE + SLOT_GAP);
+    }
+
+    /**
+     * @param scale The text scale the lines are drawn at.
+     * @return How many lines fit in {@link #PANEL_HEIGHT} at that scale.
+     */
+    public static int maxLines(float scale) {
+        return Math.max(1, (int) ((PANEL_HEIGHT + 1) / (ViewerText.LINE_HEIGHT * scale)));
     }
 }

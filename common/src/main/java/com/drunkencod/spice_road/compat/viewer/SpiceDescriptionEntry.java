@@ -137,60 +137,115 @@ public sealed interface SpiceDescriptionEntry extends ViewerEntry {
         int x = SpiceDescriptionLayout.PANEL_X;
         int y = SpiceDescriptionLayout.PANEL_Y;
         int panelWidth = width - 2 * SpiceDescriptionLayout.PANEL_X;
-        List<Component> lines = descriptionLines(panelWidth);
+        FittedText fitted = fitDescription(panelWidth);
         layout.panel(x, y, panelWidth, SpiceDescriptionLayout.PANEL_HEIGHT);
-        for (int i = 0; i < lines.size(); i++) {
-            int lineY = y + i * ViewerText.LINE_HEIGHT;
-            layout.text(lines.get(i), x, lineY, ViewerText.PANEL_TEXT_COLOR, true, panelWidth, 1F);
+        int lineHeight = Math.round(ViewerText.LINE_HEIGHT * fitted.scale());
+        for (int i = 0; i < fitted.lines().size(); i++) {
+            Component line = fitted.lines().get(i);
+            if (fitted.placeholder())
+                line = line.copy().withStyle(ChatFormatting.GRAY);
+            layout.text(line, x, y + i * lineHeight, ViewerText.PANEL_TEXT_COLOR, true, panelWidth, fitted.scale());
         }
         return layout.build();
     }
 
     /**
-     * @param maxWidth Width each line may span, in pixels.
-     * @return The description split on {@code \n} and word-wrapped to
-     *         {@code maxWidth}, capped at {@link SpiceDescriptionLayout#MAX_LINES}.
+     * Picks the largest scale in
+     * [{@link SpiceDescriptionLayout#MIN_SCALE}, {@link SpiceDescriptionLayout#PREFERRED_SCALE}]
+     * whose wrapped lines fit in {@link SpiceDescriptionLayout#PANEL_HEIGHT}.
+     *
+     * @param panelWidth Width of the panel's content area.
+     * @return The lines and the scale to draw them at.
      */
-    private List<Component> descriptionLines(int maxWidth) {
+    private FittedText fitDescription(int panelWidth) {
+        DescriptionSource source = descriptionSource();
+        float scale = SpiceDescriptionLayout.PREFERRED_SCALE;
+        List<Component> lines = wrapDescription(source.text(), wrapWidth(panelWidth, scale),
+                SpiceDescriptionLayout.maxLines(scale));
+        int unscaledHeight = Math.max(1, lines.size() * ViewerText.LINE_HEIGHT - 1);
+        if (unscaledHeight * scale <= SpiceDescriptionLayout.PANEL_HEIGHT)
+            return new FittedText(lines, scale, source.placeholder());
+
+        float lo = SpiceDescriptionLayout.MIN_SCALE;
+        float hi = SpiceDescriptionLayout.PREFERRED_SCALE;
+        FittedText best = new FittedText(
+                wrapDescription(source.text(), wrapWidth(panelWidth, lo), SpiceDescriptionLayout.maxLines(lo)), lo,
+                source.placeholder());
+        for (int i = 0; i < 12; i++) {
+            float mid = (lo + hi) * 0.5F;
+            List<Component> wrapped = wrapDescription(source.text(), wrapWidth(panelWidth, mid),
+                    SpiceDescriptionLayout.maxLines(mid));
+            int height = Math.max(1, wrapped.size() * ViewerText.LINE_HEIGHT - 1);
+            if (height * mid <= SpiceDescriptionLayout.PANEL_HEIGHT) {
+                best = new FittedText(wrapped, mid, source.placeholder());
+                lo = mid;
+            } else {
+                hi = mid;
+            }
+        }
+        return best;
+    }
+
+    /**
+     * @param panelWidth Width of the panel's content area.
+     * @param scale      The text scale.
+     * @return Unscaled wrap width that fills {@code panelWidth} once scaled.
+     */
+    private static int wrapWidth(int panelWidth, float scale) {
+        return Math.max(1, (int) (panelWidth / scale));
+    }
+
+    /** @return The description string, and whether it is the missing placeholder. */
+    private DescriptionSource descriptionSource() {
         String key = descriptionKey();
         Language language = Language.getInstance();
+        String missing = language.getOrDefault(ViewerText.KEY + "spice_description.missing");
         if (!language.has(key))
-            return List.of(ViewerText.translatable("spice_description.missing")
-                    .withStyle(ChatFormatting.GRAY));
+            return new DescriptionSource(missing, true);
         String text = language.getOrDefault(key);
-        if (text.isBlank())
-            return List.of(ViewerText.translatable("spice_description.missing")
-                    .withStyle(ChatFormatting.GRAY));
+        return text.isBlank() ? new DescriptionSource(missing, true) : new DescriptionSource(text, false);
+    }
 
+    /**
+     * @param text     The full description, with {@code \n} paragraph breaks.
+     * @param maxWidth Width each line may span, in unscaled pixels.
+     * @param maxLines Most lines to keep.
+     * @return The description split on {@code \n} and word-wrapped to
+     *         {@code maxWidth}, capped at {@code maxLines}.
+     */
+    private static List<Component> wrapDescription(String text, int maxWidth, int maxLines) {
         List<Component> lines = new ArrayList<>();
         for (String paragraph : text.split("\n", -1)) {
             if (paragraph.isEmpty()) {
-                if (lines.size() < SpiceDescriptionLayout.MAX_LINES)
+                if (lines.size() < maxLines)
                     lines.add(Component.empty());
                 continue;
             }
-            lines.addAll(wrapWords(paragraph, maxWidth));
-            if (lines.size() >= SpiceDescriptionLayout.MAX_LINES)
+            lines.addAll(wrapWords(paragraph, maxWidth, maxLines - lines.size()));
+            if (lines.size() >= maxLines)
                 break;
         }
-        if (lines.size() > SpiceDescriptionLayout.MAX_LINES)
-            return lines.subList(0, SpiceDescriptionLayout.MAX_LINES);
+        if (lines.size() > maxLines)
+            return lines.subList(0, maxLines);
         return lines;
     }
 
     /**
      * @param paragraph A single paragraph with no line breaks.
      * @param maxWidth  Width each line may span, in pixels.
+     * @param maxLines  Most lines to return.
      * @return The paragraph word-wrapped into lines of at most {@code maxWidth}.
      */
-    private static List<Component> wrapWords(String paragraph, int maxWidth) {
+    private static List<Component> wrapWords(String paragraph, int maxWidth, int maxLines) {
         List<Component> lines = new ArrayList<>();
+        if (maxLines <= 0)
+            return lines;
         StringBuilder line = new StringBuilder();
         for (String word : paragraph.split(" ", -1)) {
             String candidate = line.isEmpty() ? word : line + " " + word;
             if (!line.isEmpty() && SpiceFlavorTooltips.measureWidth(Component.literal(candidate)) > maxWidth) {
                 lines.add(Component.literal(line.toString()));
-                if (lines.size() >= SpiceDescriptionLayout.MAX_LINES)
+                if (lines.size() >= maxLines)
                     return lines;
                 line.setLength(0);
                 line.append(word);
@@ -199,9 +254,28 @@ public sealed interface SpiceDescriptionEntry extends ViewerEntry {
                 line.append(candidate);
             }
         }
-        if (!line.isEmpty() && lines.size() < SpiceDescriptionLayout.MAX_LINES)
+        if (!line.isEmpty() && lines.size() < maxLines)
             lines.add(Component.literal(line.toString()));
         return lines;
+    }
+
+    /**
+     * The raw description string before wrapping.
+     *
+     * @param text        The string.
+     * @param placeholder Whether {@code text} is the missing-description stand-in.
+     */
+    record DescriptionSource(String text, boolean placeholder) {
+    }
+
+    /**
+     * Wrapped description lines and the scale they should be drawn at.
+     *
+     * @param lines       The lines.
+     * @param scale       The draw scale.
+     * @param placeholder Whether the lines are the missing-description stand-in.
+     */
+    record FittedText(List<Component> lines, float scale, boolean placeholder) {
     }
 
     /**
