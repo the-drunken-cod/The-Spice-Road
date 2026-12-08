@@ -1,5 +1,9 @@
 # `0.1.0`
 
+## `0.1.0-alpha.15`
+
+<br>
+
 ## `0.1.0-alpha.14`
 - **Features:**
     - Added the Biostimulant: an expensive consumable that may spawn a small satellite patch of the Spice resolving where it is used. Works on spice-growable ground, or aquatic-growable ground under shallow water. Success chance and max tier are configurable; Spiceless Regions and over-tier Spices fail distinctly. Crafted from bone meal, dragon's breath and a ghast tear (yields 3).
