@@ -658,7 +658,7 @@ public final class ConfigSchema {
      * soaked forever.
      */
     public static final ConfigOption<Integer> PSYCHROMETER_DURABILITY = add(
-            ConfigOption.ofInt(PSYCHROMETER_ITEM, "durability", 8, 0, 4096)
+            ConfigOption.ofInt(PSYCHROMETER_ITEM, "durability", 4, 0, 4096)
                     .restart(ConfigOption.Restart.GAME));
 
     // #region Collapsed Wheelbarrow
