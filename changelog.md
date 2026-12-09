@@ -1,6 +1,8 @@
 # `0.1.0`
 
 ## `0.1.0-alpha.15`
+- **Fixes:**
+    - Fixed the Soil Analyzer result and its map waypoint using a raw or processed item name (e.g. Dried Fenugreek). They now use the Spice's plain name (e.g. Fenugreek); the hover tooltip still shows the profile-bearing variant.
 
 <br>
 

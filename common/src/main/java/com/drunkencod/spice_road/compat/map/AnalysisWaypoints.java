@@ -10,8 +10,6 @@ import org.jetbrains.annotations.Nullable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.platform.Services;
@@ -54,11 +52,10 @@ public final class AnalysisWaypoints {
 
         SoilAnalysis.Outcome outcome = payload.outcome();
         Spice spice = outcome == SoilAnalysis.Outcome.NAMED ? Spice.byId(payload.spiceId()) : null;
-        Item item = spice == null ? null : SoilAnalysis.tooltipItem(spice);
-        // A name this client can't show is as good as no name
-        if (outcome == SoilAnalysis.Outcome.NAMED && item == null)
+        // A Spice this client can't resolve is as good as no name
+        if (outcome == SoilAnalysis.Outcome.NAMED && spice == null)
             outcome = SoilAnalysis.Outcome.UNKNOWN;
-        String label = label(outcome, item);
+        String label = label(outcome, spice);
         for (MapMod map : MapMod.values()) {
             if (!map.isEnabled() || !map.isLoaded() || FAILED.contains(map)
                     || !Services.CONFIG.isAnalysisWaypointCreated(map, outcome))
@@ -73,14 +70,14 @@ public final class AnalysisWaypoints {
 
     /**
      * @param outcome What the analysis said.
-     * @param item    The item that stands for the named Spice, see
-     *                {@link SoilAnalysis#tooltipItem}.
+     * @param spice   The named Spice, or {@code null} unless {@code outcome} is
+     *                {@link SoilAnalysis.Outcome#NAMED}.
      * @return What stands in for {@code %s} in the name pattern, in the player's
-     *         language.
+     *         language: the Spice's plain name, not a raw or processed item name.
      */
-    private static String label(SoilAnalysis.Outcome outcome, @Nullable Item item) {
-        if (outcome == SoilAnalysis.Outcome.NAMED && item != null)
-            return new ItemStack(item).getHoverName().getString();
+    private static String label(SoilAnalysis.Outcome outcome, @Nullable Spice spice) {
+        if (outcome == SoilAnalysis.Outcome.NAMED && spice != null)
+            return spice.getDisplayName().getString();
         return Component.translatable(LABEL_KEY_PREFIX + (outcome == SoilAnalysis.Outcome.NONE ? "none" : "unknown"))
                 .getString();
     }

@@ -62,9 +62,10 @@ public final class SoilAnalysis {
     }
 
     /**
-     * Picks the item that stands for a Spice in an analysis result, by name and
-     * tooltip, so the tooltip has a Spice Profile. Some Spices only have one on
-     * their {@link ProcessedSpice} items, not on the raw item.
+     * Picks the item whose tooltip to show for a Spice in an analysis result, so
+     * the tooltip has a Spice Profile. Some Spices only have one on their
+     * {@link ProcessedSpice} items, not on the raw item. The visible name is the
+     * Spice's plain name from {@link Spice#getDisplayName()}, not this item's.
      *
      * @param spice The Spice to show.
      * @return The raw item if it has a Spice Profile, else the first Processed
@@ -122,7 +123,7 @@ public final class SoilAnalysis {
                 .contains(ResourceLocation.fromNamespaceAndPath(Constants.MOD_ID, resolved.get().getId()));
         int maxTier = creative ? Tier.EPIC.ordinal() : Services.CONFIG.getSoilAnalyzerMaxIdentifiableTier();
         Outcome outcome = outcome(resolved, maxTier, discovered);
-        // Before registration there is no item to name the Spice by
+        // Before registration there is no item whose tooltip can stand for the Spice
         if (outcome == Outcome.NAMED
                 && (ModItems.byId(resolved.get().getId()) == null || tooltipItem(resolved.get()) == null))
             outcome = Outcome.UNKNOWN;
@@ -133,16 +134,16 @@ public final class SoilAnalysis {
      * Words what an analysis tells the player.
      *
      * @param result The result of {@link #evaluate}.
-     * @return The message to send the player. A named Spice carries its Tier
-     *         color and shows the tooltip of the item that has its Spice Profile
-     *         on hover.
+     * @return The message to send the player. A named Spice uses its plain name
+     *         and shows the tooltip of the item that has its Spice Profile on
+     *         hover.
      */
     public static Component report(Result result) {
         if (result.outcome() == Outcome.NAMED && result.spice() != null) {
             Item tooltipItem = tooltipItem(result.spice());
             if (tooltipItem != null) {
-                // The variant with a profile names the Spice and fills the hover tooltip
-                MutableComponent name = new ItemStack(tooltipItem).getDisplayName().copy().withStyle(style -> style
+                // Plain Spice name in chat; the profile-bearing variant fills the hover tooltip
+                MutableComponent name = result.spice().getDisplayName().copy().withStyle(style -> style
                         .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_ITEM,
                                 new HoverEvent.ItemStackInfo(new ItemStack(tooltipItem)))));
                 return Component.translatable(KEY_PREFIX + "found", name);
