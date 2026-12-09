@@ -31,7 +31,8 @@ import com.drunkencod.spice_road.spice.Spice;
  * {@link CompatRecipeMod#IMMERSIVE_ENGINEERING} toggle is on, though the mod is
  * NeoForge only. Implemented as a plain {@link DataProvider} writing raw JSON, since
  * Immersive Engineering is not a compile-time dependency. The cloche consumes
- * the planting item, so it's returned at the tier's seed drop chance.
+ * the planting item, so two independent rolls at the tier's seed drop chance
+ * return it (and may surplus a second).
  */
 public class ImmersiveEngineeringClocheRecipeProvider implements DataProvider {
 
@@ -78,8 +79,10 @@ public class ImmersiveEngineeringClocheRecipeProvider implements DataProvider {
 
         JsonArray results = new JsonArray();
         ResourceLocation productId = BuiltInRegistries.ITEM.getKey(product);
+        float seedChance = spice.getTier().getSeedDropChance();
         results.add(CompatRecipeJson.itemStack(productId, 1));
-        results.add(chanceResult(seedId, spice.getTier().getSeedDropChance()));
+        results.add(chanceResult(seedId, seedChance));
+        results.add(chanceResult(seedId, seedChance));
         recipe.add("results", results);
         return recipe;
     }

@@ -95,7 +95,9 @@ public class BotanyPotsRecipeProvider implements DataProvider {
 
         JsonArray items = new JsonArray();
         addSpiceDrops(items, product);
-        items.add(drop(BuiltInRegistries.ITEM.getKey(seed), 1, spice.getTier().getSeedDropChance()));
+        float seedChance = spice.getTier().getSeedDropChance();
+        items.add(drop(BuiltInRegistries.ITEM.getKey(seed), 1, seedChance));
+        items.add(drop(BuiltInRegistries.ITEM.getKey(seed), 1, seedChance));
         recipe.add("drops", dropProviders(items));
         return recipe;
     }

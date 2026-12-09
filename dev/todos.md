@@ -456,7 +456,8 @@
         - [ ] Sugar: 
         - [ ] MSG: 
 - [ ] Optional resourcepack to make sapling ages show different, taller models, like in Vanilla Tweaks.
-- [ ] Reevaluate and rebalance spice seed/sapling drop chances.
+- [x] Reevaluate and rebalance spice seed/sapling drop chances.
+    - Mature plant break/cut loot: guaranteed planting item + tier-chance bonus seed/cutting (Create surplus). Pots/cloche plant recipes: two tier-chance rolls. Tree sapling pot drops left as a single roll.
 - [ ] Allow eating certain spices, raw or processed.
     - [ ] Make some raw spices like nutmeg extremely poisonous when consumed.
 - [ ] Double-r-click on Drying Rack with empty hand places spices from the inventory in it.

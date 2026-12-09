@@ -2,6 +2,8 @@
 
 ## `0.1.0-alpha.15`
 - **Changes:**
+    - Mature spice plants can now drop a bonus seed or cutting on harvest, chance by tier (common most often, epic least), so farms like Create Mechanical Harvesters slowly multiply planting items instead of only breaking even.
+    - Hardy spice Botany Pots and Immersive Engineering Garden Cloche recipes now roll the planting item twice at the same tier chance, so they can surplus seeds too.
     - A Dry Psychrometer can now be soaked by right-clicking a water source or a water cauldron (which loses one level).
     - In Creative mode the Soil Analyzer now works on any block, or on air at the player's feet, for an instant reading.
 - **Fixes:**
