@@ -839,7 +839,7 @@
     "spice_road.tooltip.grinder_session": "Currently seasoning: %sx %s",
     "spice_road.tooltip.grinder_usage": "Combines spices to apply seasoning.",
     "spice_road.tooltip.jar_usage": "Condenses up to 8 spices into a mix that can be used several times.",
-    "spice_road.tooltip.psychrometer_dry": "Needs to be drenched in water before use.",
+    "spice_road.tooltip.psychrometer_dry": "Needs to be drenched in water before use. Right-click a water source or water cauldron, or craft it with a water container.",
     "spice_road.tooltip.psychrometer": "Measures the local temperature and humidity.",
     "spice_road.tooltip.region_bound": "Only grows where it was found.",
     "spice_road.tooltip.seasoning_effects": "When eaten:",

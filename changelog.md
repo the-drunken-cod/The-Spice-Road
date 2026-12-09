@@ -1,8 +1,10 @@
 # `0.1.0`
 
 ## `0.1.0-alpha.15`
+- **Changes:**
+    - A Dry Psychrometer can now be soaked by right-clicking a water source or a water cauldron (which loses one level).
 - **Fixes:**
-    - Fixed the Soil Analyzer result and its map waypoint using a raw or processed item name (e.g. Dried Fenugreek). They now use the Spice's plain name (e.g. Fenugreek); the hover tooltip still shows the profile-bearing variant.
+    - Fixed the Soil Analyzer result and its map waypoint using a raw or processed item name (e.g. Dried Fenugreek). They now use the Spice's plain name (e.g. `[Fenugreek]`), still in brackets and colored by Tier; the hover tooltip still shows the profile-bearing variant.
 
 <br>
 

@@ -13,8 +13,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.stats.Stats;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,10 +27,18 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
 
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.item.UseProgress;
@@ -40,9 +52,10 @@ import com.drunkencod.spice_road.spice.region.SublevelPositions;
 
 /**
  * The Psychrometer: a soaked one, held up in the open for a while, tells the
- * {@link Climate} at the player's position. A dry one can't measure and has to
- * be soaked in water first (see {@link PsychrometerSoakRecipe}). Every reading
- * wears the soaked one; once its durability is used up it dries out instead of
+ * {@link Climate} at the player's position. A dry one can't measure until it is
+ * soaked — by crafting (see {@link PsychrometerSoakRecipe}), or by right-clicking
+ * a water source or a water cauldron (which loses one level). Every reading wears
+ * the soaked one; once its durability is used up it dries out instead of
  * breaking.
  * <p>
  * Only the server knows the world generation surface, so the client starts the
@@ -124,8 +137,36 @@ public class PsychrometerItem extends Item {
     }
 
     @Override
+    public InteractionResult useOn(UseOnContext context) {
+        Player player = context.getPlayer();
+        if (player == null || soaked || !Services.CONFIG.isPsychrometerEnabled())
+            return InteractionResult.PASS;
+
+        Level level = context.getLevel();
+        BlockPos pos = context.getClickedPos();
+        BlockState state = level.getBlockState(pos);
+        if (!state.is(Blocks.WATER_CAULDRON) || !level.mayInteract(player, pos))
+            return InteractionResult.PASS;
+
+        ItemStack soakedStack = soak(context.getItemInHand());
+        if (!level.isClientSide()) {
+            LayeredCauldronBlock.lowerFillLevel(state, level, pos);
+            level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.gameEvent(player, GameEvent.FLUID_PICKUP, pos);
+            player.awardStat(Stats.USE_CAULDRON);
+            player.setItemInHand(context.getHand(), soakedStack);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide());
+    }
+
+    @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (!soaked) {
+            InteractionResultHolder<ItemStack> fromWater = trySoakFromWater(level, player, stack);
+            if (fromWater != null)
+                return fromWater;
+        }
         PsychrometerCheck check = check(level, player);
         if (check == PsychrometerCheck.BELOW_SURFACE && !player.isCreative()
                 && player instanceof ServerPlayer serverPlayer) {
@@ -340,6 +381,41 @@ public class PsychrometerItem extends Item {
         boolean[] broke = { false };
         stack.hurtAndBreak(1, level, player, item -> broke[0] = true);
         return broke[0] ? dried : stack;
+    }
+
+    // #region Soaking
+
+    /**
+     * Soaks a Dry Psychrometer in a water source the player is looking at or
+     * through, the way a glass bottle fills. Does nothing when the Psychrometer
+     * is switched off, already soaked, or the ray doesn't hit water.
+     *
+     * @return The soaked result, or {@code null} when this use isn't a soak.
+     */
+    private InteractionResultHolder<ItemStack> trySoakFromWater(Level level, Player player, ItemStack stack) {
+        if (!Services.CONFIG.isPsychrometerEnabled())
+            return null;
+        HitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+        if (hit.getType() != HitResult.Type.BLOCK)
+            return null;
+        BlockPos pos = ((BlockHitResult) hit).getBlockPos();
+        if (!level.mayInteract(player, pos) || !level.getFluidState(pos).is(FluidTags.WATER))
+            return null;
+
+        ItemStack soakedStack = soak(stack);
+        if (!level.isClientSide()) {
+            level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.PLAYERS, 1.0F, 1.0F);
+            level.gameEvent(player, GameEvent.FLUID_PICKUP, pos);
+        }
+        return InteractionResultHolder.sidedSuccess(soakedStack, level.isClientSide());
+    }
+
+    /**
+     * @param dry The Dry Psychrometer being soaked.
+     * @return A Soaked Psychrometer carrying over enchantments and the name.
+     */
+    private static ItemStack soak(ItemStack dry) {
+        return carryOver(dry, new ItemStack(ModItems.SOAKED_PSYCHROMETER.get()));
     }
 
     // #region Helpers

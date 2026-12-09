@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import org.jetbrains.annotations.Nullable;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
@@ -135,18 +136,20 @@ public final class SoilAnalysis {
      *
      * @param result The result of {@link #evaluate}.
      * @return The message to send the player. A named Spice uses its plain name
-     *         and shows the tooltip of the item that has its Spice Profile on
-     *         hover.
+     *         in brackets, colored by {@link Tier}, and shows the tooltip of the
+     *         item that has its Spice Profile on hover.
      */
     public static Component report(Result result) {
         if (result.outcome() == Outcome.NAMED && result.spice() != null) {
             Item tooltipItem = tooltipItem(result.spice());
             if (tooltipItem != null) {
-                // Plain Spice name in chat; the profile-bearing variant fills the hover tooltip
+                // Plain Spice name like an item link: [Name] in Tier color; profile item on hover
                 MutableComponent name = result.spice().getDisplayName().copy().withStyle(style -> style
+                        .withColor(result.spice().getTier().getRarity().color())
                         .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_ITEM,
                                 new HoverEvent.ItemStackInfo(new ItemStack(tooltipItem)))));
-                return Component.translatable(KEY_PREFIX + "found", name);
+                return Component.translatable(KEY_PREFIX + "found",
+                        Component.literal("[").append(name).append("]").withStyle(ChatFormatting.WHITE));
             }
             return Component.translatable(KEY_PREFIX + "unknown");
         }

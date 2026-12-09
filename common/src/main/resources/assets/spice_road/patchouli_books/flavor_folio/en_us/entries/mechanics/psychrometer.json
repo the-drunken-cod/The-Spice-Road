@@ -9,12 +9,18 @@
             "item": "spice_road:soaked_psychrometer",
             "title": "Psychrometer",
             "link_recipe": true,
-            "text": "Two thermometers side by side, one wrapped in a bit of soaked cloth. Their difference over time gives away both the temperature and humidity, and with that the climate that decides which $(l:basics/what_is_a_spice)spices$() may grow here.$(br)Hold it up for a while, in the open air. Caves and the insides of mountains tell it nothing."
+            "text": "Two thermometers side by side, one wrapped in a bit of soaked cloth. Their difference over time gives away both the temperature and humidity, and with that the climate that decides which $(l:basics/what_is_a_spice)spices$() may grow here.$(br)Craft a dry one, then drench it in water. Hold the soaked instrument up for a while, in the open air. Caves and the insides of mountains tell it nothing."
         },
         {
             "type": "patchouli:crafting",
             "recipe": "spice_road:crafting/dry_psychrometer",
             "recipe2": "spice_road:crafting/soaked_psychrometer"
+        },
+        {
+            "type": "patchouli:spotlight",
+            "item": "minecraft:water_bucket",
+            "title": "Soaking on the go",
+            "text": "Don't have a bucket on hand? Simply use a Dry Psychrometer on a water source."
         }
     ]
 }
