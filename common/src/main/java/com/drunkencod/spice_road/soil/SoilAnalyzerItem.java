@@ -21,7 +21,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
@@ -53,6 +55,9 @@ import com.drunkencod.spice_road.stats.ModStats;
  * The Soil Analyzer: held on a dirt block for a few seconds it takes a Soil
  * Sample, removing the block. A finished set of samples (see
  * {@link SoilSamples}) is analyzed by {@link SoilAnalysis}.
+ * <p>
+ * In Creative mode a single use on any block, or on air at the player's feet,
+ * analyzes immediately without removing blocks.
  * <p>
  * The same {@link #check} runs on both sides so the client only starts the use
  * animation when the server will accept the sample; the server alone drives the
@@ -147,6 +152,27 @@ public class SoilAnalyzerItem extends Item {
         return InteractionResult.CONSUME;
     }
 
+    /**
+     * Creative only: right-clicking air samples at the player's feet. Survival
+     * still needs a usable block via {@link #useOn}.
+     */
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!player.isCreative())
+            return InteractionResultHolder.pass(stack);
+
+        BlockPos pos = player.blockPosition();
+        SoilSampleCheck check = check(level, player, stack, pos);
+        if (check != SoilSampleCheck.OK) {
+            tell(player, check.message());
+            return InteractionResultHolder.fail(stack);
+        }
+        if (level instanceof ServerLevel serverLevel && player instanceof ServerPlayer serverPlayer)
+            takeSample(serverPlayer, serverLevel, stack, pos);
+        return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
+    }
+
     @Override
     public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingTicks) {
         int total = getUseDuration(stack, entity);
@@ -193,7 +219,8 @@ public class SoilAnalyzerItem extends Item {
 
     /**
      * Checks whether a sample may be taken at a block. The protection checks
-     * need the server, so the client only runs the rest.
+     * need the server, so the client only runs the rest. Creative mode skips the
+     * usable-block and blocked-above rules so any block or air works.
      *
      * @param level  The level the block is in.
      * @param player The player taking the sample.
@@ -204,13 +231,15 @@ public class SoilAnalyzerItem extends Item {
     public static SoilSampleCheck check(Level level, Player player, ItemStack stack, BlockPos pos) {
         if (!Services.CONFIG.isSoilAnalyzerEnabled())
             return SoilSampleCheck.DISABLED;
-        if (!level.getBlockState(pos).is(SOIL_ANALYZER_USABLE_ON))
+
+        boolean creative = player.isCreative();
+        if (!creative && !level.getBlockState(pos).is(SOIL_ANALYZER_USABLE_ON))
             return SoilSampleCheck.NOT_DIRT;
 
         BlockPos abovePos = pos.above();
         BlockState above = level.getBlockState(abovePos);
         boolean breaksAbove = isBrokenWithSample(above);
-        if (!above.isAir() && !(above.getBlock() instanceof LiquidBlock) && !breaksAbove
+        if (!creative && !above.isAir() && !(above.getBlock() instanceof LiquidBlock) && !breaksAbove
                 && !above.isFaceSturdy(level, abovePos, Direction.DOWN))
             return SoilSampleCheck.BLOCKED_ABOVE;
 
@@ -220,7 +249,7 @@ public class SoilAnalyzerItem extends Item {
         if (spacing != SoilSamples.Spacing.OK)
             return SoilSampleCheck.of(spacing);
 
-        if (!player.isCreative() && player instanceof ServerPlayer serverPlayer
+        if (!creative && player instanceof ServerPlayer serverPlayer
                 && (isProtected(level, serverPlayer, pos)
                         || (breaksAbove && isProtected(level, serverPlayer, abovePos))))
             return SoilSampleCheck.PROTECTED;

@@ -850,7 +850,7 @@
     "spice_road.tooltip.shift_key": "Shift",
     "spice_road.tooltip.biostimulant_usage": "Use on the right ground to try growing some of the local Spice.",
     "spice_road.tooltip.soil_analyzer_samples": "Soil samples: %1$s/%2$s",
-    "spice_road.tooltip.soil_analyzer_usage": "Use on dirt to find out which Spice grows naturally.",
+    "spice_road.tooltip.soil_analyzer_usage": "Use on dirt to find out which Spice grows naturally. In Creative mode, any block or the air at your feet works instantly.",
     "spice_road.tooltip.spice_mix.contents": "Contains:",
     "spice_road.tooltip.spice_mix.uses": "Uses left: %1$s/%2$s",
     "spice_road.tooltip.spice_rack_usage": "Makes stored spices available to nearby grinders.",
