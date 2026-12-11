@@ -38,10 +38,10 @@ public enum Tier implements StringRepresentable {
     }
 
     /**
-     * @return The chance, from {@code 0.0} to {@code 1.0}, that a mature plant
-     *         of this tier drops a bonus planting item on break or cut harvest,
-     *         and the chance of each planting-item roll in pot-style compat
-     *         recipes. Rarer tiers surplus seeds less often.
+     * @return The chance, from {@code 0.0} to {@code 1.0}, that a harvested
+     *         Spice Tree in pot-style compat recipes drops its sapling.
+     *         Saplings are renewable, unlike seeds and cuttings, which never
+     *         use a chance. Rarer tiers surplus saplings less often.
      */
     public float getSeedDropChance() {
         return seedDropChance;

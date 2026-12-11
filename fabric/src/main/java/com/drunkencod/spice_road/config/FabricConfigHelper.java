@@ -261,11 +261,6 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
-    public double getHarvestLuckSeedChanceBonus() {
-        return value(ConfigSchema.HARVEST_LUCK_SEED_CHANCE_BONUS, server().harvestLuck.seedChanceBonus);
-    }
-
-    @Override
     public double getFlavorSoftCap() {
         return value(ConfigSchema.FLAVOR_SOFT_CAP, server().flavor.softCap);
     }
@@ -535,9 +530,9 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
-    public double getBiostimulantSuccessChance(Tier tier) {
-        return value(ConfigSchema.BIOSTIMULANT_SUCCESS_CHANCE_BY_TIER.get(tier),
-                server().biostimulant.successChance.of(tier));
+    public int getBiostimulantTries(Tier tier) {
+        return value(ConfigSchema.BIOSTIMULANT_TRIES_BY_TIER.get(tier),
+                server().biostimulant.tries.of(tier));
     }
 
     @Override
@@ -875,8 +870,6 @@ public class FabricConfigHelper implements IConfigHelper {
             public int maxLevel = ConfigSchema.HARVEST_LUCK_MAX_LEVEL.getDefault();
             @ConfigEntry.Gui.Tooltip
             public double yieldBonus = ConfigSchema.HARVEST_LUCK_YIELD_BONUS.getDefault();
-            @ConfigEntry.Gui.Tooltip
-            public double seedChanceBonus = ConfigSchema.HARVEST_LUCK_SEED_CHANCE_BONUS.getDefault();
         }
 
         /** How stored Spice Profiles turn into the flavor a player gets. */
@@ -1009,12 +1002,12 @@ public class FabricConfigHelper implements IConfigHelper {
             public int maxIdentifiableTier = ConfigSchema.SOIL_ANALYZER_MAX_IDENTIFIABLE_TIER.getDefault();
         }
 
-        /** How the Biostimulant rolls to spawn a satellite patch. */
+        /** How the Biostimulant spawns a satellite patch. */
         public static class Biostimulant {
             @ConfigEntry.Gui.Tooltip
             public int maxTier = ConfigSchema.BIOSTIMULANT_MAX_TIER.getDefault();
             @ConfigEntry.Gui.CollapsibleObject
-            public PerTier successChance = PerTier.of(ConfigSchema.BIOSTIMULANT_SUCCESS_CHANCE_BY_TIER);
+            public PerTierInt tries = PerTierInt.of(ConfigSchema.BIOSTIMULANT_TRIES_BY_TIER);
         }
 
         /** How the Psychrometer reads the local Climate. */
@@ -1305,6 +1298,44 @@ public class FabricConfigHelper implements IConfigHelper {
          * @return That tier's configured value.
          */
         public double of(Tier tier) {
+            return switch (tier) {
+                case COMMON -> common;
+                case UNCOMMON -> uncommon;
+                case RARE -> rare;
+                case EPIC -> epic;
+            };
+        }
+    }
+
+    /** Integer counterpart of {@link PerTier}. */
+    public static class PerTierInt {
+        @ConfigEntry.Gui.Tooltip
+        public int common;
+        @ConfigEntry.Gui.Tooltip
+        public int uncommon;
+        @ConfigEntry.Gui.Tooltip
+        public int rare;
+        @ConfigEntry.Gui.Tooltip
+        public int epic;
+
+        /**
+         * @param entries The schema's per-tier options for one section.
+         * @return A value object holding each tier's default.
+         */
+        static PerTierInt of(java.util.Map<Tier, ConfigOption<Integer>> entries) {
+            PerTierInt values = new PerTierInt();
+            values.common = entries.get(Tier.COMMON).getDefault();
+            values.uncommon = entries.get(Tier.UNCOMMON).getDefault();
+            values.rare = entries.get(Tier.RARE).getDefault();
+            values.epic = entries.get(Tier.EPIC).getDefault();
+            return values;
+        }
+
+        /**
+         * @param tier The tier to read.
+         * @return That tier's configured value.
+         */
+        public int of(Tier tier) {
             return switch (tier) {
                 case COMMON -> common;
                 case UNCOMMON -> uncommon;

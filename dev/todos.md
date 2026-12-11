@@ -427,6 +427,12 @@
 - [x] Many full age spices currently don't drop the spice when broken, only the seeds (like water pepper).
     - Every spice crop planted on farmland or dirt needs to have a chance to drop seeds on every harvest. When broken, 1 seeds item should always drop, plus any other loot dropped if the block has reached its max age.
 - [x] When clicking at or through a block of water with a Dry Psychrometer, turn it into a Soaked Psychrometer. When clicking a water cauldron, also drain one level.
+- [x] Rebalance spice seeds:
+    - Seeds need to be finite, until the player unlocks Biostimulant to get more seeds.
+        - Biostimulant should not have a success chance anymore, but the amount of generated spices should be dependent on the tier. Tree and vine spices can stay at 1 tree.
+            - Config chance options and unused messages need to be removed.
+        - Mention in Flavor Folio that seeds are finite until unlocking `$(l)Biostimulant$()`.
+- [ ] FTB Ultimine compatibility needs to be investigated; at the moment some spices like wasabi and saffron don't drop their spice item at all when harvested, both via right click and breaking the mature plant.
 
 ### Down the line
 - [ ] make animated soaked psychrometer texture; 5 duplicate frames droplet accumulating, 3 frames droplet falling, 25 duplicate frames pause.

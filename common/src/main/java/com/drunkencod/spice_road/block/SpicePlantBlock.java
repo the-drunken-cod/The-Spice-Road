@@ -19,6 +19,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.BlockGetter;
@@ -350,12 +351,14 @@ public abstract class SpicePlantBlock extends CropBlock {
 
     /**
      * Drops the same loot as breaking the mature plant (rolled from its loot
-     * table, so datapacks and loot modifiers apply) from the clicked face, then
-     * resets the plant to age {@code 0} so it regrows instead of breaking. The
-     * break loot table of a Hand-Pick Spice only drops the seed, so for those
-     * the Spice itself is added here, with the yield of the player's
-     * {@link HarvestLuck}; this is the only way to obtain it. For every other
-     * Spice, this is a shortcut that spares the plant.
+     * table, so datapacks and loot modifiers apply) from the clicked face,
+     * except for the one planting item the break loot table guarantees, since
+     * the plant stays and planting items are finite. Then resets the plant to
+     * age {@code 0} so it regrows instead of breaking. The break loot table of
+     * a Hand-Pick Spice only drops the seed, so for those the Spice itself is
+     * added here, with the yield of the player's {@link HarvestLuck}; this is
+     * the only way to obtain it. For every other Spice, this is a shortcut
+     * that spares the plant.
      *
      * @param sound The harvest sound, played at the plant's position.
      */
@@ -367,6 +370,7 @@ public abstract class SpicePlantBlock extends CropBlock {
         ModStats.award(player, ModStats.HAND_PICKED_HARVESTS);
         List<ItemStack> drops = new ArrayList<>(
                 Block.getDrops(state, serverLevel, pos, null, player, player.getMainHandItem()));
+        withholdOnePlantingItem(drops);
         if (spice.requiresHandPick()) {
             int yield = HarvestLuck.rollYield(level.getRandom(), player);
             if (yield > 0)
@@ -380,6 +384,25 @@ public abstract class SpicePlantBlock extends CropBlock {
         BlockState harvestedState = state.setValue(getAgeProperty(), 0);
         level.setBlock(pos, harvestedState, Block.UPDATE_CLIENTS);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(player, harvestedState));
+    }
+
+    /**
+     * Removes one of this plant's planting items from {@code drops}, if there
+     * is one: the plant survives a harvest, so the seed its break loot
+     * guarantees would be a net gain.
+     */
+    private void withholdOnePlantingItem(List<ItemStack> drops) {
+        Item planting = seedItem.get().asItem();
+        for (int i = 0; i < drops.size(); i++) {
+            ItemStack drop = drops.get(i);
+            if (!drop.is(planting))
+                continue;
+
+            drop.shrink(1);
+            if (drop.isEmpty())
+                drops.remove(i);
+            return;
+        }
     }
 
     // #region misc

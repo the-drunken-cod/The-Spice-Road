@@ -26,6 +26,11 @@
             "text": "Once found, hardy plants can be grown anywhere, while the others will need to be grown where they were found. The highest tier spices, like $(l:spices/epic/saffron)Saffron$() and $(l:spices/epic/vanilla)Vanilla$(), prevent any automation from harvesting them, instead requiring a player to hand-pick them."
         },
         {
+            "type": "patchouli:text",
+            "title": "Finite Seeds",
+            "text": "Seeds and cuttings are finite. Picking a ripe plant by hand leaves its seed in the ground, and breaking a plant always returns the one seed it grew from, but you never get more than you started with. Move them wherever the ground suits them, but treasure every one you find, because seeds only multiply once you unlock $(l:mechanics/biostimulant)Biostimulant$()."
+        },
+        {
             "type": "patchouli:relations",
             "title": "Next Steps",
             "entries": [

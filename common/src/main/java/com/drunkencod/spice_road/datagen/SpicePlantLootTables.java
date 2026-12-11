@@ -10,9 +10,9 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
-import com.drunkencod.spice_road.loot.HarvestSeedChanceCondition;
 import com.drunkencod.spice_road.loot.HarvestYieldFunction;
 import com.drunkencod.spice_road.spice.Spice;
+
 /**
  * Shared loot table shape for every {@code BUSH}/{@code FLOWER_PATCH}/
  * {@code CROP}/{@code RHIZOME} Spice Plant block. Datagenned per
@@ -20,10 +20,10 @@ import com.drunkencod.spice_road.spice.Spice;
  * enum member by the per-loader loot providers
  * ({@code NeoForgeSpiceLootProvider} / {@code FabricSpiceLootProvider}).
  * <p>
- * Every age drops one planting item (Bad Luck can suppress it). A mature plant
- * may drop a second planting item at the Spice's
- * {@link com.drunkencod.spice_road.spice.Tier#getSeedDropChance() tier chance},
- * so break-and-replant farms (including Create harvesters) slowly surplus.
+ * Planting items are finite: a plant of any age always drops exactly its one
+ * planting item, with no condition, chance or Luck, so a break of any kind
+ * (player, water, piston, explosion) never loses one and never creates an
+ * extra.
  */
 public final class SpicePlantLootTables {
 
@@ -31,13 +31,11 @@ public final class SpicePlantLootTables {
         }
 
         /**
-         * Builds the Spice Plant loot table: a plant of any age drops its
-         * planting item so a break never leaves the player empty-handed (only
-         * Bad Luck can suppress that; see {@code HarvestLuck#seedChance}). A
-         * mature plant may drop a second planting item at the Spice's tier
-         * seed chance. The raw Spice product also drops at {@code maxAge},
-         * whatever Spice Region it stands in, unless the Spice has a Hand-Pick
-         * Requirement and can only be obtained by picking it.
+         * Builds the Spice Plant loot table: a plant of any age drops exactly
+         * one planting item, so a break never loses or multiplies it. The raw
+         * Spice product also drops at {@code maxAge}, whatever Spice Region it
+         * stands in, unless the Spice has a Hand-Pick Requirement and can only
+         * be obtained by picking it.
          *
          * @param block        The Spice Plant block this loot table is for.
          * @param ageProperty  The block's growth-stage property (its
@@ -45,12 +43,10 @@ public final class SpicePlantLootTables {
          * @param maxAge       The block's configured final growth stage, which
          *                     differs between Source Types (its
          *                     {@link net.minecraft.world.level.block.CropBlock#getMaxAge()}).
-         * @param seedItem     Planting item, dropped at every age and possibly
-         *                     again when mature.
+         * @param seedItem     Planting item, dropped once at every age.
          * @param productItem  Raw Spice item, dropped only at {@code maxAge}.
-         * @param spice        The Spice this plant grows, which decides the
-         *                     mature bonus chance and whether a break harvest
-         *                     drops the product at all.
+         * @param spice        The Spice this plant grows, which decides whether
+         *                     a break harvest drops the product at all.
          * @return The assembled loot table, ready to pass to a
          *         {@code BlockLootSubProvider}'s {@code add(Block, LootTable.Builder)}.
          */
@@ -68,13 +64,6 @@ public final class SpicePlantLootTables {
                 LootTable.Builder table = LootTable.lootTable()
                                 .withPool(LootPool.lootPool()
                                                 .setRolls(ConstantValue.exactly(1.0F))
-                                                .when(HarvestSeedChanceCondition.harvestSeedChance(1.0F))
-                                                .add(LootItem.lootTableItem(seedItem)))
-                                .withPool(LootPool.lootPool()
-                                                .setRolls(ConstantValue.exactly(1.0F))
-                                                .when(isMature)
-                                                .when(HarvestSeedChanceCondition
-                                                                .harvestSeedChance(spice.getTier().getSeedDropChance()))
                                                 .add(LootItem.lootTableItem(seedItem)));
                 if (spice.requiresHandPick())
                         return table;

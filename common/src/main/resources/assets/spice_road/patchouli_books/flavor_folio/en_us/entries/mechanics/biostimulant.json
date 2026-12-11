@@ -9,7 +9,7 @@
             "item": "spice_road:biostimulant",
             "title": "Biostimulant",
             "link_recipe": true,
-            "text": "An expensive concoction that may coax a small patch of the local $(l:basics/what_is_a_spice)Spice$() out of the ground.$(br)Use it on blocks tagged $(code)#spice_road:spice_growable$(), or $(code)#spice_road:aquatic_spice_growable$() in shallow water. The success chance drops with rarity, and Spiceless Regions or those above the configured max tier always fail."
+            "text": "An expensive concoction that coaxes a small patch of the local $(l:basics/what_is_a_spice)Spice$() out of the ground. Rarer Spices grow smaller patches, and it is the only way to get more seeds than you found.$(br)Use it on blocks tagged $(code)#spice_road:spice_growable$(), or $(code)#spice_road:aquatic_spice_growable$() in shallow water. Spiceless Regions, or Spices above the configured max tier, refuse it and keep the dose."
         },
         {
             "type": "patchouli:crafting",

@@ -38,11 +38,14 @@ public final class SpiceSatellitePlacement {
     /** Default horizontal spread, matching {@code spice_heart_satellite}. */
     public static final int DEFAULT_XZ_SPREAD = 5;
 
-    /** Biostimulant plant attempts - a tighter patch than worldgen satellites. */
-    public static final int BIOSTIMULANT_TRIES = 6;
-
     /** Biostimulant horizontal spread - a tighter patch than worldgen satellites. */
     public static final int BIOSTIMULANT_XZ_SPREAD = 2;
+
+    /**
+     * Attempts made to place the single sapling or vine of a patch, which
+     * stops at the first one that fits.
+     */
+    private static final int SINGLE_PLANT_TRIES = 12;
 
     private SpiceSatellitePlacement() {
     }
@@ -63,7 +66,9 @@ public final class SpiceSatellitePlacement {
     }
 
     /**
-     * @param tries    How many placement attempts to make.
+     * @param tries    How many placement attempts to make for plants. A tree or
+     *                 vine Spice places exactly one sapling or vine instead,
+     *                 trying until it fits.
      * @param xzSpread Horizontal half-width of the patch, in blocks.
      * @return Whether at least one block was placed.
      * @see #placePatch(ServerLevel, RandomSource, BlockPos, Spice)
@@ -72,11 +77,11 @@ public final class SpiceSatellitePlacement {
             int tries, int xzSpread) {
         SpiceTree tree = SpiceTrees.getRegistered().get(spice);
         if (tree != null)
-            return placeSaplings(level, random, origin, tree.getSapling().get(), tries, xzSpread);
+            return placeSapling(level, random, origin, tree.getSapling().get(), xzSpread);
 
         RegisteredSpiceVine vine = SpiceVines.getRegistered().get(spice);
         if (vine != null)
-            return placeVines(level, random, origin, vine.block().get(), tries, xzSpread);
+            return placeVine(level, random, origin, vine.block().get(), xzSpread);
 
         SpicePlants.RegisteredSpicePlant plant = SpicePlants.getRegistered().get(spice);
         if (plant == null)
@@ -142,27 +147,27 @@ public final class SpiceSatellitePlacement {
 
     // #region trees
 
-    private static boolean placeSaplings(ServerLevel level, RandomSource random, BlockPos origin,
-            SpiceSaplingBlock sapling, int tries, int xzSpread) {
-        boolean placedAny = false;
-        for (int i = 0; i < tries; i++) {
+    /** @return Whether the one sapling of the patch was placed. */
+    private static boolean placeSapling(ServerLevel level, RandomSource random, BlockPos origin,
+            SpiceSaplingBlock sapling, int xzSpread) {
+        for (int i = 0; i < SINGLE_PLANT_TRIES; i++) {
             BlockPos ground = randomGroundPos(random, origin, xzSpread);
             BlockPos pos = ground.above();
             BlockState state = sapling.defaultBlockState();
             if (!level.isEmptyBlock(pos) || !state.canSurvive(level, pos))
                 continue;
             if (level.setBlock(pos, state, Block.UPDATE_ALL))
-                placedAny = true;
+                return true;
         }
-        return placedAny;
+        return false;
     }
 
     // #region vines
 
-    private static boolean placeVines(ServerLevel level, RandomSource random, BlockPos origin,
-            SpiceVineBlock vine, int tries, int xzSpread) {
-        boolean placedAny = false;
-        for (int i = 0; i < tries; i++) {
+    /** @return Whether the one vine of the patch was placed. */
+    private static boolean placeVine(ServerLevel level, RandomSource random, BlockPos origin,
+            SpiceVineBlock vine, int xzSpread) {
+        for (int i = 0; i < SINGLE_PLANT_TRIES; i++) {
             BlockPos ground = randomGroundPos(random, origin, xzSpread);
             BlockPos pos = ground.above();
             if (!level.isEmptyBlock(pos))
@@ -171,9 +176,9 @@ public final class SpiceSatellitePlacement {
             if (state == null || !state.canSurvive(level, pos))
                 continue;
             if (level.setBlock(pos, state, Block.UPDATE_ALL))
-                placedAny = true;
+                return true;
         }
-        return placedAny;
+        return false;
     }
 
     /**

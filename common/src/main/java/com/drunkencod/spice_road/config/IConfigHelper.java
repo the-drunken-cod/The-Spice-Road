@@ -321,15 +321,6 @@ public interface IConfigHelper {
     double getHarvestLuckYieldBonus();
 
     /**
-     * How much each level of Harvest Luck changes the chance of a mature
-     * plant also dropping its seed: the chance is multiplied by
-     * {@code 1 + bonus * luck}. {@code 0.0} turns the effect off.
-     *
-     * @return The configured seed drop chance bonus per Luck level.
-     */
-    double getHarvestLuckSeedChanceBonus();
-
-    /**
      * Magnitude each axis of an Effective Profile saturates towards, giving
      * diminishing returns when stacking many spices. Stored profiles are never
      * capped.
@@ -687,15 +678,16 @@ public interface IConfigHelper {
 
     /**
      * @return The ordinal of the highest Tier the Biostimulant can spawn;
-     *         Spices above it always fail distinctly.
+     *         Spices above it refuse the use distinctly.
      */
     int getBiostimulantMaxTier();
 
     /**
      * @param tier The Tier of the Spice resolving at the use site.
-     * @return Chance {@code 0.0}-{@code 1.0} that a Biostimulant use succeeds.
+     * @return How many plants a Biostimulant use tries to place; trees and
+     *         vines ignore it and place one.
      */
-    double getBiostimulantSuccessChance(Tier tier);
+    int getBiostimulantTries(Tier tier);
 
     /**
      * Part of the common config, so it's readable before any world exists, but

@@ -332,11 +332,6 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     }
 
     @Override
-    public double getHarvestLuckSeedChanceBonus() {
-        return value(ConfigSchema.HARVEST_LUCK_SEED_CHANCE_BONUS);
-    }
-
-    @Override
     public double getFlavorSoftCap() {
         return value(ConfigSchema.FLAVOR_SOFT_CAP);
     }
@@ -591,8 +586,8 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     }
 
     @Override
-    public double getBiostimulantSuccessChance(Tier tier) {
-        return value(ConfigSchema.BIOSTIMULANT_SUCCESS_CHANCE_BY_TIER.get(tier));
+    public int getBiostimulantTries(Tier tier) {
+        return value(ConfigSchema.BIOSTIMULANT_TRIES_BY_TIER.get(tier));
     }
 
     @Override

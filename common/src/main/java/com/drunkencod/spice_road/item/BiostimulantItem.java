@@ -34,10 +34,13 @@ import com.drunkencod.spice_road.spice.region.SublevelPositions;
 import com.drunkencod.spice_road.worldgen.SpiceSatellitePlacement;
 
 /**
- * Consumable that rolls to place a satellite-sized patch of the Spice
- * resolving at the use site. Usable on {@link SpicePlantBlock#SPICE_GROWABLE}
- * ground, or on {@link AquaticSpiceRhizomeBlock#AQUATIC_SPICE_GROWABLE} under
- * one block of water with air above that.
+ * Consumable that places a satellite-sized patch of the Spice resolving at the
+ * use site, the only renewable source of seeds. Usable on
+ * {@link SpicePlantBlock#SPICE_GROWABLE} ground, or on
+ * {@link AquaticSpiceRhizomeBlock#AQUATIC_SPICE_GROWABLE} under one block of
+ * water with air above that. There is no success chance: the patch size
+ * depends on the Spice's Tier, and a use that can't place anything is refused
+ * without consuming the item.
  */
 public class BiostimulantItem extends Item {
 
@@ -88,41 +91,22 @@ public class BiostimulantItem extends Item {
 
         BlockPos effective = SublevelPositions.projectOutOfSubLevel(level, pos);
         Optional<SpiceRegionLayout> layout = SpiceRegionLayout.of(serverLevel);
-        if (layout.isEmpty()) {
-            failHard(serverLevel, pos, serverPlayer);
-            consume(serverPlayer, stack);
-            return InteractionResult.SUCCESS;
-        }
+        if (layout.isEmpty())
+            return refuse(serverLevel, pos, serverPlayer);
 
         SpiceRegionResult result = layout.get().resolve(serverLevel.getBiome(effective), effective);
-        if (result.spiceless() || result.spice().isEmpty()) {
-            failHard(serverLevel, pos, serverPlayer);
-            consume(serverPlayer, stack);
-            return InteractionResult.SUCCESS;
-        }
+        if (result.spiceless() || result.spice().isEmpty())
+            return refuse(serverLevel, pos, serverPlayer);
 
         Spice spice = result.spice().get();
-        int maxTier = Services.CONFIG.getBiostimulantMaxTier();
-        if (spice.getTier().ordinal() > maxTier) {
-            failHard(serverLevel, pos, serverPlayer);
-            consume(serverPlayer, stack);
-            return InteractionResult.SUCCESS;
-        }
+        if (spice.getTier().ordinal() > Services.CONFIG.getBiostimulantMaxTier())
+            return refuse(serverLevel, pos, serverPlayer);
 
         RandomSource random = serverLevel.getRandom();
-        double chance = Services.CONFIG.getBiostimulantSuccessChance(spice.getTier());
-        if (random.nextDouble() >= chance) {
-            failChance(serverLevel, pos, serverPlayer);
-            consume(serverPlayer, stack);
-            return InteractionResult.SUCCESS;
-        }
-
-        if (!SpiceSatellitePlacement.placePatch(serverLevel, random, pos, spice,
-                SpiceSatellitePlacement.BIOSTIMULANT_TRIES, SpiceSatellitePlacement.BIOSTIMULANT_XZ_SPREAD)) {
-            failChance(serverLevel, pos, serverPlayer);
-            consume(serverPlayer, stack);
-            return InteractionResult.SUCCESS;
-        }
+        int tries = Services.CONFIG.getBiostimulantTries(spice.getTier());
+        if (!SpiceSatellitePlacement.placePatch(serverLevel, random, pos, spice, tries,
+                SpiceSatellitePlacement.BIOSTIMULANT_XZ_SPREAD))
+            return refuse(serverLevel, pos, serverPlayer);
 
         succeed(serverLevel, pos, serverPlayer);
         ModCriteriaTriggers.SATELLITE_SPAWNED.get().trigger(serverPlayer);
@@ -163,17 +147,16 @@ public class BiostimulantItem extends Item {
         tell(player, Component.translatable(MESSAGE_PREFIX + "success"));
     }
 
-    private static void failChance(ServerLevel level, BlockPos pos, ServerPlayer player) {
-        playParticles(level, pos, ParticleTypes.SMOKE, 10);
-        level.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.6F, 1.2F);
-        tell(player, Component.translatable(MESSAGE_PREFIX + "fail"));
-    }
-
-    private static void failHard(ServerLevel level, BlockPos pos, ServerPlayer player) {
+    /**
+     * Refuses the use with a distinct effect, keeping the item: the spot has no
+     * Spice to stimulate, or nothing could be placed there.
+     */
+    private static InteractionResult refuse(ServerLevel level, BlockPos pos, ServerPlayer player) {
         playParticles(level, pos, ParticleTypes.SMOKE, 8);
         playParticles(level, pos, ParticleTypes.ANGRY_VILLAGER, 4);
         level.playSound(null, pos, SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.5F, 1.4F);
         tell(player, Component.translatable(MESSAGE_PREFIX + "unsuitable"));
+        return InteractionResult.FAIL;
     }
 
     private static void playParticles(ServerLevel level, BlockPos pos,

@@ -1,9 +1,17 @@
 # `0.1.0`
 
 ## `0.1.0-alpha.15`
+⚠️ The `harvestLuck.seedChanceBonus` and `biostimulant.successChance` server config options were removed. `biostimulant.tries` replaces the latter.  
+
 - **Changes:**
-    - Mature spice plants can now drop a bonus seed or cutting on harvest, chance by tier (common most often, epic least), so farms like Create Mechanical Harvesters slowly multiply planting items instead of only breaking even.
-    - Hardy spice Botany Pots and Immersive Engineering Garden Cloche recipes now roll the planting item twice at the same tier chance, so they can surplus seeds too.
+    - Spice seeds and cuttings are now finite: you can move them around, but never gain more by harvesting.
+        - Right-click harvesting a spice plant no longer drops a seed, since the plant stays.
+        - Breaking an immature plant drops exactly one seed, and breaking a mature plant drops one seed plus the spice. This always happens, whoever or whatever breaks the plant, and Luck has no effect on seeds.
+        - Botany Pots recipes no longer drop seeds, and Immersive Engineering Garden Cloche recipes return exactly one seed per cycle, next to the spice.
+        - Saplings and vine segments are unaffected and stay renewable.
+        - The Flavor Folio now mentions that seeds are finite until you unlock the Biostimulant.
+    - The Biostimulant is now the only way to get more seeds, and no longer has a success chance. The number of plants it places depends on the local spice's tier (by default 12 common, 8 uncommon, 4 rare, 2 epic), configurable per tier. Trees and vines always place exactly one.
+        - Using it where it can't place anything (spiceless regions, spices above the max tier, no room) is now refused and keeps the Biostimulant, instead of consuming it.
     - A Dry Psychrometer can now be soaked by right-clicking a water source or a water cauldron (which loses one level).
     - In Creative mode the Soil Analyzer now works on any block, or on air at the player's feet, for an instant reading.
 - **Fixes:**

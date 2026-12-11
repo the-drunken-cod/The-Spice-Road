@@ -28,8 +28,9 @@ import com.drunkencod.spice_road.spice.Spice;
  * {@link PotCompatSpices#isCovered(Spice)}:
  * <ul>
  * <li>Spice Plants as {@code botanypots:block_derived_crop}, shown with their
- * own growth stages and dropping their Spice plus a chance of their planting
- * item. Aquatic Spices only accept Botany Pots' water soils.</li>
+ * own growth stages and dropping only their Spice, since the pot keeps the
+ * planting item and those are finite. Aquatic Spices only accept Botany Pots'
+ * water soils.</li>
  * <li>Spice Trees as {@code botanypots:crop}, growing from a sapling into a
  * log topped with leaves, and dropping their Spice, logs and a chance of the
  * sapling.</li>
@@ -95,9 +96,6 @@ public class BotanyPotsRecipeProvider implements DataProvider {
 
         JsonArray items = new JsonArray();
         addSpiceDrops(items, product);
-        float seedChance = spice.getTier().getSeedDropChance();
-        items.add(drop(BuiltInRegistries.ITEM.getKey(seed), 1, seedChance));
-        items.add(drop(BuiltInRegistries.ITEM.getKey(seed), 1, seedChance));
         recipe.add("drops", dropProviders(items));
         return recipe;
     }

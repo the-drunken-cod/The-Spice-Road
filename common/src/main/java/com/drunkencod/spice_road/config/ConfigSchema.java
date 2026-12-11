@@ -122,10 +122,10 @@ public final class ConfigSchema {
      */
     public static final ConfigSection SOIL_ANALYZER_ITEM = ConfigSection.root(ConfigFile.COMMON,
             "soilAnalyzerItem");
-    /** How the Biostimulant rolls to spawn a satellite patch. */
+    /** How the Biostimulant spawns a satellite patch. */
     public static final ConfigSection BIOSTIMULANT = ConfigSection.root(ConfigFile.SERVER, "biostimulant");
-    /** Per-tier success chance of the Biostimulant. */
-    public static final ConfigSection BIOSTIMULANT_SUCCESS_CHANCE = BIOSTIMULANT.child("successChance");
+    /** Per-tier placement attempts of the Biostimulant. */
+    public static final ConfigSection BIOSTIMULANT_TRIES = BIOSTIMULANT.child("tries");
     /**
      * Whether the Biostimulant exists. Read when datapacks load, so it lives
      * in the common file.
@@ -328,10 +328,6 @@ public final class ConfigSchema {
     /** Chance of extra (or, with Bad Luck, no) Spice per level of Luck. */
     public static final ConfigOption<Double> HARVEST_LUCK_YIELD_BONUS = add(
             ConfigOption.ofDouble(HARVEST_LUCK, "yieldBonus", 0.15, 0.0, 1.0));
-
-    /** Change in seed drop chance per level of Luck. */
-    public static final ConfigOption<Double> HARVEST_LUCK_SEED_CHANCE_BONUS = add(
-            ConfigOption.ofDouble(HARVEST_LUCK, "seedChanceBonus", 0.15, 0.0, 1.0));
 
     // #region Flavor
 
@@ -627,9 +623,13 @@ public final class ConfigSchema {
     public static final ConfigOption<Integer> BIOSTIMULANT_MAX_TIER = add(
             ConfigOption.ofInt(BIOSTIMULANT, "maxTier", Tier.EPIC.ordinal(), 0, Tier.EPIC.ordinal()));
 
-    /** Chance that a Biostimulant use succeeds, per Spice Tier. */
-    public static final Map<Tier, ConfigOption<Double>> BIOSTIMULANT_SUCCESS_CHANCE_BY_TIER = perTier(
-            BIOSTIMULANT_SUCCESS_CHANCE, 1.0, 0.85, 0.65, 0.50, 0.0, 1.0);
+    /**
+     * How many plants a Biostimulant use tries to place, per Spice Tier. Each
+     * try picks a random spot, so fewer can end up placed. Trees and vines
+     * always place exactly one.
+     */
+    public static final Map<Tier, ConfigOption<Integer>> BIOSTIMULANT_TRIES_BY_TIER = perTierInt(
+            BIOSTIMULANT_TRIES, 12, 8, 4, 2, 1, 64);
 
     /** Whether the Biostimulant works and its recipe loads. */
     public static final ConfigOption<Boolean> BIOSTIMULANT_ENABLED = add(
@@ -849,6 +849,28 @@ public final class ConfigSchema {
         for (Tier tier : Tier.values())
             byTier.put(tier,
                     add(ConfigOption.ofDouble(section, tier.getSerializedName(), defaults[tier.ordinal()], min, max)));
+        return Collections.unmodifiableMap(byTier);
+    }
+
+    /**
+     * Integer counterpart of {@link #perTier}.
+     *
+     * @param section  The section holding the four options.
+     * @param common   The COMMON tier's default.
+     * @param uncommon The UNCOMMON tier's default.
+     * @param rare     The RARE tier's default.
+     * @param epic     The EPIC tier's default.
+     * @param min      The lowest accepted value, inclusive.
+     * @param max      The highest accepted value, inclusive.
+     * @return The declared options, by tier.
+     */
+    private static Map<Tier, ConfigOption<Integer>> perTierInt(ConfigSection section, int common, int uncommon,
+            int rare, int epic, int min, int max) {
+        Map<Tier, ConfigOption<Integer>> byTier = new EnumMap<>(Tier.class);
+        int[] defaults = { common, uncommon, rare, epic };
+        for (Tier tier : Tier.values())
+            byTier.put(tier,
+                    add(ConfigOption.ofInt(section, tier.getSerializedName(), defaults[tier.ordinal()], min, max)));
         return Collections.unmodifiableMap(byTier);
     }
 }

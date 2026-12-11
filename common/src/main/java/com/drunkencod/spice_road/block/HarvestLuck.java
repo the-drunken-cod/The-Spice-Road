@@ -10,10 +10,10 @@ import net.minecraft.world.entity.player.Player;
 import com.drunkencod.spice_road.platform.Services;
 
 /**
- * Harvest Luck: how a harvesting player's Luck changes the Spice yield and
- * the seed drop chance of a harvest. Shared by the Java harvest paths and the
- * custom loot function/condition of the break loot tables, so both read the
- * same live config.
+ * Harvest Luck: how a harvesting player's Luck changes the Spice yield of a
+ * harvest. Shared by the Java harvest paths and the custom loot function of
+ * the break loot tables, so both read the same live config. It never affects
+ * planting items.
  */
 public final class HarvestLuck {
 
@@ -51,25 +51,4 @@ public final class HarvestLuck {
         return luck > 0.0F ? 1 + (int) luck : 0;
     }
 
-    /**
-     * @param baseChance The seed drop chance before Luck, from {@code 0.0} to {@code 1.0}.
-     * @param harvester  The entity that harvested, if any.
-     * @return {@code baseChance} scaled by the harvester's Luck, capped to
-     *         {@code 0.0}-{@code 1.0}.
-     */
-    public static float seedChance(float baseChance, @Nullable Entity harvester) {
-        return Mth.clamp((float) (baseChance * scale(Services.CONFIG.getHarvestLuckSeedChanceBonus(), of(harvester))),
-                0.0F, 1.0F);
-    }
-
-    /**
-     * Scales a value by Luck.
-     *
-     * @param bonusPerLevel The change per level of Luck, as a fraction.
-     * @param luck          The clamped Luck.
-     * @return {@code 1 + bonusPerLevel * luck}, never negative.
-     */
-    private static double scale(double bonusPerLevel, float luck) {
-        return Math.max(0.0D, 1.0D + bonusPerLevel * luck);
-    }
 }
