@@ -10,6 +10,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
+import com.drunkencod.spice_road.loot.ConnectedPlayerCondition;
 import com.drunkencod.spice_road.loot.HarvestYieldFunction;
 import com.drunkencod.spice_road.spice.Spice;
 
@@ -34,8 +35,8 @@ public final class SpicePlantLootTables {
          * Builds the Spice Plant loot table: a plant of any age drops exactly
          * one planting item, so a break never loses or multiplies it. The raw
          * Spice product also drops at {@code maxAge}, whatever Spice Region it
-         * stands in, unless the Spice has a Hand-Pick Requirement and can only
-         * be obtained by picking it.
+         * stands in. For a Spice with a Hand-Pick Requirement that only
+         * happens when a connected player caused the loot.
          *
          * @param block        The Spice Plant block this loot table is for.
          * @param ageProperty  The block's growth-stage property (its
@@ -65,22 +66,24 @@ public final class SpicePlantLootTables {
                                 .withPool(LootPool.lootPool()
                                                 .setRolls(ConstantValue.exactly(1.0F))
                                                 .add(LootItem.lootTableItem(seedItem)));
-                if (spice.requiresHandPick())
-                        return table;
-
-                return table.withPool(matureHarvestPool(isMature, productItem));
+                return table.withPool(matureHarvestPool(isMature, productItem, spice.requiresHandPick()));
         }
 
         /**
+         * @param handPick Whether the Spice has a Hand-Pick Requirement, which
+         *                 only lets a connected player's break (or right-click
+         *                 harvest, which rolls this same table) yield it.
          * @return A pool dropping {@code item} from a {@code maxAge} plant, in a
          *         count changed live by Harvest Luck.
          */
         private static LootPool.Builder matureHarvestPool(LootItemBlockStatePropertyCondition.Builder isMature,
-                        ItemLike item) {
-                return LootPool.lootPool()
+                        ItemLike item, boolean handPick) {
+                LootPool.Builder pool = LootPool.lootPool()
                                 .setRolls(ConstantValue.exactly(1.0F))
-                                .when(isMature)
-                                .add(LootItem.lootTableItem(item)
-                                                .apply(HarvestYieldFunction.harvestYield()));
+                                .when(isMature);
+                if (handPick)
+                        pool.when(ConnectedPlayerCondition.connectedPlayer());
+                return pool.add(LootItem.lootTableItem(item)
+                                .apply(HarvestYieldFunction.harvestYield()));
         }
 }

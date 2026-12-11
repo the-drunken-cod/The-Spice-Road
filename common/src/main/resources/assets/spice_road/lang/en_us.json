@@ -939,7 +939,7 @@
     "spice_road.viewer.spice_origin.growth.unrestricted.tooltip": "Not hardy, but this server lets it grow outside its Spice Region.",
     "spice_road.viewer.spice_origin.growth.unrestricted": "Anywhere",
     "spice_road.viewer.spice_origin.growth": "Growth",
-    "spice_road.viewer.spice_origin.harvest.hand_pick.tooltip": "Only a player harvesting it directly gets the spice. Breaking the plant drops none.",
+    "spice_road.viewer.spice_origin.harvest.hand_pick.tooltip": "Only a player harvesting it directly gets the spice. Automation, pistons and water get none.",
     "spice_road.viewer.spice_origin.harvest.hand_pick": "%s, by hand",
     "spice_road.viewer.spice_origin.harvest": "Harvest",
     "spice_road.viewer.spice_origin.plant.aquatic": "%s, aquatic",

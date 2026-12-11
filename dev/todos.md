@@ -432,7 +432,7 @@
         - Biostimulant should not have a success chance anymore, but the amount of generated spices should be dependent on the tier. Tree and vine spices can stay at 1 tree.
             - Config chance options and unused messages need to be removed.
         - Mention in Flavor Folio that seeds are finite until unlocking `$(l)Biostimulant$()`.
-- [ ] FTB Ultimine compatibility needs to be investigated; at the moment some spices like wasabi and saffron don't drop their spice item at all when harvested, both via right click and breaking the mature plant.
+- [x] FTB Ultimine compatibility needs to be investigated; at the moment some spices like wasabi and saffron don't drop their spice item at all when harvested, both via right click and breaking the mature plant.
 
 ### Down the line
 - [ ] make animated soaked psychrometer texture; 5 duplicate frames droplet accumulating, 3 frames droplet falling, 25 duplicate frames pause.

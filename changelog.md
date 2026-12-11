@@ -15,6 +15,8 @@
     - A Dry Psychrometer can now be soaked by right-clicking a water source or a water cauldron (which loses one level).
     - In Creative mode the Soil Analyzer now works on any block, or on air at the player's feet, for an instant reading.
 - **Fixes:**
+    - Fixed saffron and wasabi dropping no spice when harvested with FTB Ultimine's right-click crop harvesting, which skipped their hand-pick harvest and used up the seed. A connected player breaking a fully grown saffron or wasabi plant now drops the spice too (pistons, water, explosions and automation like Create's Deployer still only drop the seed), so right-click harvesting from other mods works the same way.
+        - Added the `spice_road:connected_player` loot condition.
     - Fixed the Soil Analyzer result and its map waypoint using a raw or processed item name (e.g. Dried Fenugreek). They now use the Spice's plain name (e.g. `[Fenugreek]`), still in brackets and colored by Tier; the hover tooltip still shows the profile-bearing variant.
 
 <br>

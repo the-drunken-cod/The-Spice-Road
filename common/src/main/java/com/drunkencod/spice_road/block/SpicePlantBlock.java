@@ -43,7 +43,6 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.item.SpiceItemTags;
 import com.drunkencod.spice_road.platform.Services;
-import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.spice.Spice;
 import com.drunkencod.spice_road.stats.ModStats;
 /**
@@ -354,11 +353,10 @@ public abstract class SpicePlantBlock extends CropBlock {
      * table, so datapacks and loot modifiers apply) from the clicked face,
      * except for the one planting item the break loot table guarantees, since
      * the plant stays and planting items are finite. Then resets the plant to
-     * age {@code 0} so it regrows instead of breaking. The break loot table of
-     * a Hand-Pick Spice only drops the seed, so for those the Spice itself is
-     * added here, with the yield of the player's {@link HarvestLuck}; this is
-     * the only way to obtain it. For every other Spice, this is a shortcut
-     * that spares the plant.
+     * age {@code 0} so it regrows instead of breaking. A Hand-Pick Spice's
+     * loot only yields the Spice to a connected player, which the caller has
+     * already required, so it is part of the rolled loot here too. For every
+     * other Spice, this is a shortcut that spares the plant.
      *
      * @param sound The harvest sound, played at the plant's position.
      */
@@ -371,11 +369,6 @@ public abstract class SpicePlantBlock extends CropBlock {
         List<ItemStack> drops = new ArrayList<>(
                 Block.getDrops(state, serverLevel, pos, null, player, player.getMainHandItem()));
         withholdOnePlantingItem(drops);
-        if (spice.requiresHandPick()) {
-            int yield = HarvestLuck.rollYield(level.getRandom(), player);
-            if (yield > 0)
-                drops.add(new ItemStack(ModItems.byId(spice.getId()), yield));
-        }
         for (ItemStack drop : drops)
             popResourceFromFace(level, pos, hitResult.getDirection(), drop);
 
