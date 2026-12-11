@@ -53,8 +53,10 @@ import com.drunkencod.spice_road.spice.region.SublevelPositions;
 /**
  * The Psychrometer: a soaked one, held up in the open for a while, tells the
  * {@link Climate} at the player's position. A dry one can't measure until it is
- * soaked — by crafting (see {@link PsychrometerSoakRecipe}), or by right-clicking
- * a water source or a water cauldron (which loses one level). Every reading wears
+ * soaked — by crafting (see {@link PsychrometerSoakRecipe}), or by
+ * right-clicking
+ * a water source or a water cauldron (which loses one level). Every reading
+ * wears
  * the soaked one; once its durability is used up it dries out instead of
  * breaking.
  * <p>
@@ -395,7 +397,7 @@ public class PsychrometerItem extends Item {
     private InteractionResultHolder<ItemStack> trySoakFromWater(Level level, Player player, ItemStack stack) {
         if (!Services.CONFIG.isPsychrometerEnabled())
             return null;
-        HitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.SOURCE_ONLY);
+        HitResult hit = getPlayerPOVHitResult(level, player, ClipContext.Fluid.ANY);
         if (hit.getType() != HitResult.Type.BLOCK)
             return null;
         BlockPos pos = ((BlockHitResult) hit).getBlockPos();

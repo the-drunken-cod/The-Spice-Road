@@ -12,7 +12,7 @@
         - The Flavor Folio now mentions that seeds are finite until you unlock the Biostimulant.
     - The Biostimulant is now the only way to get more seeds, and no longer has a success chance. The number of plants it places depends on the local spice's tier (by default 12 common, 8 uncommon, 4 rare, 2 epic), configurable per tier. Trees and vines always place exactly one.
         - Using it where it can't place anything (spiceless regions, spices above the max tier, no room) is now refused and keeps the Biostimulant, instead of consuming it.
-    - A Dry Psychrometer can now be soaked by right-clicking a water source or a water cauldron (which loses one level).
+    - A Dry Psychrometer can now be soaked by right-clicking a block of water (source or flowing) or a water cauldron (which loses one level).
     - In Creative mode the Soil Analyzer now works on any block, or on air at the player's feet, for an instant reading.
 - **Fixes:**
     - Fixed saffron and wasabi dropping no spice when harvested with FTB Ultimine's right-click crop harvesting, which skipped their hand-pick harvest and used up the seed. A connected player breaking a fully grown saffron or wasabi plant now drops the spice too (pistons, water, explosions and automation like Create's Deployer still only drop the seed), so right-click harvesting from other mods works the same way.
