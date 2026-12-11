@@ -1,5 +1,9 @@
 # `0.1.0`
 
+## `0.1.0-alpha.16`
+
+<br>
+
 ## `0.1.0-alpha.15`
 ⚠️ The `harvestLuck.seedChanceBonus` and `biostimulant.successChance` server config options were removed. `biostimulant.tries` replaces the latter.  
 
