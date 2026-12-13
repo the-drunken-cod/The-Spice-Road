@@ -103,13 +103,7 @@ For an extensive in-game guide book, also install the mod [Patchouli.](https://m
 <br>
 
 ## Attribution:
-- Created from the template [jaredlll08/MultiLoader-Template.](https://github.com/jaredlll08/MultiLoader-Template)  
-  Changes:
-  - Added build and release GitHub Actions workflows.
-  - Added VS Code settings and debug launch configurations.
-  - Added base config services for Neo and Fabric.
-  - Added a base registry helper for Neo and Fabric.
-  - Added base datagen services for Neo and Fabric.
+- Based on the template [jaredlll08/MultiLoader-Template.](https://github.com/jaredlll08/MultiLoader-Template)
 - [Blockbench](https://blockbench.net/) for creating models.
 - [Paint.NET](https://paint.net/) and [Aseprite](https://www.aseprite.org/) for creating textures.
 

@@ -1,6 +1,10 @@
 # `0.1.0`
 
 ## `0.1.0-alpha.16`
+- **Fixes:**
+    - Fixed Spice Maps being named after a variant (e.g. "Fresh Clove Map").
+    - Fixed the "Seasoned with" tooltip listing processed variants (e.g. "Dried Mustard x1"). It now uses the Spice's plain name (e.g. "Mustard x1").
+    - Fixed the Spice Grinder list not showing the custom name of a renamed Spice Mix. Mixes with the same contents but different names are listed separately, and the name is kept on a partly used jar handed back.
 
 <br>
 

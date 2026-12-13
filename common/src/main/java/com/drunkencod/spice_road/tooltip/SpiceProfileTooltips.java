@@ -22,6 +22,7 @@ import com.drunkencod.spice_road.mix.SpiceMixes;
 import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.registry.ModDataComponents;
 import com.drunkencod.spice_road.spice.Seasoning;
+import com.drunkencod.spice_road.spice.Spice;
 import com.drunkencod.spice_road.spice.SpiceProfile;
 import com.drunkencod.spice_road.spice.SpiceProfiles;
 import com.drunkencod.spice_road.spice.Tier;
@@ -239,7 +240,8 @@ public final class SpiceProfileTooltips {
         for (Map.Entry<Item, Double> contributor : contributors.entrySet()) {
             boolean isLast = ++index == contributors.size();
             MutableComponent token = Component.translatable(FLAVOR_CONTRIBUTOR_KEY,
-                    contributor.getKey().getDefaultInstance().getHoverName(),
+                    Spice.byItem(contributor.getKey()).map(Spice::getDisplayName)
+                            .orElseGet(() -> contributor.getKey().getDefaultInstance().getHoverName()),
                     BigDecimal.valueOf(contributor.getValue()).stripTrailingZeros().toPlainString());
             if (!isLast)
                 token.append(",");

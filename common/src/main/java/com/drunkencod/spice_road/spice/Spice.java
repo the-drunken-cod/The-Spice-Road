@@ -8,6 +8,7 @@ import java.util.Set;
 
 import org.jetbrains.annotations.Nullable;
 
+import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.registry.ModItems;
 import com.drunkencod.spice_road.spice.region.SpiceRegionLayout;
@@ -16,7 +17,9 @@ import com.drunkencod.spice_road.spice.region.SublevelPositions;
 import com.mojang.serialization.Codec;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.item.Item;
@@ -270,6 +273,28 @@ public enum Spice implements StringRepresentable {
      */
     public Component getDisplayName() {
         return Component.translatable(getTranslationKey());
+    }
+
+    /**
+     * @param item Any item.
+     * @return The Spice whose raw item or Processed Spice item {@code item} is,
+     *         or empty if it is neither (like an item another mod made a
+     *         spice through a Spice Profile).
+     */
+    public static Optional<Spice> byItem(Item item) {
+        ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
+        if (!Constants.MOD_ID.equals(key.getNamespace()))
+            return Optional.empty();
+        String path = key.getPath();
+        for (Spice spice : values()) {
+            if (spice.id.equals(path))
+                return Optional.of(spice);
+        }
+        for (ProcessedSpice processed : ProcessedSpice.values()) {
+            if (processed.getId().equals(path))
+                return Optional.of(processed.getSource());
+        }
+        return Optional.empty();
     }
 
     /**
