@@ -8,21 +8,11 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:string",
-          "weight": 5
+          "weight": 4
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:stick",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:paper",
-          "weight": 5
-        },
-        {
-          "type": "minecraft:item",
-          "name": "minecraft:spruce_planks",
+          "name": "minecraft:book",
           "weight": 4
         },
         {
@@ -31,9 +21,14 @@
           "weight": 4
         },
         {
-            "type": "minecraft:item",
-            "name": "minecraft:leather",
-            "weight": 4
+          "type": "minecraft:item",
+          "name": "minecraft:leather",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:rabbit_hide",
+          "weight": 4
         },
         {
           "type": "minecraft:item",
@@ -49,8 +44,8 @@
               "function": "minecraft:set_damage",
               "damage": {
                 "type": "minecraft:uniform",
-                "min": 0.1,
-                "max": 0.7
+                "min": 0.5,
+                "max": 1.0
               }
             }
           ]
@@ -64,8 +59,8 @@
               "function": "minecraft:set_damage",
               "damage": {
                 "type": "minecraft:uniform",
-                "min": 0.4,
-                "max": 0.8
+                "min": 0.2,
+                "max": 0.7
               }
             }
           ]
@@ -87,12 +82,22 @@
         },
         {
           "type": "minecraft:item",
+          "name": "minecraft:chain",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:wheat",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
           "name": "spice_road:spice_pottery_sherd",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:chain",
+          "name": "minecraft:gold_nugget",
           "weight": 3
         },
         {
@@ -103,22 +108,6 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:emerald",
-          "weight": 2
-        },
-        {
-          "type": "minecraft:item",
-          "name": "spice_road:dry_psychrometer",
-          "weight": 2,
-          "conditions": [
-            {
-              "condition": "spice_road:feature_enabled",
-              "feature": "psychrometer"
-            }
-          ]
-        },
-        {
-          "type": "minecraft:item",
-          "name": "spice_road:spice_grinder",
           "weight": 2
         }
       ]
