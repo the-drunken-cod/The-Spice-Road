@@ -13,6 +13,8 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
@@ -90,9 +92,132 @@ public class SpicePlantFeature extends Feature<SpicePlantConfiguration> {
     /** How far above the trunk's base {@link #removeOrphanedVines} looks. */
     private static final int ORPHANED_VINE_HEIGHT = 24;
 
+    /**
+     * Largest {@code xz_spread} still scattered the classic way, around the
+     * origin in a single pass. Wider patches (Heart Groves) are
+     * {@link Scatter sprawling}.
+     */
+    private static final int COMPACT_SPREAD = 7;
+
+    /**
+     * How far past the decorated chunk's edges worldgen may read and write, in
+     * blocks: the one chunk on each side that is loaded alongside it.
+     */
+    private static final int WORLDGEN_REACH = 16;
+
+    /**
+     * Distance a tree trunk keeps from the edge of the area worldgen may touch,
+     * leaving room for the canopy (and its vines) and the ground check.
+     */
+    private static final int TREE_EDGE_MARGIN = 8;
+
+    /** Same, for a single-block plant. */
+    private static final int PLANT_EDGE_MARGIN = 2;
+
     public SpicePlantFeature(Codec<SpicePlantConfiguration> codec) {
         super(codec);
     }
+
+    // #region scatter
+
+    /**
+     * The area a feature may safely read and write around the chunk it is
+     * being generated for, shrunk by a margin.
+     */
+    private record Zone(int minX, int maxX, int minZ, int maxZ) {
+
+        private static final int UNBOUNDED = Integer.MAX_VALUE / 4;
+
+        /** For a level that isn't mid-generation, e.g. {@code /place feature}. */
+        private static final Zone ANYWHERE = new Zone(-UNBOUNDED, UNBOUNDED, -UNBOUNDED, UNBOUNDED);
+
+        static Zone of(WorldGenLevel level, int margin) {
+            if (!(level instanceof WorldGenRegion region))
+                return ANYWHERE;
+            ChunkPos chunk = region.getCenter();
+            return new Zone(chunk.getMinBlockX() - WORLDGEN_REACH + margin,
+                    chunk.getMaxBlockX() + WORLDGEN_REACH - margin,
+                    chunk.getMinBlockZ() - WORLDGEN_REACH + margin,
+                    chunk.getMaxBlockZ() + WORLDGEN_REACH - margin);
+        }
+
+        int clampX(int x) {
+            return Math.max(minX, Math.min(maxX, x));
+        }
+
+        int clampZ(int z) {
+            return Math.max(minZ, Math.min(maxZ, z));
+        }
+
+        /**
+         * @return {@code origin}, moved just far enough that a circle of
+         *         {@code spread} blocks around it fits in this zone, if it
+         *         can fit at all.
+         */
+        BlockPos fit(BlockPos origin, int spread) {
+            return new BlockPos(fit(origin.getX(), minX, maxX, spread), origin.getY(),
+                    fit(origin.getZ(), minZ, maxZ, spread));
+        }
+
+        private static int fit(int value, int min, int max, int spread) {
+            int lo = min + spread;
+            int hi = max - spread;
+            return lo > hi ? (min + max) / 2 : Math.max(lo, Math.min(hi, value));
+        }
+    }
+
+    /**
+     * Picks where a patch's attempts land. A patch with a small
+     * {@code xz_spread} just scatters around its origin. A wide one (a Heart
+     * Grove) sprawls: the first half of its attempts scatter over the whole
+     * spread, around a center nudged so the spread fits in what worldgen may
+     * touch, and the rest stay {@link #COMPACT_SPREAD close} to the origin -
+     * where its pond or oasis was carved - so ground that only grows plants
+     * there still gets some.
+     */
+    private static final class Scatter {
+
+        private final WorldGenLevel level;
+        private final RandomSource random;
+        private final BlockPos origin;
+        private final BlockPos wideCenter;
+        private final int spread;
+        private final int tries;
+        private final boolean sprawling;
+        private final Zone zone;
+
+        Scatter(WorldGenLevel level, RandomSource random, BlockPos origin, int spread, int tries, int edgeMargin) {
+            this.level = level;
+            this.random = random;
+            this.origin = origin;
+            this.spread = spread;
+            this.tries = tries;
+            this.sprawling = spread > COMPACT_SPREAD;
+            this.zone = sprawling ? Zone.of(level, edgeMargin) : Zone.ANYWHERE;
+            this.wideCenter = sprawling ? zone.fit(origin, spread) : origin;
+        }
+
+        /** @return Whether attempt {@code attempt} is a close-to-origin one. */
+        boolean isClose(int attempt) {
+            return sprawling && attempt >= tries / 2;
+        }
+
+        BlockPos surfacePos(int attempt) {
+            if (!sprawling)
+                return randomSurfacePos(level, random, origin, spread);
+            if (!isClose(attempt))
+                return scatteredPos(wideCenter, spread);
+            return scatteredPos(origin, Math.min(spread, COMPACT_SPREAD));
+        }
+
+        private BlockPos scatteredPos(BlockPos center, int radius) {
+            int x = zone.clampX(center.getX() + random.nextInt(radius * 2 + 1) - radius);
+            int z = zone.clampZ(center.getZ() + random.nextInt(radius * 2 + 1) - radius);
+            return SurfaceHeightmaps.surfacePos(level, new BlockPos(x, center.getY(), z));
+        }
+    }
+
+    // #endregion
 
     @Override
     public boolean place(FeaturePlaceContext<SpicePlantConfiguration> context) {
@@ -125,13 +250,19 @@ public class SpicePlantFeature extends Feature<SpicePlantConfiguration> {
         if (originSpice.isEmpty())
             return false;
 
-        boolean placedAny = false;
+        Scatter scatter = new Scatter(level, random, originSurface, config.xzSpread(), config.tries(),
+                PLANT_EDGE_MARGIN);
+        // A sprawling patch only falls back to close-by attempts to make up for
+        // wide ones that found no ground, not to thicken a patch that is full.
+        int closeFallbackBelow = config.tries() / 4;
+        int placed = 0;
         for (int i = 0; i < config.tries(); i++) {
-            BlockPos surfacePos = randomSurfacePos(level, random, originSurface, config.xzSpread());
-            if (tryPlaceOne(level, random, surfacePos, originSpice.get()))
-                placedAny = true;
+            if (scatter.isClose(i) && placed >= closeFallbackBelow)
+                break;
+            if (tryPlaceOne(level, random, scatter.surfacePos(i), originSpice.get()))
+                placed++;
         }
-        return placedAny;
+        return placed > 0;
     }
 
     // #region ground
@@ -156,7 +287,8 @@ public class SpicePlantFeature extends Feature<SpicePlantConfiguration> {
 
         WorldGenLevel level = context.level();
         return config.oasis()
-                .filter(oasis -> lacksGrowableGround(level, originSurface, config.xzSpread(),
+                .filter(oasis -> lacksGrowableGround(level, originSurface,
+                        Math.min(config.xzSpread(), COMPACT_SPREAD),
                         oasis.minGrowableGround()))
                 .flatMap(oasis -> oasis.pondFor(level.getBiome(originSurface)));
     }
@@ -213,10 +345,11 @@ public class SpicePlantFeature extends Feature<SpicePlantConfiguration> {
         int maxTrees = trees.sampleCount(context.level().getBiome(originSurface), context.random());
         int minDistanceSq = trees.spacing() * trees.spacing();
 
+        Scatter scatter = new Scatter(context.level(), context.random(), originSurface, config.xzSpread(),
+                config.tries(), TREE_EDGE_MARGIN);
         List<BlockPos> trunks = new ArrayList<>();
         for (int i = 0; i < config.tries() && trunks.size() < maxTrees; i++) {
-            BlockPos surfacePos = i == 0 ? originSurface
-                    : randomSurfacePos(context.level(), context.random(), originSurface, config.xzSpread());
+            BlockPos surfacePos = i == 0 ? originSurface : scatter.surfacePos(i);
             boolean tooClose = trunks.stream()
                     .anyMatch(trunk -> horizontalDistanceSq(trunk, surfacePos) < minDistanceSq);
             if (!tooClose && tryPlaceTree(context, treeFeature, sapling, surfacePos))

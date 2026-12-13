@@ -2,6 +2,8 @@
 
 ## `0.1.0-alpha.16`
 - **Changes:**
+    - Spice Heart Groves (the central, large spice patch in each region) now generate even more sprawled out.
+    - Chances of spice leaves becoming fruiting leaves, vines becoming fruiting segments, and the sapling drop chance were slightly tweaked.
     - The Biostimulant now places several saplings for tree Spices, depending on the spice's tier (by default 4 common, 3 uncommon, 2 rare, 1 epic), configurable per tier in `biostimulant.treeTries`. Vines still always place exactly one.
 - **Fixes:**
     - Fixed Spice Maps being named after a variant (e.g. "Fresh Clove Map").

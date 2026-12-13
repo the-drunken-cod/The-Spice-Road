@@ -1,12 +1,12 @@
 {
   "type": "spice_road:spice_plant",
   "config": {
-    "tries": 42,
-    "xz_spread": 7,
+    "tries": 64,
+    "xz_spread": 16,
     "heart_spice_only": true,
     "trees": {
       "default": 3,
-      "spacing": 4,
+      "spacing": 9,
       "rules": [
         {
           "biomes": "#spice_road:dense_grove_trees",
