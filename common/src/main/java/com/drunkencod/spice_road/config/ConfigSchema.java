@@ -126,6 +126,8 @@ public final class ConfigSchema {
     public static final ConfigSection BIOSTIMULANT = ConfigSection.root(ConfigFile.SERVER, "biostimulant");
     /** Per-tier placement attempts of the Biostimulant. */
     public static final ConfigSection BIOSTIMULANT_TRIES = BIOSTIMULANT.child("tries");
+    /** Per-tier sapling placement attempts of the Biostimulant, for tree Spices. */
+    public static final ConfigSection BIOSTIMULANT_TREE_TRIES = BIOSTIMULANT.child("treeTries");
     /**
      * Whether the Biostimulant exists. Read when datapacks load, so it lives
      * in the common file.
@@ -625,11 +627,20 @@ public final class ConfigSchema {
 
     /**
      * How many plants a Biostimulant use tries to place, per Spice Tier. Each
-     * try picks a random spot, so fewer can end up placed. Trees and vines
-     * always place exactly one.
+     * try picks a random spot, so fewer can end up placed. Tree Spices use
+     * {@link #BIOSTIMULANT_TREE_TRIES_BY_TIER} instead, and vines always place
+     * exactly one.
      */
     public static final Map<Tier, ConfigOption<Integer>> BIOSTIMULANT_TRIES_BY_TIER = perTierInt(
             BIOSTIMULANT_TRIES, 12, 8, 4, 2, 1, 64);
+
+    /**
+     * How many saplings a Biostimulant use tries to place for a tree Spice, per
+     * Spice Tier. Each try looks for a spot that fits a sapling, so fewer can
+     * end up placed.
+     */
+    public static final Map<Tier, ConfigOption<Integer>> BIOSTIMULANT_TREE_TRIES_BY_TIER = perTierInt(
+            BIOSTIMULANT_TREE_TRIES, 4, 3, 2, 1, 1, 64);
 
     /** Whether the Biostimulant works and its recipe loads. */
     public static final ConfigOption<Boolean> BIOSTIMULANT_ENABLED = add(

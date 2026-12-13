@@ -42,7 +42,7 @@ public final class SpiceSatellitePlacement {
     public static final int BIOSTIMULANT_XZ_SPREAD = 2;
 
     /**
-     * Attempts made to place the single sapling or vine of a patch, which
+     * Attempts made to place one sapling, or the single vine of a patch, which
      * stops at the first one that fits.
      */
     private static final int SINGLE_PLANT_TRIES = 12;
@@ -66,9 +66,10 @@ public final class SpiceSatellitePlacement {
     }
 
     /**
-     * @param tries    How many placement attempts to make for plants. A tree or
-     *                 vine Spice places exactly one sapling or vine instead,
-     *                 trying until it fits.
+     * @param tries    How many placement attempts to make for plants, or for
+     *                 saplings of a tree Spice (each one trying several spots
+     *                 until it fits). A vine Spice places exactly one vine
+     *                 instead, trying until it fits.
      * @param xzSpread Horizontal half-width of the patch, in blocks.
      * @return Whether at least one block was placed.
      * @see #placePatch(ServerLevel, RandomSource, BlockPos, Spice)
@@ -77,7 +78,7 @@ public final class SpiceSatellitePlacement {
             int tries, int xzSpread) {
         SpiceTree tree = SpiceTrees.getRegistered().get(spice);
         if (tree != null)
-            return placeSapling(level, random, origin, tree.getSapling().get(), xzSpread);
+            return placeSaplings(level, random, origin, tree.getSapling().get(), tries, xzSpread);
 
         RegisteredSpiceVine vine = SpiceVines.getRegistered().get(spice);
         if (vine != null)
@@ -147,7 +148,23 @@ public final class SpiceSatellitePlacement {
 
     // #region trees
 
-    /** @return Whether the one sapling of the patch was placed. */
+    /**
+     * Places up to {@code tries} saplings, each one searching for a spot that
+     * fits before giving up.
+     *
+     * @return Whether at least one sapling was placed.
+     */
+    private static boolean placeSaplings(ServerLevel level, RandomSource random, BlockPos origin,
+            SpiceSaplingBlock sapling, int tries, int xzSpread) {
+        boolean placedAny = false;
+        for (int i = 0; i < tries; i++) {
+            if (placeSapling(level, random, origin, sapling, xzSpread))
+                placedAny = true;
+        }
+        return placedAny;
+    }
+
+    /** @return Whether a sapling was placed at one of a few random spots. */
     private static boolean placeSapling(ServerLevel level, RandomSource random, BlockPos origin,
             SpiceSaplingBlock sapling, int xzSpread) {
         for (int i = 0; i < SINGLE_PLANT_TRIES; i++) {

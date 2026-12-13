@@ -536,6 +536,12 @@ public class FabricConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public int getBiostimulantTreeTries(Tier tier) {
+        return value(ConfigSchema.BIOSTIMULANT_TREE_TRIES_BY_TIER.get(tier),
+                server().biostimulant.treeTries.of(tier));
+    }
+
+    @Override
     public boolean isBiostimulantEnabled() {
         return common().biostimulantItem.enabled;
     }
@@ -1008,6 +1014,8 @@ public class FabricConfigHelper implements IConfigHelper {
             public int maxTier = ConfigSchema.BIOSTIMULANT_MAX_TIER.getDefault();
             @ConfigEntry.Gui.CollapsibleObject
             public PerTierInt tries = PerTierInt.of(ConfigSchema.BIOSTIMULANT_TRIES_BY_TIER);
+            @ConfigEntry.Gui.CollapsibleObject
+            public PerTierInt treeTries = PerTierInt.of(ConfigSchema.BIOSTIMULANT_TREE_TRIES_BY_TIER);
         }
 
         /** How the Psychrometer reads the local Climate. */

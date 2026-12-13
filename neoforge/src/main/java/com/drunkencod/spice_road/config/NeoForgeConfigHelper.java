@@ -591,6 +591,11 @@ public class NeoForgeConfigHelper implements IConfigHelper {
     }
 
     @Override
+    public int getBiostimulantTreeTries(Tier tier) {
+        return value(ConfigSchema.BIOSTIMULANT_TREE_TRIES_BY_TIER.get(tier));
+    }
+
+    @Override
     public boolean isBiostimulantEnabled() {
         return value(ConfigSchema.BIOSTIMULANT_ENABLED);
     }

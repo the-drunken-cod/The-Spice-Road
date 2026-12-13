@@ -1,6 +1,8 @@
 # `0.1.0`
 
 ## `0.1.0-alpha.16`
+- **Changes:**
+    - The Biostimulant now places several saplings for tree Spices, depending on the spice's tier (by default 4 common, 3 uncommon, 2 rare, 1 epic), configurable per tier in `biostimulant.treeTries`. Vines still always place exactly one.
 - **Fixes:**
     - Fixed Spice Maps being named after a variant (e.g. "Fresh Clove Map").
     - Fixed the "Seasoned with" tooltip listing processed variants (e.g. "Dried Mustard x1"). It now uses the Spice's plain name (e.g. "Mustard x1").

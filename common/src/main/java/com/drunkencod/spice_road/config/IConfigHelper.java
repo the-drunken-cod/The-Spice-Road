@@ -684,10 +684,17 @@ public interface IConfigHelper {
 
     /**
      * @param tier The Tier of the Spice resolving at the use site.
-     * @return How many plants a Biostimulant use tries to place; trees and
-     *         vines ignore it and place one.
+     * @return How many plants a Biostimulant use tries to place; trees use
+     *         {@link #getBiostimulantTreeTries} instead, and vines ignore it
+     *         and place one.
      */
     int getBiostimulantTries(Tier tier);
+
+    /**
+     * @param tier The Tier of the tree Spice resolving at the use site.
+     * @return How many saplings a Biostimulant use tries to place.
+     */
+    int getBiostimulantTreeTries(Tier tier);
 
     /**
      * Part of the common config, so it's readable before any world exists, but

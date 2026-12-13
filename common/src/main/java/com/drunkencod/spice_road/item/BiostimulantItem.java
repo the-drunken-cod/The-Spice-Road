@@ -26,6 +26,7 @@ import com.drunkencod.spice_road.Constants;
 import com.drunkencod.spice_road.advancement.ModCriteriaTriggers;
 import com.drunkencod.spice_road.block.AquaticSpiceRhizomeBlock;
 import com.drunkencod.spice_road.block.SpicePlantBlock;
+import com.drunkencod.spice_road.block.SpiceTrees;
 import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.spice.Spice;
 import com.drunkencod.spice_road.spice.region.SpiceRegionLayout;
@@ -103,7 +104,9 @@ public class BiostimulantItem extends Item {
             return refuse(serverLevel, pos, serverPlayer);
 
         RandomSource random = serverLevel.getRandom();
-        int tries = Services.CONFIG.getBiostimulantTries(spice.getTier());
+        int tries = SpiceTrees.getRegistered().containsKey(spice)
+                ? Services.CONFIG.getBiostimulantTreeTries(spice.getTier())
+                : Services.CONFIG.getBiostimulantTries(spice.getTier());
         if (!SpiceSatellitePlacement.placePatch(serverLevel, random, pos, spice, tries,
                 SpiceSatellitePlacement.BIOSTIMULANT_XZ_SPREAD))
             return refuse(serverLevel, pos, serverPlayer);
@@ -144,7 +147,6 @@ public class BiostimulantItem extends Item {
     private static void succeed(ServerLevel level, BlockPos pos, ServerPlayer player) {
         playParticles(level, pos, ParticleTypes.HAPPY_VILLAGER, 16);
         level.playSound(null, pos, SoundEvents.BONE_MEAL_USE, SoundSource.PLAYERS, 1.0F, 1.0F);
-        tell(player, Component.translatable(MESSAGE_PREFIX + "success"));
     }
 
     /**

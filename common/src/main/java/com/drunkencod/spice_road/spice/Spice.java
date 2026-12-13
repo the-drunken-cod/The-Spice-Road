@@ -49,7 +49,7 @@ public enum Spice implements StringRepresentable {
     CASSIA("cassia", SourceType.TREE, HarvestAction.STRIP, Climate.TROPICAL, 4, false,
             Season.SPRING, Season.SUMMER),
     // thin tree with little foliage, so its leaves drop saplings more often
-    CINNAMON("cinnamon", SourceType.TREE, HarvestAction.STRIP, Climate.TROPICAL, 5, false, 0.15F,
+    CINNAMON("cinnamon", SourceType.TREE, HarvestAction.STRIP, Climate.TROPICAL, 5, false, 0.125F,
             Season.SPRING, Season.SUMMER),
     CLOVE("clove", SourceType.TREE, HarvestAction.PICK, Climate.TROPICAL, 5, false,
             Season.SUMMER, Season.AUTUMN),
