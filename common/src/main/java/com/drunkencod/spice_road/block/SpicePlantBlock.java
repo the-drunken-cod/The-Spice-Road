@@ -17,6 +17,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -399,6 +400,16 @@ public abstract class SpicePlantBlock extends CropBlock {
     }
 
     // #region misc
+
+    /**
+     * Slows down and/or hurts entities inside the plant like a sweet berry
+     * bush does, as per {@link Spice#impedes()} and {@link Spice#damages()}.
+     * Like a sweet berry bush, it only hurts once grown past its first stage.
+     */
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        SpiceContact.apply(spice, state, level, entity, getAge(state) > 0);
+    }
 
     @Override
     protected ItemLike getBaseSeedId() {

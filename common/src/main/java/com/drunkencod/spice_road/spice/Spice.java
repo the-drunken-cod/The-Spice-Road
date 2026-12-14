@@ -64,20 +64,20 @@ public enum Spice implements StringRepresentable {
             Season.SUMMER, Season.AUTUMN),
     TONKA("tonka", SourceType.TREE, HarvestAction.PICK, Climate.TROPICAL, 4, false, Season.SUMMER),
     // bushes
-    BASIL("basil", SourceType.BUSH, HarvestAction.PICK, Climate.TEMPERATE, 2, false, Season.SPRING,
+    BASIL("basil", SourceType.BUSH, HarvestAction.PICK, Climate.TEMPERATE, 2, false, true, false, Season.SPRING,
             Season.SUMMER),
-    CAPER("caper", SourceType.BUSH, HarvestAction.PICK, Climate.ARID, 3, false,
+    CAPER("caper", SourceType.BUSH, HarvestAction.PICK, Climate.ARID, 3, false, true, true,
             Season.SUMMER),
-    OREGANO("oregano", SourceType.BUSH, HarvestAction.PICK, Climate.ARID, 2, false, Season.SUMMER),
-    PARSLEY("parsley", SourceType.BUSH, HarvestAction.PICK, Climate.TEMPERATE, 1, false, Season.SPRING,
+    OREGANO("oregano", SourceType.BUSH, HarvestAction.PICK, Climate.ARID, 2, false, true, false, Season.SUMMER),
+    PARSLEY("parsley", SourceType.BUSH, HarvestAction.PICK, Climate.TEMPERATE, 1, false, true, false, Season.SPRING,
             Season.SUMMER),
-    ROSEMARY("rosemary", SourceType.BUSH, HarvestAction.PICK, Climate.ARID, 1, false,
+    ROSEMARY("rosemary", SourceType.BUSH, HarvestAction.PICK, Climate.ARID, 1, false, true, false,
             Season.WINTER, Season.SPRING, Season.SUMMER),
-    SAGE("sage", SourceType.BUSH, HarvestAction.PICK, Climate.TEMPERATE, 1, false,
+    SAGE("sage", SourceType.BUSH, HarvestAction.PICK, Climate.TEMPERATE, 1, false, true, false,
             Season.SPRING, Season.SUMMER),
-    SUMAC("sumac", SourceType.BUSH, HarvestAction.PICK, Climate.ARID, 2, false,
+    SUMAC("sumac", SourceType.BUSH, HarvestAction.PICK, Climate.ARID, 2, false, true, false,
             Season.SUMMER, Season.AUTUMN),
-    THYME("thyme", SourceType.BUSH, HarvestAction.PICK, Climate.ARID, 1, false,
+    THYME("thyme", SourceType.BUSH, HarvestAction.PICK, Climate.ARID, 1, false, true, false,
             Season.SPRING, Season.SUMMER),
     // vines
     LONG_PEPPER("long_pepper", SourceType.VINE, HarvestAction.PICK, Climate.TROPICAL, 4, false,
@@ -89,7 +89,7 @@ public enum Spice implements StringRepresentable {
             Season.SUMMER),
     NIGELLA("nigella", SourceType.FLOWER_PATCH, HarvestAction.BREAK, Climate.TEMPERATE, 2, false,
             Season.SPRING, Season.SUMMER),
-    SAFFLOWER("safflower", SourceType.FLOWER_PATCH, HarvestAction.BREAK, Climate.ARID, 2, false,
+    SAFFLOWER("safflower", SourceType.FLOWER_PATCH, HarvestAction.BREAK, Climate.ARID, 2, false, true, true,
             Season.SUMMER),
     SAFFRON("saffron", SourceType.FLOWER_PATCH, HarvestAction.PICK, Climate.ARID, 5, false,
             Season.AUTUMN),
@@ -150,16 +150,31 @@ public enum Spice implements StringRepresentable {
     private final Climate climate;
     private final int harvestDifficulty;
     private final boolean aquatic;
+    private final boolean impedes;
+    private final boolean damages;
     private final Set<Season> seasons;
     private final float saplingDropChance;
 
     Spice(String id, SourceType src, HarvestAction act, Climate climate, int rarity,
             boolean aquatic, Season... seasons) {
-        this(id, src, act, climate, rarity, aquatic, DEFAULT_SAPLING_DROP_CHANCE, seasons);
+        this(id, src, act, climate, rarity, aquatic, false, false, DEFAULT_SAPLING_DROP_CHANCE, seasons);
+    }
+
+    Spice(String id, SourceType src, HarvestAction act, Climate climate, int rarity,
+            boolean aquatic, boolean impedes, boolean damages, Season... seasons) {
+        this(id, src, act, climate, rarity, aquatic, impedes, damages, DEFAULT_SAPLING_DROP_CHANCE, seasons);
     }
 
     Spice(String id, SourceType src, HarvestAction act, Climate climate, int rarity,
             boolean aquatic, float saplingDropChance, Season... seasons) {
+        this(id, src, act, climate, rarity, aquatic, false, false, saplingDropChance, seasons);
+    }
+
+    Spice(String id, SourceType src, HarvestAction act, Climate climate, int rarity,
+            boolean aquatic, boolean impedes, boolean damages, float saplingDropChance,
+            Season... seasons) {
+        this.impedes = impedes;
+        this.damages = damages;
         this.saplingDropChance = saplingDropChance;
         this.id = id;
         this.sourceType = src;
@@ -236,6 +251,22 @@ public enum Spice implements StringRepresentable {
      */
     public boolean isAquatic() {
         return aquatic && sourceType == SourceType.RHIZOME;
+    }
+
+    /**
+     * @return Whether entities inside this Spice's plant are slowed down, like
+     *         in a sweet berry bush. Independent of {@link #damages()}.
+     */
+    public boolean impedes() {
+        return impedes;
+    }
+
+    /**
+     * @return Whether entities moving inside this Spice's plant are hurt, like
+     *         in a sweet berry bush. Independent of {@link #impedes()}.
+     */
+    public boolean damages() {
+        return damages;
     }
 
     /**
