@@ -5,6 +5,9 @@ import java.util.Map;
 
 import net.minecraft.world.item.Item;
 
+import com.drunkencod.spice_road.registry.ModItems;
+import com.drunkencod.spice_road.spice.ProcessedSpice;
+import com.drunkencod.spice_road.spice.Spice;
 import com.drunkencod.spice_road.block.SpicePlants;
 import com.drunkencod.spice_road.block.SpiceTree;
 import com.drunkencod.spice_road.block.SpiceTrees;
@@ -19,6 +22,9 @@ public final class SpiceCompostables {
     /** The chance for a layer, equal to vanilla seeds, saplings and leaves. */
     public static final float CHANCE = 0.3F;
 
+    /** The chance for a layer from raw and dried spices, equal to vanilla wheat. */
+    public static final float SPICE_CHANCE = 0.65F;
+
     private SpiceCompostables() {
     }
 
@@ -28,6 +34,16 @@ public final class SpiceCompostables {
      */
     public static Map<Item, Float> getAll() {
         Map<Item, Float> compostables = new LinkedHashMap<>();
+        for (Spice spice : Spice.values()) {
+            Item raw = ModItems.byPath(spice.getId());
+            if (raw != null)
+                compostables.put(raw, SPICE_CHANCE);
+        }
+        for (ProcessedSpice processed : ProcessedSpice.values()) {
+            Item item = processed.getItem();
+            if (item != null)
+                compostables.put(item, SPICE_CHANCE);
+        }
         SpicePlants.getRegistered().values()
                 .forEach(plant -> compostables.put(plant.seedItem().get(), CHANCE));
         for (SpiceTree tree : SpiceTrees.getRegistered().values()) {
