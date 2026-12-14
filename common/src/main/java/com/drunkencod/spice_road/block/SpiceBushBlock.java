@@ -3,10 +3,15 @@ package com.drunkencod.spice_road.block;
 import java.util.function.Supplier;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
@@ -49,5 +54,16 @@ public class SpiceBushBlock extends FlowerPatchBlock {
         if (age > (SHAPE_BY_AGE.length - 1))
             return SHAPE_BY_AGE[SHAPE_BY_AGE.length - 1];
         return SHAPE_BY_AGE[age];
+    }
+
+    /**
+     * Slows down entities moving through the bush like a sweet berry bush does,
+     * but without dealing damage. Foxes and bees move through freely.
+     */
+    @Override
+    protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
+        if (entity instanceof LivingEntity && entity.getType() != EntityType.FOX
+                && entity.getType() != EntityType.BEE)
+            entity.makeStuckInBlock(state, new Vec3(0.8D, 0.75D, 0.8D));
     }
 }
