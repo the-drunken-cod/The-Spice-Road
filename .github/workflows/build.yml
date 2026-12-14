@@ -135,18 +135,20 @@ jobs:
               if: ${{ inputs.build_fabric == true }}
               run: ./gradlew :fabric:build
 
-            - name: "[Artifacts] Move and Remove Files"
+            - name: "[Artifacts] Move, Rename & Remove"
               run: |
-                  if [ -d fabric/build/libs/ ] ; then
-                    rm fabric/build/libs/*-sources.jar
-                    mv -T fabric/build/libs/*-javadoc.jar fabric/build/libs/_dev-"${FILE%%.*}"."${FILE##*.}"
-                    mv fabric/build/libs/*.jar .
-                  fi
-                  if [ -d neoforge/build/libs/ ] ; then
-                    rm neoforge/build/libs/*-sources.jar
-                    mv -T neoforge/build/libs/*-javadoc.jar neoforge/build/libs/_dev-"${FILE%%.*}"."${FILE##*.}"
-                    mv neoforge/build/libs/*.jar .
-                  fi
+                  for dir in fabric neoforge; do
+                    libs="$dir/build/libs"
+                    [ -d "$libs" ] || continue
+                    rm -f "$libs"/*-sources.jar
+                    for f in "$libs"/*.jar; do
+                      name="${f##*/}"
+                      case "$name" in
+                        *-javadoc.jar) mv "$f" "./_dev-$name" ;;
+                        *) mv "$f" . ;;
+                      esac
+                    done
+                  done
 
             - name: "[Artifacts] Upload Build Artifacts"
               if: ${{ inputs.upload_artifact == true }}
