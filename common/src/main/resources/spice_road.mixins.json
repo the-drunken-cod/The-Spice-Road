@@ -9,6 +9,7 @@
     "FlowingFluidMixin",
     "ItemStackMixin",
     "ReloadableServerRegistriesMixin",
+    "WalkNodeEvaluatorMixin",
     "bee.BeeMixin",
     "bee.BeePollinateGoalMixin",
     "flavor.AbstractCookingRecipeMixin",

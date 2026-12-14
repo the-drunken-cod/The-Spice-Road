@@ -46,6 +46,7 @@ import com.drunkencod.spice_road.item.SpiceItemTags;
 import com.drunkencod.spice_road.platform.Services;
 import com.drunkencod.spice_road.spice.Spice;
 import com.drunkencod.spice_road.stats.ModStats;
+
 /**
  * Shared growth-stage/interaction template for the {@code flower_patch},
  * {@code crop} and {@code rhizome}
@@ -173,7 +174,8 @@ public abstract class SpicePlantBlock extends CropBlock {
     /**
      * Scales vanilla-equivalent per-tick growth odds (see {@link #growRandomly}) by
      * {@code IConfigHelper#getSpicePlantGrowthSpeedMultiplier(Tier)} for this
-     * block's {@link Spice}'s {@link com.drunkencod.spice_road.spice.Tier}, adjusted
+     * block's {@link Spice}'s {@link com.drunkencod.spice_road.spice.Tier},
+     * adjusted
      * to this block's stage count (see {@link SpiceGrowth#perStage}).
      * <p>
      * Unlike {@link #getMaxAge()}, this runs at genuine tick-time (not during
@@ -289,6 +291,7 @@ public abstract class SpicePlantBlock extends CropBlock {
     public boolean canGrow(ServerLevel level, BlockPos pos) {
         return true;
     }
+
     /**
      * Gates vanilla bonemeal the same way {@link #randomTick} gates natural
      * growth.
@@ -409,6 +412,14 @@ public abstract class SpicePlantBlock extends CropBlock {
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         SpiceContact.apply(spice, state, level, entity, getAge(state) > 0);
+    }
+
+    /**
+     * @return Whether this plant would potentially hurt entities
+     *         walking into it, so mobs should path around it.
+     */
+    public boolean isThorny() {
+        return spice.damages();
     }
 
     @Override

@@ -96,6 +96,11 @@ public class SpiceVineBlock extends VineBlock implements BonemealableBlock {
         SpiceContact.apply(spice, state, level, entity, true);
     }
 
+    /** @return Whether this vine would hurt entities walking into it, so mobs should path around it. */
+    public boolean isThorny() {
+        return spice.damages();
+    }
+
     // #region growth
 
     /**
