@@ -7,6 +7,7 @@
     - The Biostimulant now places several saplings for tree Spices, depending on the spice's tier (by default 4 common, 3 uncommon, 2 rare, 1 epic), configurable per tier in `biostimulant.treeTries`. Vines still always place exactly one.
     - Updated textures: safflower (seeds, crops), star anise (raw, dried).
     - Replaced placeholder textures: flavor folio (item), spice sherd (item, block), basil (crops), sage (spice, seeds, crops).
+    - All spice bushes now impede movement while inside their hitbox, and because capers and safflowers are thorny, they additionally deal damage like sweet berry bushes too.
 - **Fixes:**
     - Fixed Spice Maps being named after a variant (e.g. "Fresh Clove Map").
     - Fixed the "Seasoned with" tooltip listing processed variants (e.g. "Dried Mustard x1"). It now uses the Spice's plain name (e.g. "Mustard x1").
