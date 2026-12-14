@@ -139,10 +139,12 @@ jobs:
               run: |
                   if [ -d fabric/build/libs/ ] ; then
                     rm fabric/build/libs/*-sources.jar
+                    mv -T fabric/build/libs/*-javadoc.jar fabric/build/libs/_dev-"${FILE%%.*}"."${FILE##*.}"
                     mv fabric/build/libs/*.jar .
                   fi
                   if [ -d neoforge/build/libs/ ] ; then
                     rm neoforge/build/libs/*-sources.jar
+                    mv -T neoforge/build/libs/*-javadoc.jar neoforge/build/libs/_dev-"${FILE%%.*}"."${FILE##*.}"
                     mv neoforge/build/libs/*.jar .
                   fi
 
