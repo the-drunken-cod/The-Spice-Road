@@ -1,0 +1,18 @@
+{
+    "name": "Datapack Guide",
+    "icon": "minecraft:command_block",
+    "category": "spice_road:technical",
+    "sortnum": 2,
+    "pages": [
+        {
+            "type": "patchouli:text",
+            "title": "Datapack Guide",
+            "text": "$(code)The Spice Road$() was made to be very customizable via third-party datapacks and mods.$()Making datapacks can be a daunting task, so this entry walks you through some resources to get started.$(br2)Start out by setting up your datapack project. You can follow $(l:https://minecraft.wiki/w/Tutorial:Creating_a_data_pack)the Minecraft Wiki's Datapack tutorial$() for this."
+        },
+        {
+            "type": "patchouli:text",
+            "title": "Datapack Resources",
+            "text": "$(li)The holy grail of Vanilla-related datapack reference is $(l:https://minecraft.wiki/w/Data_pack)the Minecraft Wiki's Datapack section.$() Under $(code)Folder structure$(), you'll find everything modifiable, and the exact structure of the data. In The Spice Road's custom datapack schemas, some of these (like $(l:https://minecraft.wiki/w/Predicate)predicates$()) will be used too.$(li)Finally, anything else related to The Spice Road can be found in the $(l:technical/developer_documentation)Developer Documentation.$()"
+        }
+    ]
+}

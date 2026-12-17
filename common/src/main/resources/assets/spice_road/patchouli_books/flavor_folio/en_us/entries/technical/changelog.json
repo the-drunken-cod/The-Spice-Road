@@ -1,0 +1,15 @@
+{
+    "name": "Changelog",
+    "icon": "minecraft:writable_book",
+    "category": "spice_road:technical",
+    "sortnum": 0,
+    "pages": [
+        {
+            "type": "patchouli:link",
+            "title": "Changelog",
+            "url": "https://github.com/the-drunken-cod/The-Spice-Road/blob/1.21.1/changelog.md",
+            "link_text": "Open Changelog",
+            "text": "You can view a log of all changes made throughout the mod's different versions below."
+        }
+    ]
+}
