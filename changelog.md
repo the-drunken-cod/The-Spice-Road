@@ -14,6 +14,7 @@
     - Fixed the "Seasoned with" tooltip listing processed variants (e.g. "Dried Mustard x1"). It now uses the Spice's plain name (e.g. "Mustard x1").
     - Fixed the Spice Grinder list not showing the custom name of a renamed Spice Mix. Mixes with the same contents but different names are listed separately, and the name is kept on a partly used jar handed back.
     - The Soil Analyzer will now only break `#replaceable` blocks above sampled blocks when they would lose support, meaning blocks like leaves will no longer be broken.
+    - Wild spices now no longer drop extra seeds when harvested via right-click, compared to the non-wild variant planted on farmland.
 
 <br>
 

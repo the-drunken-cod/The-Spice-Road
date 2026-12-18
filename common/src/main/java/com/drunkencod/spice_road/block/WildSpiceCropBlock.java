@@ -29,6 +29,12 @@ public class WildSpiceCropBlock extends SpiceCropBlock {
         super(properties, seedItem, spice);
     }
 
+    /** Wild plants never yield seeds when right-click harvested. */
+    @Override
+    protected boolean withholdsAllPlantingItems() {
+        return true;
+    }
+
     @Override
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
         return super.mayPlaceOn(state, level, pos) || state.is(SPICE_GROWABLE);

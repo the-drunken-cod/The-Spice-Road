@@ -390,6 +390,10 @@ public abstract class SpicePlantBlock extends CropBlock {
      */
     private void withholdOnePlantingItem(List<ItemStack> drops) {
         Item planting = seedItem.get().asItem();
+        if (withholdsAllPlantingItems()) {
+            drops.removeIf(drop -> drop.is(planting));
+            return;
+        }
         for (int i = 0; i < drops.size(); i++) {
             ItemStack drop = drops.get(i);
             if (!drop.is(planting))
@@ -400,6 +404,14 @@ public abstract class SpicePlantBlock extends CropBlock {
                 drops.remove(i);
             return;
         }
+    }
+
+    /**
+     * @return Whether a right-click harvest withholds every planting item the
+     *         rolled loot contains, rather than just one. Wild variants do.
+     */
+    protected boolean withholdsAllPlantingItems() {
+        return false;
     }
 
     // #region misc
