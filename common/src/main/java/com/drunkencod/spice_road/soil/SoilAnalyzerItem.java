@@ -293,9 +293,17 @@ public class SoilAnalyzerItem extends Item {
                 : before.with(effective);
         if (!player.isCreative()) {
             BlockPos abovePos = pos.above();
-            if (isBrokenWithSample(level.getBlockState(abovePos)))
-                level.destroyBlock(abovePos, true, player);
+            BlockState aboveBefore = level.getBlockState(abovePos);
             level.destroyBlock(pos, false, player);
+            // Only a replaceable block that needed the sampled block's support goes
+            // with it (grass), not one that stands on its own (leaves).
+            if (isBrokenWithSample(aboveBefore)) {
+                BlockState aboveNow = level.getBlockState(abovePos);
+                if (aboveNow.is(aboveBefore.getBlock()) && !aboveNow.canSurvive(level, abovePos))
+                    level.destroyBlock(abovePos, true, player);
+                else if (aboveNow.isAir())
+                    Block.dropResources(aboveBefore, level, abovePos, null, player, player.getMainHandItem());
+            }
         }
         ModStats.award(player, ModStats.SOIL_SAMPLES_TAKEN);
 

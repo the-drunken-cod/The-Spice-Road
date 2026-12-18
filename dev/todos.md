@@ -435,6 +435,7 @@
 - [x] FTB Ultimine compatibility needs to be investigated; at the moment some spices like wasabi and saffron don't drop their spice item at all when harvested, both via right click and breaking the mature plant.
 - [x] Use plain spice name for spice maps and seasoning contributors ("Clove Map" instead of "Fresh Clove Map" and "Seasoned with: Mustard x1" instead of "... Dried Mustard x1").
 - [x] Items listed in the Spice Grinder GUI should show their custom display names, like when Spice Mixes are renamed in an anvil.
+- [x] Soil Analyzer should only break `#replaceable` blocks above sampled blocks when they need bottom support, so grass is broken, but leaves aren't.
 
 ### Down the line
 - [ ] make animated soaked psychrometer texture; 5 duplicate frames droplet accumulating, 3 frames droplet falling, 25 duplicate frames pause.
